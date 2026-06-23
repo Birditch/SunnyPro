@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Go (build · vet · smoke)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Configure toolchain
+        shell: pwsh
+        run: |
+          "C:\msys64\ucrt64\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          "CC=C:\msys64\ucrt64\bin\gcc.exe"  | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CXX=C:\msys64\ucrt64\bin\g++.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CGO_ENABLED=1"                    | Out-File -FilePath $env:GITHUB_ENV -Append
+      # Build/verify the app's import graph + engine; the root main is covered by
+      # the release workflow's `wails build` (it needs the embedded frontend/dist).
+      - name: Build core
+        run: go build ./src/engine/... ./src/model/... ./src/store/... ./src/eventbus/... ./src/sunnynet/...
+      - name: Vet
+        run: go vet ./src/engine/... ./src/model/... ./src/store/... ./src/eventbus/...
+      - name: Smoke test (NewSunny runtime)
+        run: go test ./src/engine/ -run TestSunnyNewInstance -count=1
+
+  frontend:
+    name: Frontend (tsc · vite build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build

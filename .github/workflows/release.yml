@@ -1,0 +1,98 @@
+name: Build & Release
+
+# Tag push (vX.Y.Z) -> stable Release.
+# Push to main/master -> rolling pre-release "nightly" (overwritten each push).
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # SunnyNet's capture core is CGO and requires a *modern* mingw-w64 (UCRT).
+      # The old TDM-GCC produces binaries recent Go/Windows refuse to load.
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Configure toolchain
+        shell: pwsh
+        run: |
+          "C:\msys64\ucrt64\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          "$(go env GOPATH)\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          "CC=C:\msys64\ucrt64\bin\gcc.exe"  | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CXX=C:\msys64\ucrt64\bin\g++.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "CGO_ENABLED=1"                    | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Diagnostics
+        shell: pwsh
+        run: |
+          go version
+          gcc --version
+          node --version
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@latest
+
+      - name: Build
+        shell: pwsh
+        run: wails build -platform windows/amd64 -trimpath -ldflags "-s -w"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          # Bundle the mingw runtime DLLs so the zip is self-contained.
+          $dlls = "libwinpthread-1.dll","libgcc_s_seh-1.dll","libstdc++-6.dll"
+          foreach ($d in $dlls) {
+            Copy-Item "C:\msys64\ucrt64\bin\$d" "build\bin\" -ErrorAction SilentlyContinue
+          }
+          Compress-Archive -Path build\bin\* -DestinationPath SunnyPro-windows-amd64.zip -Force
+
+      # ---- Tagged stable release ----
+      - name: Publish stable release
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SunnyPro-windows-amd64.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+
+      # ---- Rolling pre-release (overwrites "nightly") ----
+      - name: Publish rolling pre-release
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $sha = $env:GITHUB_SHA.Substring(0,7)
+          $date = Get-Date -Format "yyyy-MM-dd HH:mm"
+          # Delete the previous nightly release + tag so it is fully overwritten.
+          gh release delete nightly --cleanup-tag --yes 2>$null
+          gh release create nightly SunnyPro-windows-amd64.zip `
+            --prerelease `
+            --target $env:GITHUB_SHA `
+            --title "Nightly $date ($sha)" `
+            --notes "自动预发布 (rolling) — 来自 ``${{ github.ref_name }}`` @ $sha。每次推送会覆盖此预发布,可能不稳定,仅供测试。"

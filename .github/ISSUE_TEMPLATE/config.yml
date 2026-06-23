@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔐 安全漏洞披露 / Security disclosure
+    url: https://github.com/Birditch/SunnyPro/security/policy
+    about: 请勿在公开 issue 报告安全漏洞,按安全策略私下披露。
+  - name: 📖 合法使用边界 / Usage boundaries
+    url: https://github.com/Birditch/SunnyPro/blob/main/docs/SECURITY_BOUNDARIES.md
+    about: 使用前请阅读合法使用与安全边界说明。
