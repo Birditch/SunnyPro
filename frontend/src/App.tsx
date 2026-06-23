@@ -1,28 +1,43 @@
-import {useState} from 'react';
-import logo from './assets/images/logo-universal.png';
-import './App.css';
-import {Greet} from "../wailsjs/go/main/App";
+import { useState } from "react";
+import { Box } from "@mui/material";
+import { AppToolbar } from "./components/AppToolbar";
+import { SessionTable } from "./components/SessionTable";
+import { DetailPanel } from "./components/DetailPanel";
+import { StatusBarView } from "./components/StatusBarView";
+import { useSessions } from "./hooks/useSessions";
+import { useStatus } from "./hooks/useStatus";
 
-function App() {
-    const [resultText, setResultText] = useState("Please enter your name below 👇");
-    const [name, setName] = useState('');
-    const updateName = (e: any) => setName(e.target.value);
-    const updateResultText = (result: string) => setResultText(result);
+export default function App() {
+  const { rows, clear } = useSessions();
+  const status = useStatus();
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [filter, setFilter] = useState("");
 
-    function greet() {
-        Greet(name).then(updateResultText);
-    }
-
-    return (
-        <div id="App">
-            <img src={logo} id="logo" alt="logo"/>
-            <div id="result" className="result">{resultText}</div>
-            <div id="input" className="input-box">
-                <input id="name" className="input" onChange={updateName} autoComplete="off" name="input" type="text"/>
-                <button className="btn" onClick={greet}>Greet</button>
-            </div>
-        </div>
-    )
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
+      <AppToolbar
+        status={status}
+        filter={filter}
+        onFilterChange={setFilter}
+        onClear={() => {
+          clear();
+          setSelectedId(null);
+        }}
+      />
+      <Box sx={{ flex: 1, display: "flex", minHeight: 0 }}>
+        <Box sx={{ flex: 1, minWidth: 0, borderRight: 1, borderColor: "divider" }}>
+          <SessionTable
+            rows={rows}
+            filter={filter}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+          />
+        </Box>
+        <Box sx={{ width: 480, flexShrink: 0, minWidth: 0 }}>
+          <DetailPanel sessionId={selectedId} />
+        </Box>
+      </Box>
+      <StatusBarView status={status} total={rows.length} />
+    </Box>
+  );
 }
-
-export default App
