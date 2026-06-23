@@ -1,0 +1,26 @@
+# --- SunnyPro (Go + Wails + Vite/React) ---
+# Build output
+/build/bin/
+*.exe
+*.exe~
+*.test
+*.out
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+node_modules/
+
+# Editors / tooling
+.idea/
+.vscode/
+.omc/
+*.log
+
+# Local temp
+/tmp/
+*.tmp
+
+# Go workspace
+go.work
+go.work.sum
