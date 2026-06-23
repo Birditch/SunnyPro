@@ -3,7 +3,7 @@ package x25519
 import (
 	"crypto/subtle"
 
-	fp "sunnypro/src/tlsClient/circl/math/fp25519"
+	fp "SunnyPro/src/tlsClient/circl/math/fp25519"
 )
 
 // Size is the length in bytes of a X25519 key.

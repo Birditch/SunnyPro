@@ -8,8 +8,8 @@ import (
 	"bytes"
 	"fmt"
 	"io"
-	"sunnypro/src/http"
-	 "sunnypro/src/internal/textproto"
+	"SunnyPro/src/http"
+	 "SunnyPro/src/internal/textproto"
 	"strconv"
 	"strings"
 

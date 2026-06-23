@@ -1,8 +1,8 @@
 package httpclient
 
 import (
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/http/http2"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/http/http2"
 )
 
 type ClientProfile struct {

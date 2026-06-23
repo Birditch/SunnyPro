@@ -10,8 +10,8 @@ import (
 	"io"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/ecc/p384"
-	"sunnypro/src/tlsClient/circl/expander"
+	"SunnyPro/src/tlsClient/circl/ecc/p384"
+	"SunnyPro/src/tlsClient/circl/expander"
 )
 
 var (

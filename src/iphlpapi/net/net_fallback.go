@@ -5,7 +5,7 @@ package net
 
 import (
 	"context"
-	"sunnypro/src/iphlpapi/common"
+	"SunnyPro/src/iphlpapi/common"
 )
 
 func IOCounters(pernic bool) ([]IOCountersStat, error) {

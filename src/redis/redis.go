@@ -3,7 +3,7 @@ package redis
 import (
 	"encoding/json"
 	"github.com/go-redis/redis"
-	"sunnypro/src/public"
+	"SunnyPro/src/public"
 	"sync"
 	"time"
 )

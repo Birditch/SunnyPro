@@ -11,8 +11,8 @@ import (
 	"errors"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
-	"sunnypro/src/tlsClient/circl/sign/dilithium/mode5aes/internal"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/mode5aes/internal"
 )
 
 const (

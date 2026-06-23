@@ -10,7 +10,7 @@ import (
 	"sync"
 
 	"github.com/google/gopacket/layers"
-	"sunnypro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/processcheck"
 )
 
 // ------------------------------------------------

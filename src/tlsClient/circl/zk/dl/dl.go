@@ -20,7 +20,7 @@ import (
 	"encoding/binary"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/group"
+	"SunnyPro/src/tlsClient/circl/group"
 )
 
 type Proof struct {

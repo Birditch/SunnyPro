@@ -35,10 +35,10 @@ import (
 	"strconv"
 	"strings"
 
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 
-	"sunnypro/src/http/http2"
-	"sunnypro/src/http/http2/hpack"
+	"SunnyPro/src/http/http2"
+	"SunnyPro/src/http/http2/hpack"
 	"golang.org/x/term"
 )
 

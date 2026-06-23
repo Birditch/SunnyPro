@@ -3,7 +3,7 @@ package engine
 import (
 	"testing"
 
-	"sunnypro/src/sunnynet"
+	"SunnyPro/src/sunnynet"
 )
 
 // TestSunnyNewInstance is a runtime smoke test: it proves the renamed SunnyNet

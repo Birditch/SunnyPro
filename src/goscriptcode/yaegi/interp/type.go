@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"sunnypro/src/goscriptcode/yaegi/internal/unsafe2"
+	"SunnyPro/src/goscriptcode/yaegi/internal/unsafe2"
 )
 
 // tcat defines interpreter type categories.

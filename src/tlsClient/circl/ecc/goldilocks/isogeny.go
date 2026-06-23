@@ -1,6 +1,6 @@
 package goldilocks
 
-import fp "sunnypro/src/tlsClient/circl/math/fp448"
+import fp "SunnyPro/src/tlsClient/circl/math/fp448"
 
 func (Curve) pull(P *twistPoint) *Point      { return twistCurve{}.push(P) }
 func (twistCurve) pull(P *Point) *twistPoint { return Curve{}.push(P) }

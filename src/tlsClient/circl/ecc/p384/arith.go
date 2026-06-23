@@ -6,7 +6,7 @@ package p384
 import (
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
 )
 
 const sizeFp = 48

@@ -9,12 +9,12 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/sunnyproxy"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/dns"
-	"sunnypro/src/http"
-	"sunnypro/src/loop"
-	"sunnypro/src/public"
+	"SunnyPro/src/sunnyproxy"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/dns"
+	"SunnyPro/src/http"
+	"SunnyPro/src/loop"
+	"SunnyPro/src/public"
 )
 
 type Event struct {

@@ -31,7 +31,7 @@ import "C"
 import (
 	"bufio"
 	"fmt"
-	"sunnypro/src/public"
+	"SunnyPro/src/public"
 	"io"
 	"os"
 	"os/exec"

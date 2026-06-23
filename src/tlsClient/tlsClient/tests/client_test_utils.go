@@ -1,8 +1,8 @@
 package tests
 
 import (
-	"sunnypro/src/tlsClient/tlsClient/profiles"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/tlsClient/tlsClient/profiles"
+	"SunnyPro/src/crypto/tls"
 )
 
 type TlsApiResponse struct {

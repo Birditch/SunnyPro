@@ -11,11 +11,11 @@ import (
 	"strings"
 	"syscall"
 
-	"sunnypro/src/processdrv/info"
-	"sunnypro/src/processdrv/processcheck"
-	"sunnypro/src/processdrv/tun/tun"
-	divert "sunnypro/src/processdrv/tun/windivert"
-	"sunnypro/src/resource"
+	"SunnyPro/src/processdrv/info"
+	"SunnyPro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/tun/tun"
+	divert "SunnyPro/src/processdrv/tun/windivert"
+	"SunnyPro/src/resource"
 )
 
 var Divert = divert.NewWinDivert()

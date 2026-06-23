@@ -5,8 +5,8 @@
 package http
 
 import (
-	"sunnypro/src/internal/multipart"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/internal/multipart"
+	"SunnyPro/src/internal/textproto"
 	"net/url"
 )
 

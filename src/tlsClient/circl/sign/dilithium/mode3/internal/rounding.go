@@ -1,7 +1,7 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
 )
 
 // Splits 0 ≤ a < q into a₀ and a₁ with a = a₁*α + a₀ with -α/2 < a₀ ≤ α/2,

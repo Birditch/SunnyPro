@@ -15,11 +15,11 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/httpcertificate"
-	"sunnypro/src/sunnyproxy"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/dns"
-	"sunnypro/src/public"
+	"SunnyPro/src/httpcertificate"
+	"SunnyPro/src/sunnyproxy"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/dns"
+	"SunnyPro/src/public"
 	"golang.org/x/sync/singleflight"
 )
 

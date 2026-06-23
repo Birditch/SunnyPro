@@ -10,8 +10,8 @@ import (
 	"log"
 	"net/url"
 
-	 "sunnypro/src/http"
-	"sunnypro/src/http/http2/hpack"
+	 "SunnyPro/src/http"
+	"SunnyPro/src/http/http2/hpack"
 
 	"golang.org/x/net/http/httpguts"
 )

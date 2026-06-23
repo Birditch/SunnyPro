@@ -33,7 +33,7 @@ int CGOMessageBox(char* text,char* caption,int style) {
 import "C"
 import (
 	"fmt"
-	. "sunnypro/src/processdrv/info"
+	. "SunnyPro/src/processdrv/info"
 	"net"
 	"strings"
 	"unsafe"

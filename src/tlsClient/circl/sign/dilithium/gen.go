@@ -14,7 +14,7 @@ import (
 	"strings"
 	"text/template"
 
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common/params"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common/params"
 )
 
 type Mode struct {

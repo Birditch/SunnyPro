@@ -7,8 +7,8 @@ import (
 	"errors"
 	"strings"
 
-	"sunnypro/src/tlsClient/circl/sign"
-	"sunnypro/src/tlsClient/circl/sign/schemes"
+	"SunnyPro/src/tlsClient/circl/sign"
+	"SunnyPro/src/tlsClient/circl/sign/schemes"
 )
 
 var (

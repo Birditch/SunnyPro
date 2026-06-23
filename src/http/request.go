@@ -13,11 +13,11 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/http/httptrace"
-	"sunnypro/src/http/internal/ascii"
-	"sunnypro/src/internal/multipart"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/http/httptrace"
+	"SunnyPro/src/http/internal/ascii"
+	"SunnyPro/src/internal/multipart"
+	"SunnyPro/src/internal/textproto"
 	"io"
 	"mime"
 	"net"
@@ -723,7 +723,7 @@ func (r *Request) write(w io.Writer, usingProxy bool, extraHeaders Header, waitF
 		}
 	}
 	if stringContainsCTLByte(ruri) {
-		return errors.New("sunnypro/src/http: can't write control character in Request.URL")
+		return errors.New("SunnyPro/src/http: can't write control character in Request.URL")
 	}
 	// TODO: validate r.Method too? At least it's less likely to
 	// come from an attacker (more likely to be a constant in
@@ -972,10 +972,10 @@ func NewRequestWithContext(ctx context.Context, method, url string, body io.Read
 		method = "GET"
 	}
 	if !validMethod(method) {
-		return nil, fmt.Errorf("sunnypro/src/http: invalid method %q", method)
+		return nil, fmt.Errorf("SunnyPro/src/http: invalid method %q", method)
 	}
 	if ctx == nil {
-		return nil, errors.New("sunnypro/src/http: nil Context")
+		return nil, errors.New("SunnyPro/src/http: nil Context")
 	}
 	u, err := urlpkg.Parse(url)
 	if err != nil {

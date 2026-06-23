@@ -9,9 +9,9 @@ package http
 import (
 	"errors"
 	"fmt"
-	"sunnypro/src/internal/multipart"
-	"sunnypro/src/internal/safefilepath"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/internal/multipart"
+	"SunnyPro/src/internal/safefilepath"
+	"SunnyPro/src/internal/textproto"
 	"io"
 	"io/fs"
 	"mime"

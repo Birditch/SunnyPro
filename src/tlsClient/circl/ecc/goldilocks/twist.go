@@ -4,9 +4,9 @@ import (
 	"crypto/subtle"
 	"math/bits"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
-	"sunnypro/src/tlsClient/circl/math"
-	fp "sunnypro/src/tlsClient/circl/math/fp448"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/math"
+	fp "SunnyPro/src/tlsClient/circl/math/fp448"
 )
 
 // twistCurve is -x^2+y^2=1-39082x^2y^2 and is 4-isogenous to Goldilocks.

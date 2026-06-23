@@ -16,8 +16,8 @@ import (
 	"hash"
 	"io"
 
-	circlPki "sunnypro/src/tlsClient/circl/pki"
-	circlSign "sunnypro/src/tlsClient/circl/sign"
+	circlPki "SunnyPro/src/tlsClient/circl/pki"
+	circlSign "SunnyPro/src/tlsClient/circl/sign"
 )
 
 // verifyHandshakeSignature verifies a signature against pre-hashed

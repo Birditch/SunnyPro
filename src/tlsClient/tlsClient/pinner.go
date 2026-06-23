@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/http"
-	"sunnypro/src/tlsClient/hpkp"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/http"
+	"SunnyPro/src/tlsClient/hpkp"
 )
 
 var DefaultBadPinHandler = func(req *http.Request) {

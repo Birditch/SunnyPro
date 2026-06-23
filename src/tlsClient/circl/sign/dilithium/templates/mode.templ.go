@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
-	"sunnypro/src/tlsClient/circl/sign/dilithium/{{.Pkg}}"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/{{.Pkg}}"
 )
 
 // {{.Impl}} implements the mode.Mode interface for {{.Name}}.

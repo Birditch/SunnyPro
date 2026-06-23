@@ -102,7 +102,7 @@ import (
 	"log"
 	"os"
 
-	"sunnypro/src/goscriptcode/yaegi/interp"
+	"SunnyPro/src/goscriptcode/yaegi/interp"
 )
 
 const (

@@ -2,8 +2,8 @@ package httpcertificate
 
 import (
 	"crypto/x509"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/public"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/public"
 	"net/url"
 	"regexp"
 	"strings"

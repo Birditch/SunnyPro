@@ -3,9 +3,9 @@ package crosscompiled
 import (
 	"strconv"
 
-	"sunnypro/src/processdrv/tun"
-	Tun2 "sunnypro/src/processdrv/tun/tun"
-	"sunnypro/src/iphlpapi/net"
+	"SunnyPro/src/processdrv/tun"
+	Tun2 "SunnyPro/src/processdrv/tun/tun"
+	"SunnyPro/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
 )
 

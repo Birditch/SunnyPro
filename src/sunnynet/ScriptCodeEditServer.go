@@ -2,10 +2,10 @@ package sunnynet
 
 import (
 	"encoding/json"
-	"sunnypro/src/goscriptcode"
-	"sunnypro/src/http"
-	"sunnypro/src/public"
-	"sunnypro/src/websocket"
+	"SunnyPro/src/goscriptcode"
+	"SunnyPro/src/http"
+	"SunnyPro/src/public"
+	"SunnyPro/src/websocket"
 	"go/format"
 	"strings"
 	"time"

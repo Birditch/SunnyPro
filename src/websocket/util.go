@@ -8,7 +8,7 @@ import (
 	"crypto/rand"
 	"crypto/sha1"
 	"encoding/base64"
-	"sunnypro/src/http"
+	"SunnyPro/src/http"
 	"io"
 	"strings"
 	"unicode/utf8"

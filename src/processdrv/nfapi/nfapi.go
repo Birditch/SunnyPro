@@ -6,7 +6,7 @@ package nfapi
 import (
 	"bytes"
 	"errors"
-	. "sunnypro/src/processdrv/info"
+	. "SunnyPro/src/processdrv/info"
 	"strings"
 	"syscall"
 	"unsafe"

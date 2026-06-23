@@ -6,4 +6,4 @@
 
 package windivert
 
-import _"sunnypro/src/processdrv/tun/windivert/divert"
+import _"SunnyPro/src/processdrv/tun/windivert/divert"

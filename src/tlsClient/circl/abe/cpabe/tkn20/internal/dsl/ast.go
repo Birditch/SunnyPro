@@ -3,7 +3,7 @@ package dsl
 import (
 	"fmt"
 
-	"sunnypro/src/tlsClient/circl/abe/cpabe/tkn20/internal/tkn"
+	"SunnyPro/src/tlsClient/circl/abe/cpabe/tkn20/internal/tkn"
 )
 
 var operators = map[string]int{

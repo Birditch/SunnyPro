@@ -4,7 +4,7 @@
 package multipart
 
 import (
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/internal/textproto"
 	_ "unsafe" // for go:linkname
 )
 

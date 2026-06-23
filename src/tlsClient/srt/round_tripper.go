@@ -2,8 +2,8 @@ package srt
 
 import (
 	"fmt"
-	"sunnypro/src/http"
-	tlsclient "sunnypro/src/tlsClient/tlsClient"
+	"SunnyPro/src/http"
+	tlsclient "SunnyPro/src/tlsClient/tlsClient"
 )
 
 type SpoofedRoundTripper struct {

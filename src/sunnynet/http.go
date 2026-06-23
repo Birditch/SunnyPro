@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/readwriteobject"
-	"sunnypro/src/http"
-	"sunnypro/src/public"
+	"SunnyPro/src/readwriteobject"
+	"SunnyPro/src/http"
+	"SunnyPro/src/public"
 )
 
 type objHook struct {

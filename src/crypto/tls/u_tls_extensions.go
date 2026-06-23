@@ -11,7 +11,7 @@ import (
 	"io"
 	"strings"
 
-	"sunnypro/src/crypto/tls/dicttls"
+	"SunnyPro/src/crypto/tls/dicttls"
 	"golang.org/x/crypto/cryptobyte"
 )
 

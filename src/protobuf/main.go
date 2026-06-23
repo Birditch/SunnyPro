@@ -3,7 +3,7 @@ package protobuf
 import "C"
 import (
 	"encoding/json"
-	syjson "sunnypro/src/protobuf/json"
+	syjson "SunnyPro/src/protobuf/json"
 	"strings"
 )
 

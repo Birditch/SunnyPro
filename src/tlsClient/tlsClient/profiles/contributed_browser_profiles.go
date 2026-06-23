@@ -1,8 +1,8 @@
 package profiles
 
 import (
-	"sunnypro/src/http/http2"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/http/http2"
+	"SunnyPro/src/crypto/tls"
 )
 
 var Firefox_123 = ClientProfile{

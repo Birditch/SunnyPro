@@ -3,7 +3,7 @@ package bls12381
 import (
 	"fmt"
 
-	"sunnypro/src/tlsClient/circl/ecc/bls12381/ff"
+	"SunnyPro/src/tlsClient/circl/ecc/bls12381/ff"
 )
 
 type isogG2Point struct{ x, y, z ff.Fp2 }

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"sunnypro/src/http"
-	"sunnypro/src/http/cookiejar"
+	"SunnyPro/src/http"
+	"SunnyPro/src/http/cookiejar"
 )
 
 type CookieJarOption func(config *cookieJarConfig)

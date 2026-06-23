@@ -1,6 +1,6 @@
 package goldilocks
 
-import fp "sunnypro/src/tlsClient/circl/math/fp448"
+import fp "SunnyPro/src/tlsClient/circl/math/fp448"
 
 var (
 	// genX is the x-coordinate of the generator of Goldilocks curve.

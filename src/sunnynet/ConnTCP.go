@@ -1,10 +1,10 @@
 package sunnynet
 
 import (
-	"sunnypro/src/crosscompiled"
-	"sunnypro/src/iface"
-	"sunnypro/src/sunnyproxy"
-	"sunnypro/src/public"
+	"SunnyPro/src/crosscompiled"
+	"SunnyPro/src/iface"
+	"SunnyPro/src/sunnyproxy"
+	"SunnyPro/src/public"
 )
 
 type ConnTCP iface.ConnTCPCall

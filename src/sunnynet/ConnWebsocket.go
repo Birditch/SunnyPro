@@ -1,10 +1,10 @@
 package sunnynet
 
 import (
-	"sunnypro/src/crosscompiled"
-	"sunnypro/src/iface"
-	"sunnypro/src/http"
-	"sunnypro/src/public"
+	"SunnyPro/src/crosscompiled"
+	"SunnyPro/src/iface"
+	"SunnyPro/src/http"
+	"SunnyPro/src/public"
 )
 
 type ConnWebSocket iface.ConnWebSocketCall

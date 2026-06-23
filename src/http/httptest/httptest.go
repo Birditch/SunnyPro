@@ -8,9 +8,9 @@ package httptest
 import (
 	"bufio"
 	"bytes"
-	 "sunnypro/src/crypto/tls"
+	 "SunnyPro/src/crypto/tls"
 	"io"
-	"sunnypro/src/http"
+	"SunnyPro/src/http"
 	"strings"
 )
 

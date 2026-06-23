@@ -8,9 +8,9 @@
 package http2
 
 import (
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/internal/textproto"
 
-	"sunnypro/src/http/httptrace"
+	"SunnyPro/src/http/httptrace"
 )
 
 func traceHasWroteHeaderField(trace *httptrace.ClientTrace) bool {

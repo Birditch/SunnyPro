@@ -26,8 +26,8 @@ import (
 	"strings"
 	"time"
 
-	circlSign "sunnypro/src/tlsClient/circl/sign"
-	circlSchemes "sunnypro/src/tlsClient/circl/sign/schemes"
+	circlSign "SunnyPro/src/tlsClient/circl/sign"
+	circlSchemes "SunnyPro/src/tlsClient/circl/sign/schemes"
 )
 
 var (

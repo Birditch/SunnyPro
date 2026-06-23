@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	pairing "sunnypro/src/tlsClient/circl/ecc/bls12381"
+	pairing "SunnyPro/src/tlsClient/circl/ecc/bls12381"
 )
 
 // matrixGT represents a matrix of GT elements. They are stored in row-major order.

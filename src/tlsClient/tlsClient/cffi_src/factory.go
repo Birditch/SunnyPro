@@ -10,13 +10,13 @@ import (
 	"os"
 	"sync"
 
-	"sunnypro/src/tlsClient/tlsClient/profiles"
+	"SunnyPro/src/tlsClient/tlsClient/profiles"
 
-	"sunnypro/src/http"
-	"sunnypro/src/http/cookiejar"
-	"sunnypro/src/http/http2"
+	"SunnyPro/src/http"
+	"SunnyPro/src/http/cookiejar"
+	"SunnyPro/src/http/http2"
 	tls_client "github.com/bogdanfinn/tls-client"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 	"github.com/google/uuid"
 )
 

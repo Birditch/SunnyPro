@@ -33,9 +33,9 @@ import (
 	"io"
 	"strconv"
 
-	"sunnypro/src/tlsClient/circl/ecc/goldilocks"
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/sign"
+	"SunnyPro/src/tlsClient/circl/ecc/goldilocks"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/sign"
 )
 
 const (

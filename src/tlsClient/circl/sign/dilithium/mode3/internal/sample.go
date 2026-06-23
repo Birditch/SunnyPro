@@ -3,9 +3,9 @@ package internal
 import (
 	"encoding/binary"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
-	"sunnypro/src/tlsClient/circl/simd/keccakf1600"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/simd/keccakf1600"
 )
 
 // DeriveX4Available indicates whether the system supports the quick fourway

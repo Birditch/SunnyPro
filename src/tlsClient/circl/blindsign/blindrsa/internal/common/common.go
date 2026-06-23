@@ -12,7 +12,7 @@ import (
 	"io"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/blindsign/blindrsa/internal/keys"
+	"SunnyPro/src/tlsClient/circl/blindsign/blindrsa/internal/keys"
 )
 
 // ConvertHashFunction converts a crypto.Hash function to an equivalent hash.Hash type.

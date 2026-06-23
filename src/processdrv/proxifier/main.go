@@ -22,8 +22,8 @@ import (
 	"time"
 	"unsafe"
 
-	"sunnypro/src/processdrv/info"
-	"sunnypro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/info"
+	"SunnyPro/src/processdrv/processcheck"
 )
 
 var HandleClientConn func(net.Conn)

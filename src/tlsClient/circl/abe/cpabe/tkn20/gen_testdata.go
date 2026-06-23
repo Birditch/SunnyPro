@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	cpabe "sunnypro/src/tlsClient/circl/abe/cpabe/tkn20"
+	cpabe "SunnyPro/src/tlsClient/circl/abe/cpabe/tkn20"
 )
 
 func writeToFile(name string, data []byte) {

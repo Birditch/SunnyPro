@@ -9,8 +9,8 @@ package k12
 import (
 	"encoding/binary"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/simd/keccakf1600"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/simd/keccakf1600"
 )
 
 const chunkSize = 8192 // aka B

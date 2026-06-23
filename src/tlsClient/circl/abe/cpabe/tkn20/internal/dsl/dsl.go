@@ -1,6 +1,6 @@
 package dsl
 
-import "sunnypro/src/tlsClient/circl/abe/cpabe/tkn20/internal/tkn"
+import "SunnyPro/src/tlsClient/circl/abe/cpabe/tkn20/internal/tkn"
 
 var AttrHashKey = []byte("attribute value hashing")
 

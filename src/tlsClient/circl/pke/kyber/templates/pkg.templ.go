@@ -15,7 +15,7 @@ import (
 	cryptoRand "crypto/rand"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/pke/kyber/{{.Pkg}}/internal"
+	"SunnyPro/src/tlsClient/circl/pke/kyber/{{.Pkg}}/internal"
 )
 
 const (

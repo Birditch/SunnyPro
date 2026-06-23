@@ -13,12 +13,12 @@ import (
 	"sync/atomic"
 	"syscall"
 
-	. "sunnypro/src/processdrv/info"
-	"sunnypro/src/processdrv/processcheck"
-	"sunnypro/src/processdrv/sunnynetudp"
-	"sunnypro/src/processdrv/tun/tun"
-	net2 "sunnypro/src/iphlpapi/net"
-	"sunnypro/src/public"
+	. "SunnyPro/src/processdrv/info"
+	"SunnyPro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/sunnynetudp"
+	"SunnyPro/src/processdrv/tun/tun"
+	net2 "SunnyPro/src/iphlpapi/net"
+	"SunnyPro/src/public"
 	"github.com/shirou/gopsutil/process"
 )
 

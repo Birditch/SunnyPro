@@ -11,8 +11,8 @@ package public
 import (
 	"bufio"
 	"bytes"
-	"sunnypro/src/sunnyproxy"
-	"sunnypro/src/websocket"
+	"SunnyPro/src/sunnyproxy"
+	"SunnyPro/src/websocket"
 	"net"
 	"sync"
 )

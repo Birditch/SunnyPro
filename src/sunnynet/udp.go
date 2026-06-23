@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"sync"
 
-	"sunnypro/src/call"
-	"sunnypro/src/processdrv/sunnynetudp"
-	"sunnypro/src/public"
+	"SunnyPro/src/call"
+	"SunnyPro/src/processdrv/sunnynetudp"
+	"SunnyPro/src/public"
 
 	"net"
 	"sync/atomic"

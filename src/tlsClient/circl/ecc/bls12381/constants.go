@@ -3,7 +3,7 @@ package bls12381
 import (
 	"errors"
 
-	"sunnypro/src/tlsClient/circl/ecc/bls12381/ff"
+	"SunnyPro/src/tlsClient/circl/ecc/bls12381/ff"
 )
 
 // Scalar represents positive integers in the range 0 <= x < Order.

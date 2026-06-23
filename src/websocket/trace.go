@@ -4,8 +4,8 @@
 package websocket
 
 import (
-	"sunnypro/src/http/httptrace"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/http/httptrace"
+	"SunnyPro/src/crypto/tls"
 )
 
 func doHandshakeWithTrace(trace *httptrace.ClientTrace, tlsConn *tls.Conn, cfg *tls.Config) error {

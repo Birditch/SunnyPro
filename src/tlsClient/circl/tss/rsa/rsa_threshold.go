@@ -18,7 +18,7 @@ import (
 	"math"
 	"math/big"
 
-	cmath "sunnypro/src/tlsClient/circl/math"
+	cmath "SunnyPro/src/tlsClient/circl/math"
 )
 
 // GenerateKey generates a RSA keypair for its use in RSA threshold signatures.

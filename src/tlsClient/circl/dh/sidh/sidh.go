@@ -4,10 +4,10 @@ import (
 	"errors"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/p434"
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/p503"
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/p751"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/p434"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/p503"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/p751"
 )
 
 // I keep it bool in order to be able to apply logical NOT.

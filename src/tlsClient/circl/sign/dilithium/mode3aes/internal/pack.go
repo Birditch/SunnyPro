@@ -3,7 +3,7 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
 )
 
 // Writes p with norm less than or equal η into buf, which must be of

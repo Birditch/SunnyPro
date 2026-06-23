@@ -1,8 +1,8 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/pke/kyber/internal/common"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/pke/kyber/internal/common"
 )
 
 // A Kyber.CPAPKE private key.

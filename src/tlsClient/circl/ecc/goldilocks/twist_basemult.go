@@ -3,7 +3,7 @@ package goldilocks
 import (
 	"crypto/subtle"
 
-	mlsb "sunnypro/src/tlsClient/circl/math/mlsbset"
+	mlsb "SunnyPro/src/tlsClient/circl/math/mlsbset"
 )
 
 const (

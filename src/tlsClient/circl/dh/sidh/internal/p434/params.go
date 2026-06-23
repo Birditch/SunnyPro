@@ -3,7 +3,7 @@ package p434
 //go:generate go run ../templates/gen.go P434
 
 import (
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 	"golang.org/x/sys/cpu"
 )
 

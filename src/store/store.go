@@ -17,7 +17,7 @@ import (
 	"strings"
 	"sync"
 
-	"sunnypro/src/model"
+	"SunnyPro/src/model"
 )
 
 // Store is the persistence interface consumed by the engine and bridge.

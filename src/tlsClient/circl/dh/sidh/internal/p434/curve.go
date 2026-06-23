@@ -5,7 +5,7 @@ package p434
 
 import (
 	"errors"
-	. "sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	. "SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 	"math"
 )
 

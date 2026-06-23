@@ -1,7 +1,7 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
 )
 
 // A vector of L polynomials.

@@ -4,7 +4,7 @@
 package x25519
 
 import (
-	fp "sunnypro/src/tlsClient/circl/math/fp25519"
+	fp "SunnyPro/src/tlsClient/circl/math/fp25519"
 	"golang.org/x/sys/cpu"
 )
 

@@ -15,7 +15,7 @@ import (
 	"fmt"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
 )
 
 // FuzzReduction is a fuzzer target for red64 function, which reduces t

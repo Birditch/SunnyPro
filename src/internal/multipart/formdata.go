@@ -7,8 +7,8 @@ package multipart
 import (
 	"bytes"
 	"errors"
-	"sunnypro/src/internal/godebug"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/internal/godebug"
+	"SunnyPro/src/internal/textproto"
 	"io"
 	"math"
 	"os"

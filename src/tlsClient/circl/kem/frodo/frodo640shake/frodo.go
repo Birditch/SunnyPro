@@ -7,8 +7,8 @@ import (
 	"crypto/subtle"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/kem"
 )
 
 const (

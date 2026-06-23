@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/public"
-	"sunnypro/src/websocket"
+	"SunnyPro/src/public"
+	"SunnyPro/src/websocket"
 )
 
 func (s *proxyRequest) handleWss() bool {

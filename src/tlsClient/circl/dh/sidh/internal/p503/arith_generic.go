@@ -9,7 +9,7 @@ package p503
 import (
 	"math/bits"
 
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 )
 
 // Compute z = x + y (mod p).

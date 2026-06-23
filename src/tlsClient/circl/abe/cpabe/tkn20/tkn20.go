@@ -14,8 +14,8 @@ import (
 	cryptoRand "crypto/rand"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/abe/cpabe/tkn20/internal/dsl"
-	"sunnypro/src/tlsClient/circl/abe/cpabe/tkn20/internal/tkn"
+	"SunnyPro/src/tlsClient/circl/abe/cpabe/tkn20/internal/dsl"
+	"SunnyPro/src/tlsClient/circl/abe/cpabe/tkn20/internal/tkn"
 )
 
 type PublicKey struct {

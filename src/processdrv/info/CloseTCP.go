@@ -4,8 +4,8 @@
 package info
 
 import (
-	"sunnypro/src/processdrv/processcheck"
-	"sunnypro/src/iphlpapi"
+	"SunnyPro/src/processdrv/processcheck"
+	"SunnyPro/src/iphlpapi"
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"os/exec"
 	"strconv"

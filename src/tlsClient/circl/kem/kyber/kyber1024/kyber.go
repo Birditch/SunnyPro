@@ -13,9 +13,9 @@ import (
 	"io"
 
 	cryptoRand "crypto/rand"
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/kem"
-	cpapke "sunnypro/src/tlsClient/circl/pke/kyber/kyber1024"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/kem"
+	cpapke "SunnyPro/src/tlsClient/circl/pke/kyber/kyber1024"
 )
 
 const (

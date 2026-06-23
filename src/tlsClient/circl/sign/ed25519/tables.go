@@ -1,6 +1,6 @@
 package ed25519
 
-import fp "sunnypro/src/tlsClient/circl/math/fp25519"
+import fp "SunnyPro/src/tlsClient/circl/math/fp25519"
 
 var tabSign = [fxV][fx2w1]pointR3{
 	{

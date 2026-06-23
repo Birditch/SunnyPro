@@ -13,10 +13,10 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"sunnypro/src/processdrv/sunnynetudp"
-	"sunnypro/src/processdrv/tun/getpackagename"
-	"sunnypro/src/processdrv/tun/tunpublic"
-	"sunnypro/src/public"
+	"SunnyPro/src/processdrv/sunnynetudp"
+	"SunnyPro/src/processdrv/tun/getpackagename"
+	"SunnyPro/src/processdrv/tun/tunpublic"
+	"SunnyPro/src/public"
 )
 
 type connEntry struct {

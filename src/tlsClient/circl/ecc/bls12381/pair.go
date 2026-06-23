@@ -1,6 +1,6 @@
 package bls12381
 
-import "sunnypro/src/tlsClient/circl/ecc/bls12381/ff"
+import "SunnyPro/src/tlsClient/circl/ecc/bls12381/ff"
 
 // Pair calculates the ate-pairing of P and Q.
 func Pair(P *G1, Q *G2) *Gt {

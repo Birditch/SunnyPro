@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
-	"sunnypro/src/tlsClient/circl/sign/dilithium/mode5"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/mode5"
 )
 
 // implMode5 implements the mode.Mode interface for Dilithium5.

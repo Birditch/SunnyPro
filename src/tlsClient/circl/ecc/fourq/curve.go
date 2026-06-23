@@ -3,7 +3,7 @@ package fourq
 import (
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
 )
 
 // Size of scalars used for point multiplication.

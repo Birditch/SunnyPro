@@ -5,7 +5,7 @@ package websocket
 
 import (
 	"context"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 	"net"
 	"net/url"
 )

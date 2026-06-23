@@ -6,7 +6,7 @@
 // To enable set CurvePreferences with the desired scheme as the first element:
 //
 //   import (
-//       "sunnypro/src/crypto/tls"
+//       "SunnyPro/src/crypto/tls"
 //
 //          [...]
 //
@@ -24,8 +24,8 @@ import (
 
 	"crypto/ecdh"
 
-	"sunnypro/src/tlsClient/circl/kem"
-	"sunnypro/src/tlsClient/circl/kem/hybrid"
+	"SunnyPro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/kem/hybrid"
 )
 
 // Either *ecdh.PrivateKey or *kemPrivateKey

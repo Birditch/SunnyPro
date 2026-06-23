@@ -1,6 +1,6 @@
 package goldilocks
 
-import fp "sunnypro/src/tlsClient/circl/math/fp448"
+import fp "SunnyPro/src/tlsClient/circl/math/fp448"
 
 var tabFixMult = [fxV][fx2w1]preTwistPointAffine{
 	{

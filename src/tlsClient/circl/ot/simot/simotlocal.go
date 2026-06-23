@@ -8,7 +8,7 @@ import (
 	"errors"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/group"
+	"SunnyPro/src/tlsClient/circl/group"
 	"golang.org/x/crypto/sha3"
 )
 

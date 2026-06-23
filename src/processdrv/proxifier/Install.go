@@ -4,8 +4,8 @@
 package proxifier
 
 import (
-	"sunnypro/src/processdrv/info"
-	"sunnypro/src/resource"
+	"SunnyPro/src/processdrv/info"
+	"SunnyPro/src/resource"
 	"os"
 	"os/exec"
 	"runtime"

@@ -3,7 +3,7 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
 )
 
 // A k by l matrix of polynomials.

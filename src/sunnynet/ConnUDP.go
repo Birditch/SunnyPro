@@ -1,9 +1,9 @@
 package sunnynet
 
 import (
-	"sunnypro/src/crosscompiled"
-	"sunnypro/src/iface"
-	"sunnypro/src/processdrv/sunnynetudp"
+	"SunnyPro/src/crosscompiled"
+	"SunnyPro/src/iface"
+	"SunnyPro/src/processdrv/sunnynetudp"
 )
 
 type ConnUDP iface.ConnUDPCall

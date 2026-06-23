@@ -3,7 +3,7 @@ package goldilocks
 import (
 	"fmt"
 
-	fp "sunnypro/src/tlsClient/circl/math/fp448"
+	fp "SunnyPro/src/tlsClient/circl/math/fp448"
 )
 
 type twistPoint struct{ x, y, z, ta, tb fp.Elt }

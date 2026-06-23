@@ -3,9 +3,9 @@ package httpclient
 import (
 	"context"
 	"fmt"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/http"
-	"sunnypro/src/http/http2"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/http"
+	"SunnyPro/src/http/http2"
 	"net"
 	"strings"
 	"time"

@@ -4,7 +4,7 @@
 package x448
 
 import (
-	fp "sunnypro/src/tlsClient/circl/math/fp448"
+	fp "SunnyPro/src/tlsClient/circl/math/fp448"
 	"golang.org/x/sys/cpu"
 )
 

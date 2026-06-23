@@ -2,7 +2,7 @@ package javajni
 
 import (
 	"fmt"
-	"sunnypro/src/javaapi/sig"
+	"SunnyPro/src/javaapi/sig"
 	"strconv"
 )
 

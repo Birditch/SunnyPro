@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"math/bits"
 
-	"sunnypro/src/tlsClient/circl/math/fp448"
+	"SunnyPro/src/tlsClient/circl/math/fp448"
 )
 
 func doubleGeneric(x, z *fp448.Elt) {

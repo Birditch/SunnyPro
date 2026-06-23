@@ -11,7 +11,7 @@ import (
 	"fmt"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
 )
 
 // EltG is a group element.

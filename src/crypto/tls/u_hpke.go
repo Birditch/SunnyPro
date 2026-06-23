@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	"sunnypro/src/tlsClient/circl/hpke"
-	"sunnypro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/hpke"
+	"SunnyPro/src/tlsClient/circl/kem"
 )
 
 type HPKERawPublicKey = []byte

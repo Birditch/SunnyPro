@@ -7,7 +7,7 @@
 package p751
 
 import (
-	. "sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	. "SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 )
 
 // If choice = 0, leave x unchanged. If choice = 1, sets x to y.

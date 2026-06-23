@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"io"
 
-	pairing "sunnypro/src/tlsClient/circl/ecc/bls12381"
+	pairing "SunnyPro/src/tlsClient/circl/ecc/bls12381"
 )
 
 type PublicParams struct {

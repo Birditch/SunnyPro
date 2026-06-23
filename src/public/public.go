@@ -25,9 +25,9 @@ import (
 	"sync"
 	"unsafe"
 
-	"sunnypro/src/readwriteobject"
-	"sunnypro/src/sunnyproxy"
-	"sunnypro/src/http"
+	"SunnyPro/src/readwriteobject"
+	"SunnyPro/src/sunnyproxy"
+	"SunnyPro/src/http"
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"golang.org/x/text/transform"
 )

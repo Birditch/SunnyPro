@@ -26,9 +26,9 @@ import (
 	"strings"
 	"sync"
 
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 
-	 "sunnypro/src/http"
+	 "SunnyPro/src/http"
 
 	"golang.org/x/net/http/httpguts"
 )

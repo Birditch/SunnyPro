@@ -1,9 +1,9 @@
 package tls_client
 
 import (
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/crypto/tls/dicttls"
-	"sunnypro/src/http/http2"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls/dicttls"
+	"SunnyPro/src/http/http2"
 )
 
 var H2SettingsMap = map[string]http2.SettingID{

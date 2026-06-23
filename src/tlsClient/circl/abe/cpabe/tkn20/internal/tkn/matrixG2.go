@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	pairing "sunnypro/src/tlsClient/circl/ecc/bls12381"
+	pairing "SunnyPro/src/tlsClient/circl/ecc/bls12381"
 )
 
 // matrixG2 represents a matrix of G2 elements. They are stored in row-major order.

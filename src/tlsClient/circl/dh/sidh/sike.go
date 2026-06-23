@@ -5,8 +5,8 @@ import (
 	"errors"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
-	"sunnypro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
 )
 
 // SIKE KEM interface.

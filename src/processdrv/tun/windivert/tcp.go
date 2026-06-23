@@ -10,9 +10,9 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"sunnypro/src/processdrv/processcheck"
-	"sunnypro/src/iphlpapi"
-	CrossCompiled "sunnypro/src/iphlpapi/net"
+	"SunnyPro/src/processdrv/processcheck"
+	"SunnyPro/src/iphlpapi"
+	CrossCompiled "SunnyPro/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
 )
 

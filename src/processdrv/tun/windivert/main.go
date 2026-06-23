@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"sunnypro/src/processdrv/tun/tun"
+	"SunnyPro/src/processdrv/tun/tun"
 )
 
 var _myPid = int32(os.Getpid())

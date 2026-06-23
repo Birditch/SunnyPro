@@ -1,7 +1,7 @@
 package sunnynet
 
 import (
-	"sunnypro/src/public"
+	"SunnyPro/src/public"
 	"sync"
 )
 

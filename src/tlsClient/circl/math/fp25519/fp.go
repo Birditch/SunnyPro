@@ -4,7 +4,7 @@ package fp25519
 import (
 	"errors"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
 )
 
 // Size in bytes of an element.

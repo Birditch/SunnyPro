@@ -19,13 +19,13 @@ package schemes
 import (
 	"strings"
 
-	"sunnypro/src/tlsClient/circl/hpke"
-	"sunnypro/src/tlsClient/circl/kem"
-	"sunnypro/src/tlsClient/circl/kem/frodo/frodo640shake"
-	"sunnypro/src/tlsClient/circl/kem/hybrid"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber1024"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber512"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber768"
+	"SunnyPro/src/tlsClient/circl/hpke"
+	"SunnyPro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/kem/frodo/frodo640shake"
+	"SunnyPro/src/tlsClient/circl/kem/hybrid"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber1024"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber512"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber768"
 )
 
 var allSchemes = [...]kem.Scheme{

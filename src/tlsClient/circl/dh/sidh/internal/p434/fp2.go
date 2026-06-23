@@ -4,7 +4,7 @@
 package p434
 
 import (
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 )
 
 // Montgomery multiplication. Input values must be already

@@ -1,7 +1,7 @@
 package common
 
 import (
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common/params"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common/params"
 )
 
 const (

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"sunnypro/src/crypto/tls/dicttls"
+	"SunnyPro/src/crypto/tls/dicttls"
 )
 
 var ErrUnknownExtension = errors.New("extension name is unknown to the dictionary")

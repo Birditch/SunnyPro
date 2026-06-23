@@ -18,7 +18,7 @@ import (
 	"io"
 	"time"
 
-	circlSign "sunnypro/src/tlsClient/circl/sign"
+	circlSign "SunnyPro/src/tlsClient/circl/sign"
 )
 
 // serverHandshakeState contains details of a server handshake in progress.

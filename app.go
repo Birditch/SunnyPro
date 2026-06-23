@@ -6,10 +6,10 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"sunnypro/src/engine"
-	"sunnypro/src/eventbus"
-	"sunnypro/src/model"
-	"sunnypro/src/store"
+	"SunnyPro/src/engine"
+	"SunnyPro/src/eventbus"
+	"SunnyPro/src/model"
+	"SunnyPro/src/store"
 )
 
 // App is the Wails-bound bridge between the Go data plane and the React/MUI UI.

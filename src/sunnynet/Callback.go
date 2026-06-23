@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	"sunnypro/src/call"
-	"sunnypro/src/dns"
-	"sunnypro/src/public"
+	"SunnyPro/src/call"
+	"SunnyPro/src/dns"
+	"SunnyPro/src/public"
 )
 
 const debug = "Debug"

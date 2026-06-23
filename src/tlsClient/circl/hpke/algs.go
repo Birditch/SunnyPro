@@ -11,11 +11,11 @@ import (
 	"hash"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/dh/x25519"
-	"sunnypro/src/tlsClient/circl/dh/x448"
-	"sunnypro/src/tlsClient/circl/ecc/p384"
-	"sunnypro/src/tlsClient/circl/kem"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber768"
+	"SunnyPro/src/tlsClient/circl/dh/x25519"
+	"SunnyPro/src/tlsClient/circl/dh/x448"
+	"SunnyPro/src/tlsClient/circl/ecc/p384"
+	"SunnyPro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber768"
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/crypto/hkdf"
 )

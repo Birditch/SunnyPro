@@ -3,7 +3,7 @@ package p503
 //go:generate go run ../templates/gen.go P503
 
 import (
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 	"golang.org/x/sys/cpu"
 )
 

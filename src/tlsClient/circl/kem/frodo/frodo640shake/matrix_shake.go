@@ -1,7 +1,7 @@
 package frodo640shake
 
 import (
-	"sunnypro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
 )
 
 func expandSeedIntoA(A *nByNU16, seed *[seedASize]byte, xof *sha3.State) {

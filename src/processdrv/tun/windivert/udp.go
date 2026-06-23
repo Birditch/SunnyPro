@@ -13,8 +13,8 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"sunnypro/src/processdrv/sunnynetudp"
-	"sunnypro/src/public"
+	"SunnyPro/src/processdrv/sunnynetudp"
+	"SunnyPro/src/public"
 )
 
 type expiryUDP struct {

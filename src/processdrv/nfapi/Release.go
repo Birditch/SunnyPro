@@ -6,9 +6,9 @@ package nfapi
 import "C"
 import (
 	_ "embed"
-	"sunnypro/src/processdrv/info"
-	. "sunnypro/src/processdrv/info"
-	"sunnypro/src/resource"
+	"SunnyPro/src/processdrv/info"
+	. "SunnyPro/src/processdrv/info"
+	"SunnyPro/src/resource"
 	"os"
 	"path/filepath"
 	"strings"

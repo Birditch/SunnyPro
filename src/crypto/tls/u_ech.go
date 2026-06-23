@@ -8,8 +8,8 @@ import (
 	"math/big"
 	"sync"
 
-	"sunnypro/src/tlsClient/circl/hpke"
-	"sunnypro/src/crypto/tls/dicttls"
+	"SunnyPro/src/tlsClient/circl/hpke"
+	"SunnyPro/src/crypto/tls/dicttls"
 )
 
 // Unstable API: This is a work in progress and may change in the future. Using

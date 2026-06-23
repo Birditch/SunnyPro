@@ -1,6 +1,6 @@
 package bls12381
 
-import "sunnypro/src/tlsClient/circl/ecc/bls12381/ff"
+import "SunnyPro/src/tlsClient/circl/ecc/bls12381/ff"
 
 func doubleAndLine(P *G2, l *line) {
 	// Reference:

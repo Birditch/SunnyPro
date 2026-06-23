@@ -3,8 +3,8 @@ package oprf
 import (
 	"crypto/rand"
 
-	"sunnypro/src/tlsClient/circl/group"
-	"sunnypro/src/tlsClient/circl/zk/dleq"
+	"SunnyPro/src/tlsClient/circl/group"
+	"SunnyPro/src/tlsClient/circl/zk/dleq"
 )
 
 type client struct{ params }

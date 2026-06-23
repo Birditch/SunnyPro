@@ -4,7 +4,7 @@ import (
 	"strings"
 	"sync"
 
-	"sunnypro/src/public"
+	"SunnyPro/src/public"
 )
 
 type DrvInfo interface {

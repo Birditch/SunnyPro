@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/sign/dilithium/internal/common"
-	"sunnypro/src/tlsClient/circl/sign/dilithium/mode3aes"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/internal/common"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/mode3aes"
 )
 
 // implMode3AES implements the mode.Mode interface for Dilithium3-AES.

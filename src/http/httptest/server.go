@@ -7,14 +7,14 @@
 package httptest
 
 import (
-	 "sunnypro/src/crypto/tls"
+	 "SunnyPro/src/crypto/tls"
 	"crypto/x509"
 	"flag"
 	"fmt"
 	"log"
 	"net"
-	"sunnypro/src/http"
-	"sunnypro/src/http/internal/testcert"
+	"SunnyPro/src/http"
+	"SunnyPro/src/http/internal/testcert"
 	"os"
 	"strings"
 	"sync"

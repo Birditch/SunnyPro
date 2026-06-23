@@ -28,7 +28,7 @@ import (
 	"runtime"
 	"strings"
 
-	"sunnypro/src/goscriptcode/yaegi/extract"
+	"SunnyPro/src/goscriptcode/yaegi/extract"
 )
 
 var (

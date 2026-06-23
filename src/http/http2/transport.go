@@ -13,7 +13,7 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/internal/textproto"
 	"io"
 	"io/ioutil"
 	"log"
@@ -27,12 +27,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 
-	"sunnypro/src/http"
-	"sunnypro/src/http/httptrace"
+	"SunnyPro/src/http"
+	"SunnyPro/src/http/httptrace"
 
-	"sunnypro/src/http/http2/hpack"
+	"SunnyPro/src/http/http2/hpack"
 	"golang.org/x/net/http/httpguts"
 	"golang.org/x/net/idna"
 )

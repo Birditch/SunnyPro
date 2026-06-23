@@ -6,7 +6,7 @@ package tun
 import (
 	"os"
 
-	"sunnypro/src/javaapi"
+	"SunnyPro/src/javaapi"
 )
 
 func LogError(msg string) {

@@ -4,7 +4,7 @@
 package goscriptcode
 
 import (
-	"sunnypro/src/iface"
+	"SunnyPro/src/iface"
 )
 
 type GoScriptTypeHTTP func(iface.ConnHTTPScriptCall)

@@ -8,7 +8,7 @@ package httputil
 
 import (
 	"io"
-	"sunnypro/src/http/internal"
+	"SunnyPro/src/http/internal"
 )
 
 // NewChunkedReader returns a new chunkedReader that translates the data read from r

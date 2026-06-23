@@ -9,7 +9,7 @@ package boring
 import (
 	"crypto"
 	"crypto/cipher"
-	"sunnypro/src/crypto/internal/boring/sig"
+	"SunnyPro/src/crypto/internal/boring/sig"
 	"hash"
 )
 

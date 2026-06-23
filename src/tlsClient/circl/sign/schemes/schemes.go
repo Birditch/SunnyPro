@@ -11,11 +11,11 @@ package schemes
 import (
 	"strings"
 
-	"sunnypro/src/tlsClient/circl/sign"
-	"sunnypro/src/tlsClient/circl/sign/ed25519"
-	"sunnypro/src/tlsClient/circl/sign/ed448"
-	"sunnypro/src/tlsClient/circl/sign/eddilithium2"
-	"sunnypro/src/tlsClient/circl/sign/eddilithium3"
+	"SunnyPro/src/tlsClient/circl/sign"
+	"SunnyPro/src/tlsClient/circl/sign/ed25519"
+	"SunnyPro/src/tlsClient/circl/sign/ed448"
+	"SunnyPro/src/tlsClient/circl/sign/eddilithium2"
+	"SunnyPro/src/tlsClient/circl/sign/eddilithium3"
 )
 
 var allSchemes = [...]sign.Scheme{

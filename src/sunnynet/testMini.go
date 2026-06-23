@@ -6,7 +6,7 @@ package sunnynet
 import (
 	"io"
 
-	"sunnypro/src/http"
+	"SunnyPro/src/http"
 )
 
 // 是否是用户自定义脚本编辑请求

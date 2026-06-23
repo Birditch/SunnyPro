@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sunnypro/src/iphlpapi/common"
+	"SunnyPro/src/iphlpapi/common"
 	"golang.org/x/sys/windows"
 )
 

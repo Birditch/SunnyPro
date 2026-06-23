@@ -1,4 +1,4 @@
-module sunnypro
+module SunnyPro
 
 go 1.24.1
 

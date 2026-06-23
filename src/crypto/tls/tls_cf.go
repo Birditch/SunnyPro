@@ -4,9 +4,9 @@
 package tls
 
 import (
-	circlPki "sunnypro/src/tlsClient/circl/pki"
-	circlSign "sunnypro/src/tlsClient/circl/sign"
-	"sunnypro/src/tlsClient/circl/sign/eddilithium3"
+	circlPki "SunnyPro/src/tlsClient/circl/pki"
+	circlSign "SunnyPro/src/tlsClient/circl/sign"
+	"SunnyPro/src/tlsClient/circl/sign/eddilithium3"
 )
 
 // To add a signature scheme from Circl

@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/dh/x25519"
-	"sunnypro/src/tlsClient/circl/dh/x448"
-	"sunnypro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/dh/x25519"
+	"SunnyPro/src/tlsClient/circl/dh/x448"
+	"SunnyPro/src/tlsClient/circl/kem"
 )
 
 type xKEM struct {

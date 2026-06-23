@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/http/httptrace"
-	"sunnypro/src/http/internal/ascii"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/http/httptrace"
+	"SunnyPro/src/http/internal/ascii"
+	"SunnyPro/src/internal/textproto"
 
 	"golang.org/x/net/http/httpguts"
 )

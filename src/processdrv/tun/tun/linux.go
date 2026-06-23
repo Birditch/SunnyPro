@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/processdrv/tun/tunpublic"
-	CrossCompiled "sunnypro/src/iphlpapi/net"
+	"SunnyPro/src/processdrv/tun/tunpublic"
+	CrossCompiled "SunnyPro/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
 	"github.com/songgao/water" // TUN 设备
 )

@@ -26,7 +26,7 @@ import (
 	"os"
 	"strings"
 
-	circlSign "sunnypro/src/tlsClient/circl/sign"
+	circlSign "SunnyPro/src/tlsClient/circl/sign"
 )
 
 // Server returns a new TLS server side connection

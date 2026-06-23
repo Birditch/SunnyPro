@@ -3,7 +3,7 @@
 
 package getpackagename
 
-import JavaJni "sunnypro/src/javaapi"
+import JavaJni "SunnyPro/src/javaapi"
 
 const (
 	ProtocolTCP = 6  // IPPROTO_TCP

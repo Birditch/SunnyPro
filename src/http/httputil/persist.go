@@ -9,8 +9,8 @@ import (
 	"errors"
 	"io"
 	"net"
-	"sunnypro/src/http"
-	 "sunnypro/src/internal/textproto"
+	"SunnyPro/src/http"
+	 "SunnyPro/src/internal/textproto"
 	"sync"
 )
 

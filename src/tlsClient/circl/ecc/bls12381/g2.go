@@ -5,8 +5,8 @@ import (
 	"crypto/subtle"
 	"fmt"
 
-	"sunnypro/src/tlsClient/circl/ecc/bls12381/ff"
-	"sunnypro/src/tlsClient/circl/expander"
+	"SunnyPro/src/tlsClient/circl/ecc/bls12381/ff"
+	"SunnyPro/src/tlsClient/circl/expander"
 )
 
 // G2Size is the length in bytes of an element in G2 in uncompressed form..

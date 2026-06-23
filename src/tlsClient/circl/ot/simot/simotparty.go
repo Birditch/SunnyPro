@@ -1,6 +1,6 @@
 package simot
 
-import "sunnypro/src/tlsClient/circl/group"
+import "SunnyPro/src/tlsClient/circl/group"
 
 type Sender struct {
 	index   int           // Indicate which OT

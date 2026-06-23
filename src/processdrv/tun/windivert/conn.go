@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/processcheck"
 )
 
 type DevConn struct {

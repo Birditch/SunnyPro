@@ -5,9 +5,9 @@ import (
 	"encoding/binary"
 	"math/bits"
 
-	"sunnypro/src/tlsClient/circl/internal/conv"
-	"sunnypro/src/tlsClient/circl/math"
-	fp "sunnypro/src/tlsClient/circl/math/fp25519"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/math"
+	fp "SunnyPro/src/tlsClient/circl/math/fp25519"
 )
 
 var paramD = fp.Elt{

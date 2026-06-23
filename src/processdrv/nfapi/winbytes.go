@@ -10,8 +10,8 @@ import (
 	"reflect"
 	"unsafe"
 
-	. "sunnypro/src/processdrv/info"
-	"sunnypro/src/processdrv/nfapi/basetype"
+	. "SunnyPro/src/processdrv/info"
+	"SunnyPro/src/processdrv/nfapi/basetype"
 )
 
 const (

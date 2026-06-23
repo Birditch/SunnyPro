@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 )
 
 type CandidateCipherSuites struct {

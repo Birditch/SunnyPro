@@ -8,8 +8,8 @@ import (
 	"crypto/subtle"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/kem"
-	"sunnypro/src/tlsClient/circl/xof"
+	"SunnyPro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/xof"
 )
 
 type cPublicKey struct {

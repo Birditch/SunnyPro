@@ -8,8 +8,8 @@ import (
 	"math/big"
 
 	r255 "github.com/bwesterb/go-ristretto"
-	"sunnypro/src/tlsClient/circl/expander"
-	"sunnypro/src/tlsClient/circl/internal/conv"
+	"SunnyPro/src/tlsClient/circl/expander"
+	"SunnyPro/src/tlsClient/circl/internal/conv"
 )
 
 // Ristretto255 is a quotient group generated from the edwards25519 curve.

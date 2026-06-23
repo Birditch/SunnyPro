@@ -28,9 +28,9 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/http/httptrace"
-	"sunnypro/src/internal/textproto"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/http/httptrace"
+	"SunnyPro/src/internal/textproto"
 	"io"
 	"io/fs"
 	"log"
@@ -8158,7 +8158,7 @@ func (cc *http2ClientConn) closeForLostPing() {
 
 // errRequestCanceled is a copy of net/http's errRequestCanceled because it's not
 // exported. At least they'll be DeepEqual for h1-vs-h2 comparisons tests.
-var http2errRequestCanceled = errors.New("sunnypro/src/http: request canceled")
+var http2errRequestCanceled = errors.New("SunnyPro/src/http: request canceled")
 
 func http2commaSeparatedTrailers(req *Request) (string, error) {
 	keys := make([]string, 0, len(req.Trailer))
@@ -9579,7 +9579,7 @@ func (b http2transportResponseBody) Read(p []byte) (n int, err error) {
 		if int64(n) > cs.bytesRemain {
 			n = int(cs.bytesRemain)
 			if err == nil {
-				err = errors.New("sunnypro/src/http: server replied with more than declared Content-Length; truncated")
+				err = errors.New("SunnyPro/src/http: server replied with more than declared Content-Length; truncated")
 				cs.abortStream(err)
 			}
 			cs.readErr = err

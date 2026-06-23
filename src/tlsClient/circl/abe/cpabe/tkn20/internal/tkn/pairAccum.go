@@ -3,7 +3,7 @@ package tkn
 import (
 	"fmt"
 
-	pairing "sunnypro/src/tlsClient/circl/ecc/bls12381"
+	pairing "SunnyPro/src/tlsClient/circl/ecc/bls12381"
 )
 
 type pairAccum struct {

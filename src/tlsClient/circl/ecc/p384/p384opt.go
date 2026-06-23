@@ -7,7 +7,7 @@ import (
 	"crypto/subtle"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/math"
+	"SunnyPro/src/tlsClient/circl/math"
 )
 
 type curve struct{}

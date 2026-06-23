@@ -9,12 +9,12 @@ package cgi
 
 import (
 	"bufio"
-	 "sunnypro/src/crypto/tls"
+	 "SunnyPro/src/crypto/tls"
 	"errors"
 	"fmt"
 	"io"
 	"net"
-	"sunnypro/src/http"
+	"SunnyPro/src/http"
 	"net/url"
 	"os"
 	"strconv"

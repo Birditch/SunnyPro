@@ -8,10 +8,10 @@ package httptrace
 
 import (
 	"context"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/internal/nettrace"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/internal/nettrace"
 	"net"
-	 "sunnypro/src/internal/textproto"
+	 "SunnyPro/src/internal/textproto"
 	"reflect"
 	"time"
 )

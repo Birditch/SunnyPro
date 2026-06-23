@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	circlSign "sunnypro/src/tlsClient/circl/sign"
+	circlSign "SunnyPro/src/tlsClient/circl/sign"
 )
 
 type clientHandshakeState struct {

@@ -7,7 +7,7 @@
 
 package websocket
 
-import "sunnypro/src/crypto/tls"
+import "SunnyPro/src/crypto/tls"
 
 func cloneTLSConfig(cfg *tls.Config) *tls.Config {
 	if cfg == nil {

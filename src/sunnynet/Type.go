@@ -2,8 +2,8 @@ package sunnynet
 
 import (
 	"fmt"
-	"sunnypro/src/readwriteobject"
-	"sunnypro/src/http"
+	"SunnyPro/src/readwriteobject"
+	"SunnyPro/src/http"
 )
 
 type errorRW struct {

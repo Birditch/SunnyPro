@@ -5,8 +5,8 @@ import (
 	"crypto/rsa"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/tss/rsa/internal"
-	pss2 "sunnypro/src/tlsClient/circl/tss/rsa/internal/pss"
+	"SunnyPro/src/tlsClient/circl/tss/rsa/internal"
+	pss2 "SunnyPro/src/tlsClient/circl/tss/rsa/internal/pss"
 )
 
 type Padder interface {

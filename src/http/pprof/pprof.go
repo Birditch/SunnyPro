@@ -11,10 +11,10 @@
 //
 // To use pprof, link this package into your program:
 //
-//	import _ "sunnypro/src/http/pprof"
+//	import _ "SunnyPro/src/http/pprof"
 //
 // If your application is not already running an http server, you
-// need to start one. Add "sunnypro/src/http" and "log" to your imports and
+// need to start one. Add "SunnyPro/src/http" and "log" to your imports and
 // the following code to your main function:
 //
 //	go func() {
@@ -66,8 +66,8 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"sunnypro/src/http"
-	"sunnypro/src/internal/profile"
+	"SunnyPro/src/http"
+	"SunnyPro/src/internal/profile"
 	"html"
 	"io"
 	"log"

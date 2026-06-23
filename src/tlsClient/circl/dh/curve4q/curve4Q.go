@@ -1,6 +1,6 @@
 package curve4q
 
-import "sunnypro/src/tlsClient/circl/ecc/fourq"
+import "SunnyPro/src/tlsClient/circl/ecc/fourq"
 
 // Size is the size in bytes of keys.
 const Size = 32

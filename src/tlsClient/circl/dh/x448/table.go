@@ -1,6 +1,6 @@
 package x448
 
-import fp "sunnypro/src/tlsClient/circl/math/fp448"
+import fp "SunnyPro/src/tlsClient/circl/math/fp448"
 
 // tableGenerator contains the set of points:
 //

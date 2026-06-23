@@ -12,11 +12,11 @@ import (
 	"strings"
 	"testing"
 
-	"sunnypro/src/goscriptcode/yaegi/interp"
-	"sunnypro/src/goscriptcode/yaegi/stdlib"
-	"sunnypro/src/goscriptcode/yaegi/stdlib/syscall"
-	"sunnypro/src/goscriptcode/yaegi/stdlib/unrestricted"
-	"sunnypro/src/goscriptcode/yaegi/stdlib/unsafe"
+	"SunnyPro/src/goscriptcode/yaegi/interp"
+	"SunnyPro/src/goscriptcode/yaegi/stdlib"
+	"SunnyPro/src/goscriptcode/yaegi/stdlib/syscall"
+	"SunnyPro/src/goscriptcode/yaegi/stdlib/unrestricted"
+	"SunnyPro/src/goscriptcode/yaegi/stdlib/unsafe"
 )
 
 func test(arg []string) (err error) {

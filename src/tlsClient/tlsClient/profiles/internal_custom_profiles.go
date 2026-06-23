@@ -3,8 +3,8 @@ package profiles
 import (
 	"math"
 
-	"sunnypro/src/http/http2"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/http/http2"
+	"SunnyPro/src/crypto/tls"
 )
 
 var MMSIos2 = getMMSClientProfile2()

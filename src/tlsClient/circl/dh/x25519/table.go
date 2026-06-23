@@ -1,6 +1,6 @@
 package x25519
 
-import "sunnypro/src/tlsClient/circl/math/fp25519"
+import "SunnyPro/src/tlsClient/circl/math/fp25519"
 
 // tableGenerator contains the set of points:
 //

@@ -20,7 +20,7 @@ import (
 	"runtime"
 	"unsafe"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
 	"golang.org/x/sys/cpu"
 )
 

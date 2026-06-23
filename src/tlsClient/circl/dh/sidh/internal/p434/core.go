@@ -5,7 +5,7 @@ package p434
 
 import (
 	crand "crypto/rand"
-	. "sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	. "SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 )
 
 // -----------------------------------------------------------------------------

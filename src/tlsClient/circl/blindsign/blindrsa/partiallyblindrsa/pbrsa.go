@@ -11,8 +11,8 @@ import (
 	"io"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/blindsign/blindrsa/internal/common"
-	"sunnypro/src/tlsClient/circl/blindsign/blindrsa/internal/keys"
+	"SunnyPro/src/tlsClient/circl/blindsign/blindrsa/internal/common"
+	"SunnyPro/src/tlsClient/circl/blindsign/blindrsa/internal/keys"
 	"golang.org/x/crypto/hkdf"
 )
 

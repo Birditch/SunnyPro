@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sunnypro/src/goscriptcode/yaegi/interp"
+	"SunnyPro/src/goscriptcode/yaegi/interp"
 	"golang.org/x/sys/windows"
 )
 

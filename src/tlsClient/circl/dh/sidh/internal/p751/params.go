@@ -3,7 +3,7 @@ package p751
 //go:generate go run ../templates/gen.go P751
 
 import (
-	"sunnypro/src/tlsClient/circl/dh/sidh/internal/common"
+	"SunnyPro/src/tlsClient/circl/dh/sidh/internal/common"
 	"golang.org/x/sys/cpu"
 )
 

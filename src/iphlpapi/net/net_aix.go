@@ -12,7 +12,7 @@ import (
 	"strings"
 	"syscall"
 
-	"sunnypro/src/iphlpapi/common"
+	"SunnyPro/src/iphlpapi/common"
 )
 
 func parseNetstatI(output string) ([]IOCountersStat, error) {

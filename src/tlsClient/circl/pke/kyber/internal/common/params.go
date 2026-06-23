@@ -1,7 +1,7 @@
 package common
 
 import (
-	"sunnypro/src/tlsClient/circl/pke/kyber/internal/common/params"
+	"SunnyPro/src/tlsClient/circl/pke/kyber/internal/common/params"
 )
 
 const (

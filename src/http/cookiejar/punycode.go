@@ -8,7 +8,7 @@ package cookiejar
 
 import (
 	"fmt"
-	"sunnypro/src/http/internal/ascii"
+	"SunnyPro/src/http/internal/ascii"
 	"strings"
 	"unicode/utf8"
 )

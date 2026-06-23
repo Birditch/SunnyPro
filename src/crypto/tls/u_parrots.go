@@ -15,7 +15,7 @@ import (
 	"sort"
 	"strconv"
 
-	"sunnypro/src/crypto/tls/dicttls"
+	"SunnyPro/src/crypto/tls/dicttls"
 )
 
 var ErrUnknownClientHelloID = errors.New("tls: unknown ClientHelloID")

@@ -1,7 +1,7 @@
 package x25519
 
 import (
-	fp "sunnypro/src/tlsClient/circl/math/fp25519"
+	fp "SunnyPro/src/tlsClient/circl/math/fp25519"
 )
 
 // ladderJoye calculates a fixed-point multiplication with the generator point.

@@ -4,8 +4,8 @@
 package tun
 
 import (
-	"sunnypro/src/processdrv/processcheck"
-	"sunnypro/src/processdrv/tun/tun"
+	"SunnyPro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/tun/tun"
 )
 
 var dev = tun.NewTun{}

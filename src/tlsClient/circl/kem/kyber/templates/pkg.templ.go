@@ -16,9 +16,9 @@ import (
 	"crypto/subtle"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/kem"
-	cpapke "sunnypro/src/tlsClient/circl/pke/kyber/{{.Pkg}}"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/kem"
+	cpapke "SunnyPro/src/tlsClient/circl/pke/kyber/{{.Pkg}}"
 	cryptoRand "crypto/rand"
 )
 

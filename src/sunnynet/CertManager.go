@@ -2,9 +2,9 @@ package sunnynet
 
 import (
 	"crypto/x509"
-	"sunnypro/src/certificate"
-	"sunnypro/src/httpcertificate"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/certificate"
+	"SunnyPro/src/httpcertificate"
+	"SunnyPro/src/crypto/tls"
 )
 
 const (

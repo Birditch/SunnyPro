@@ -7,7 +7,7 @@ import (
 	"errors"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/xof"
+	"SunnyPro/src/tlsClient/circl/xof"
 )
 
 type Expander interface {

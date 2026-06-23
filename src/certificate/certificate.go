@@ -8,10 +8,10 @@ import (
 	"strings"
 	"sync"
 
-	"sunnypro/src/crypto/pkcs"
-	"sunnypro/src/crypto/tls"
-	"sunnypro/src/openssl"
-	"sunnypro/src/public"
+	"SunnyPro/src/crypto/pkcs"
+	"SunnyPro/src/crypto/tls"
+	"SunnyPro/src/openssl"
+	"SunnyPro/src/public"
 )
 
 func AddP12Certificate(privateKeyName, privatePassword string) (*tls.Certificate, string, string, string, error) {

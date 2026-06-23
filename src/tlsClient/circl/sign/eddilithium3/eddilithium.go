@@ -7,10 +7,10 @@ import (
 	"errors"
 	"io"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/sign"
-	"sunnypro/src/tlsClient/circl/sign/dilithium/mode3"
-	"sunnypro/src/tlsClient/circl/sign/ed448"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/sign"
+	"SunnyPro/src/tlsClient/circl/sign/dilithium/mode3"
+	"SunnyPro/src/tlsClient/circl/sign/ed448"
 )
 
 const (

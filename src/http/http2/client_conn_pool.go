@@ -9,9 +9,9 @@ package http2
 import (
 	"sync"
 
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 
-	 "sunnypro/src/http"
+	 "SunnyPro/src/http"
 )
 
 // ClientConnPool manages a pool of HTTP/2 client connections.

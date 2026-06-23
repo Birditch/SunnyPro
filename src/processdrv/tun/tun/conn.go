@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/processdrv/processcheck"
-	"sunnypro/src/processdrv/tun/getpackagename"
-	"sunnypro/src/processdrv/tun/tunpublic"
+	"SunnyPro/src/processdrv/processcheck"
+	"SunnyPro/src/processdrv/tun/getpackagename"
+	"SunnyPro/src/processdrv/tun/tunpublic"
 )
 
 type DevConn struct {

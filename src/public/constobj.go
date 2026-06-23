@@ -13,8 +13,8 @@ import (
 	"math/rand"
 	"time"
 
-	"sunnypro/src/http"
-	"sunnypro/src/websocket"
+	"SunnyPro/src/http"
+	"SunnyPro/src/websocket"
 )
 
 const SunnyVersion = "2026-05-30"

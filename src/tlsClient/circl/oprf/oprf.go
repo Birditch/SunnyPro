@@ -54,8 +54,8 @@ import (
 	"io"
 	"math"
 
-	"sunnypro/src/tlsClient/circl/group"
-	"sunnypro/src/tlsClient/circl/zk/dleq"
+	"SunnyPro/src/tlsClient/circl/group"
+	"SunnyPro/src/tlsClient/circl/zk/dleq"
 )
 
 const (

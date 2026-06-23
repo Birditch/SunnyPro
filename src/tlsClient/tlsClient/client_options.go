@@ -7,8 +7,8 @@ import (
 	"net"
 	"time"
 
-	"sunnypro/src/http"
-	"sunnypro/src/tlsClient/tlsClient/profiles"
+	"SunnyPro/src/http"
+	"SunnyPro/src/tlsClient/tlsClient/profiles"
 )
 
 type HttpClientOption func(config *httpClientConfig)

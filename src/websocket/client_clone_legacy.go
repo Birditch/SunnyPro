@@ -7,7 +7,7 @@
 
 package websocket
 
-import "sunnypro/src/crypto/tls"
+import "SunnyPro/src/crypto/tls"
 
 // cloneTLSConfig clones all public fields except the fields
 // SessionTicketsDisabled and SessionTicketKey. This avoids copying the

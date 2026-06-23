@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"sunnypro/src/model"
+	"SunnyPro/src/model"
 )
 
 // Sink receives a coalesced batch of changed summaries on the flush cadence.

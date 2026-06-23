@@ -2,7 +2,7 @@ package http
 
 import (
 	"encoding/json"
-	"sunnypro/src/crypto/tls"
+	"SunnyPro/src/crypto/tls"
 )
 
 // PriorityParam are the stream prioritzation parameters.

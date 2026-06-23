@@ -3,7 +3,7 @@ package x448
 import (
 	"crypto/subtle"
 
-	fp "sunnypro/src/tlsClient/circl/math/fp448"
+	fp "SunnyPro/src/tlsClient/circl/math/fp448"
 )
 
 // Size is the length in bytes of a X448 key.

@@ -5,7 +5,7 @@ import (
 	"bytes"
 	"flag"
 	"fmt"
-	"sunnypro/src/goscriptcode/yaegi/extract"
+	"SunnyPro/src/goscriptcode/yaegi/extract"
 	"io"
 	"os"
 	"path/filepath"

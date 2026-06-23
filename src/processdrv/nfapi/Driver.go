@@ -5,8 +5,8 @@ package nfapi
 
 import "C"
 import (
-	"sunnypro/src/processdrv/nfapi/driver"
-	"sunnypro/src/public"
+	"SunnyPro/src/processdrv/nfapi/driver"
+	"SunnyPro/src/public"
 	"unsafe"
 )
 

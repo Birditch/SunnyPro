@@ -10,7 +10,7 @@ package http2
 import (
 	"net/textproto"
 
-	"sunnypro/src/http/httptrace"
+	"SunnyPro/src/http/httptrace"
 )
 
 func traceHasWroteHeaderField(trace *httptrace.ClientTrace) bool { return false }

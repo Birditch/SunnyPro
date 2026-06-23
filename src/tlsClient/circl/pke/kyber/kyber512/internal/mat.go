@@ -1,7 +1,7 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/pke/kyber/internal/common"
+	"SunnyPro/src/tlsClient/circl/pke/kyber/internal/common"
 )
 
 // A k by k matrix of polynomials.

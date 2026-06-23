@@ -3,7 +3,7 @@
 package internal
 
 import (
-	"sunnypro/src/tlsClient/circl/pke/kyber/internal/common"
+	"SunnyPro/src/tlsClient/circl/pke/kyber/internal/common"
 )
 
 const (

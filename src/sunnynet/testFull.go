@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"sunnypro/src/goscriptcode"
-	"sunnypro/src/iface"
-	"sunnypro/src/resource"
-	"sunnypro/src/http"
-	"sunnypro/src/public"
+	"SunnyPro/src/goscriptcode"
+	"SunnyPro/src/iface"
+	"SunnyPro/src/resource"
+	"SunnyPro/src/http"
+	"SunnyPro/src/public"
 )
 
 var notAdminPage []string

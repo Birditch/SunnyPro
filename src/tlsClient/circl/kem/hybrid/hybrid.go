@@ -33,11 +33,11 @@ package hybrid
 import (
 	"errors"
 
-	"sunnypro/src/tlsClient/circl/internal/sha3"
-	"sunnypro/src/tlsClient/circl/kem"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber1024"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber512"
-	"sunnypro/src/tlsClient/circl/kem/kyber/kyber768"
+	"SunnyPro/src/tlsClient/circl/internal/sha3"
+	"SunnyPro/src/tlsClient/circl/kem"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber1024"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber512"
+	"SunnyPro/src/tlsClient/circl/kem/kyber/kyber768"
 )
 
 var ErrUninitialized = errors.New("public or private key not initialized")

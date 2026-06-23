@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"math/big"
 
-	"sunnypro/src/tlsClient/circl/ecc/bls12381/ff"
-	"sunnypro/src/tlsClient/circl/expander"
+	"SunnyPro/src/tlsClient/circl/ecc/bls12381/ff"
+	"SunnyPro/src/tlsClient/circl/expander"
 )
 
 // G1Size is the length in bytes of an element in G1 in uncompressed form..
