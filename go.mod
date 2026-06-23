@@ -7,12 +7,10 @@ require (
 	github.com/andybalholm/brotli v1.2.0
 	github.com/bogdanfinn/tls-client v1.15.1
 	github.com/bwesterb/go-ristretto v1.2.3
-	github.com/go-redis/redis v6.15.9+incompatible
 	github.com/google/gopacket v1.1.19
 	github.com/google/uuid v1.6.0
 	github.com/klauspost/compress v1.18.2
 	github.com/shirou/gopsutil v3.21.11+incompatible
-	github.com/songgao/water v0.0.0-20200317203138-2b4b6d7c09d8
 	github.com/tam7t/hpkp v0.0.0-20160821193359-2b70b4024ed5
 	github.com/tidwall/gjson v1.18.0
 	github.com/tidwall/sjson v1.2.5
@@ -48,8 +46,6 @@ require (
 	github.com/leaanthony/u v1.1.1 // indirect
 	github.com/mattn/go-colorable v0.1.13 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
-	github.com/onsi/ginkgo v1.16.5 // indirect
-	github.com/onsi/gomega v1.42.0 // indirect
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect

@@ -1733,8 +1733,9 @@ MsgType ==2 dst=客户端 src=服务器端
 */
 func (s *proxyRequest) SocketForward(dst bufio.Writer, src *readwriteobject.ReadWriteObject, MsgType int, t1, t2 net.Conn, TCP *public.TCP, isHttpReq *bool, RemoteAddr string) {
 	as := &public.TcpMsg{}
-	length := 4096
-	MaxLength := 40960
+	// [SunnyPro] 提高初始读取缓冲,避免把一次连续的 TCP 数据流按 4096 字节切片
+	length := 65536
+	MaxLength := 262144
 	MaxMaxLength := MaxLength * 2
 	MaxCount1 := 0
 	MaxCount2 := 0
@@ -1819,6 +1820,18 @@ func (s *proxyRequest) SocketForward(dst bufio.Writer, src *readwriteobject.Read
 		if nr > 0 {
 			as.Data.Reset()
 			as.Data.Write(buf[0:nr])
+			// [SunnyPro] 合并所有立即可用(已在缓冲区)的数据到同一条消息,
+			// 这样一次连续的 TCP 数据流不会被拆成多个 ≤缓冲区大小 的包。
+			for src.Buffered() > 0 {
+				m, e2 := src.Read(buf[0:])
+				if m > 0 {
+					as.Data.Write(buf[0:m])
+				}
+				if e2 != nil {
+					er = e2
+					break
+				}
+			}
 			s.CallbackTCPRequest(MsgType, as, RemoteAddr)
 			if as.Data.Len() < 1 {
 				continue
