@@ -10,7 +10,7 @@ import (
 	"sunnypro/src/sunnynet"
 	snhttp "sunnypro/src/http"
 	"sunnypro/src/public"
-	"sunnypro/internal/model"
+	"sunnypro/src/model"
 )
 
 func nowMs() int64 { return time.Now().UnixMilli() }

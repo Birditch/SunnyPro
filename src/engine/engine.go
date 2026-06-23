@@ -13,8 +13,8 @@ import (
 	"sync"
 
 	"sunnypro/src/sunnynet"
-	"sunnypro/internal/eventbus"
-	"sunnypro/internal/store"
+	"sunnypro/src/eventbus"
+	"sunnypro/src/store"
 )
 
 // Engine wraps a single SunnyNet capture instance and its lifecycle.
