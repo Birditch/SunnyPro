@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package NFapi
+package nfapi
 
 /*
 #include <windows.h>
@@ -33,7 +33,7 @@ int CGOMessageBox(char* text,char* caption,int style) {
 import "C"
 import (
 	"fmt"
-	. "github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
+	. "github.com/qtgolang/SunnyNet/src/processdrv/info"
 	"net"
 	"strings"
 	"unsafe"

@@ -1,12 +1,12 @@
 //go:build windows
 // +build windows
 
-package NFapi
+package nfapi
 
 import (
 	"bytes"
 	"errors"
-	. "github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
+	. "github.com/qtgolang/SunnyNet/src/processdrv/info"
 	"strings"
 	"syscall"
 	"unsafe"

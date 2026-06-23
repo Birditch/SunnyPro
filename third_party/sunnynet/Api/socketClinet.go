@@ -1,13 +1,13 @@
-package Api
+package api
 
 import (
 	"bufio"
 	"bytes"
 	"errors"
-	"github.com/qtgolang/SunnyNet/SunnyNet"
-	"github.com/qtgolang/SunnyNet/src/Call"
-	"github.com/qtgolang/SunnyNet/src/Certificate"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/sunnynet"
+	"github.com/qtgolang/SunnyNet/src/call"
+	"github.com/qtgolang/SunnyNet/src/certificate"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"net"
@@ -119,7 +119,7 @@ func SocketClientDial(Context int, addr string, call int, goCall func(Context, t
 	if w.BufferSize < 1 {
 		w.BufferSize = 4096
 	}
-	uAddr := SunnyNet.TargetInfo{}
+	uAddr := sunnynet.TargetInfo{}
 	uAddr.Parse(addr, 0)
 	if uAddr.Port == 0 {
 		w.err = errors.New("addr error ")
@@ -144,7 +144,7 @@ func SocketClientDial(Context int, addr string, call int, goCall func(Context, t
 			}
 		}
 	}
-	c, _ := SunnyProxy.ParseProxy(ProxyUrl, out)
+	c, _ := sunnyproxy.ParseProxy(ProxyUrl, out)
 	a, b := c.DialWithTimeout("tcp", addr, time.Duration(out)*time.Millisecond, outRouterIP)
 	w.wb = a
 	w.err = b
@@ -154,9 +154,9 @@ func SocketClientDial(Context int, addr string, call int, goCall func(Context, t
 	w.synchronous = synchronous
 	if isTls {
 		var t *tls.Config
-		Certificate.Lock.Lock()
-		fig := Certificate.LoadCertificateContext(CertificateConText)
-		Certificate.Lock.Unlock()
+		certificate.Lock.Lock()
+		fig := certificate.LoadCertificateContext(CertificateConText)
+		certificate.Lock.Unlock()
 		if fig != nil {
 			if fig.Tls != nil {
 				t = fig.Tls
@@ -323,6 +323,6 @@ func SocketClientSendCall(b []byte, call int, goCall func(Context, types int, bs
 		return
 	}
 	if call > 0 {
-		Call.Call(call, Context, types, b, len(b))
+		call.Call(call, Context, types, b, len(b))
 	}
 }

@@ -1,6 +1,6 @@
 // Package getPackageName 在 Android TUN 模式下根据五元组查询流量来源包名。
 // 查询结果带内存缓存，避免 SYN 重传、UDP 多包等场景反复调用 JNI。
-package getPackageName
+package getpackagename
 
 import (
 	"fmt"

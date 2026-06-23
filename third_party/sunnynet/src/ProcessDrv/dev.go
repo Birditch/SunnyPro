@@ -1,4 +1,4 @@
-package ProcessDrv
+package processdrv
 
 type Dev interface {
 	//Install 安装依赖驱动

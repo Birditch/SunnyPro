@@ -11,7 +11,7 @@ package public
 import (
 	"bufio"
 	"bytes"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/websocket"
 	"net"
 	"sync"
@@ -31,7 +31,7 @@ type WebsocketMsg struct {
 
 type TcpMsg struct {
 	Data  bytes.Buffer
-	Proxy *SunnyProxy.Proxy
+	Proxy *sunnyproxy.Proxy
 }
 
 type TCP struct {

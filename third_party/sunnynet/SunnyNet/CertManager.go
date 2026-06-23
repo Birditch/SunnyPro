@@ -1,9 +1,9 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"crypto/x509"
-	"github.com/qtgolang/SunnyNet/src/Certificate"
-	"github.com/qtgolang/SunnyNet/src/HttpCertificate"
+	"github.com/qtgolang/SunnyNet/src/certificate"
+	"github.com/qtgolang/SunnyNet/src/httpcertificate"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 )
 
@@ -16,16 +16,16 @@ const (
 	HTTPCertRules_Response = 3
 )
 
-func NewCertManager() *Certificate.CertManager {
-	temp := &Certificate.CertManager{Tls: &tls.Config{}}
+func NewCertManager() *certificate.CertManager {
+	temp := &certificate.CertManager{Tls: &tls.Config{}}
 	temp.SetInsecureSkipVerify(true)
 	return temp
 }
 
 // AddHttpCertificate 指定Host使用指定证书
-func (s *Sunny) AddHttpCertificate(host string, Cert *Certificate.CertManager, Rules uint8) bool {
-	HttpCertificate.Lock.Lock()
-	defer HttpCertificate.Lock.Unlock()
+func (s *Sunny) AddHttpCertificate(host string, Cert *certificate.CertManager, Rules uint8) bool {
+	httpcertificate.Lock.Lock()
+	defer httpcertificate.Lock.Unlock()
 	if Cert == nil {
 		return false
 	}
@@ -39,23 +39,23 @@ func (s *Sunny) AddHttpCertificate(host string, Cert *Certificate.CertManager, R
 		}
 	}
 	if (ca == "" || key == "") && cart == "" && ClientCAs != nil {
-		c := &HttpCertificate.CertificateRequestManager{Rules: Rules}
+		c := &httpcertificate.CertificateRequestManager{Rules: Rules}
 		c.AddClientCAs(ClientCAs)
-		HttpCertificate.Map[HttpCertificate.ParsingHost(host)] = c
+		httpcertificate.Map[httpcertificate.ParsingHost(host)] = c
 		return true
 	}
 	if ca == "" && key == "" && cart == "" {
 		return false
 	}
-	c := &HttpCertificate.CertificateRequestManager{Rules: Rules}
+	c := &httpcertificate.CertificateRequestManager{Rules: Rules}
 	if c.Load(ca, key) {
 		c.AddClientCAs(ClientCAs)
-		HttpCertificate.Map[HttpCertificate.ParsingHost(host)] = c
+		httpcertificate.Map[httpcertificate.ParsingHost(host)] = c
 		return true
 	}
 	if len(Cert.Cert) > 1 {
 		if c.Load(Cert.Cert, Cert.Cert) {
-			HttpCertificate.Map[HttpCertificate.ParsingHost(host)] = c
+			httpcertificate.Map[httpcertificate.ParsingHost(host)] = c
 			return true
 		}
 	}
@@ -64,7 +64,7 @@ func (s *Sunny) AddHttpCertificate(host string, Cert *Certificate.CertManager, R
 
 // DelHttpCertificate 删除指定Host使用指定证书
 func (s *Sunny) DelHttpCertificate(host string) {
-	HttpCertificate.Lock.Lock()
-	delete(HttpCertificate.Map, HttpCertificate.ParsingHost(host))
-	HttpCertificate.Lock.Unlock()
+	httpcertificate.Lock.Lock()
+	delete(httpcertificate.Map, httpcertificate.ParsingHost(host))
+	httpcertificate.Lock.Unlock()
 }

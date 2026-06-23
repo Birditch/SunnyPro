@@ -3,7 +3,7 @@ package protobuf
 import "C"
 import (
 	"encoding/json"
-	"github.com/qtgolang/SunnyNet/src/protobuf/JSON"
+	syjson "github.com/qtgolang/SunnyNet/src/protobuf/json"
 	"strings"
 )
 
@@ -34,9 +34,9 @@ func JsonToPB(data string) []byte {
 	}
 	return b
 }
-func JsonParse(data string) *JSON.SyJson {
+func JsonParse(data string) *syjson.SyJson {
 	//构造一个JSON对象
-	obj := JSON.NewSyJson()
+	obj := syjson.NewSyJson()
 	//解析JSON
 	obj.Parse(data)
 	return obj

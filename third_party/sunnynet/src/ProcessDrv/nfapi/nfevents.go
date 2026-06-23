@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package NFapi
+package nfapi
 
 // NF_EventHandler 传递到dll的结构体 所有字段皆为回调参数指针
 type NF_EventHandler struct {

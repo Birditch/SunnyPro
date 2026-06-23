@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 import (
 	"net"
@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/Tun"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tun"
 )
 
 var _myPid = int32(os.Getpid())
@@ -20,8 +20,8 @@ type Divert struct {
 	stopCh, stopCh2 chan struct{}
 	handleMutex     sync.Mutex
 	wg              sync.WaitGroup
-	handleTCP       Tun.TcpFunc
-	handleUDP       Tun.UdpFunc
+	handleTCP       tun.TcpFunc
+	handleUDP       tun.UdpFunc
 	checkProcess    func(int32, string) bool
 }
 
@@ -126,7 +126,7 @@ func (d *Divert) Run() bool {
 func (d *Divert) SetHandle(
 	callbackTCP func(conn net.Conn),
 	checkProcess func(int32, string) bool,
-	udpSendReceiveFunc Tun.UdpFunc) {
+	udpSendReceiveFunc tun.UdpFunc) {
 	sessionsMu.Lock()
 	defer sessionsMu.Unlock()
 	d.handleTCP = callbackTCP

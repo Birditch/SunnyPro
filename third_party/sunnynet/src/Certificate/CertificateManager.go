@@ -1,4 +1,4 @@
-package Certificate
+package certificate
 
 import "C"
 import (

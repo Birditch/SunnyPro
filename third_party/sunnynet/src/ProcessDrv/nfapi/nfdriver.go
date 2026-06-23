@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package NFapi
+package nfapi
 
 import (
 	"reflect"

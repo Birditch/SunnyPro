@@ -1,12 +1,12 @@
-package SunnyNet
+package sunnynet
 
 import (
-	"github.com/qtgolang/SunnyNet/src/CrossCompiled"
-	"github.com/qtgolang/SunnyNet/src/Interface"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/SunnyNetUDP"
+	"github.com/qtgolang/SunnyNet/src/crosscompiled"
+	"github.com/qtgolang/SunnyNet/src/iface"
+	"github.com/qtgolang/SunnyNet/src/processdrv/sunnynetudp"
 )
 
-type ConnUDP Interface.ConnUDPCall
+type ConnUDP iface.ConnUDPCall
 
 type udpConn struct {
 	sunnyContext  int
@@ -45,7 +45,7 @@ func (u *udpConn) GetProcessName() string {
 	if u.pid == 0 {
 		return "代理连接"
 	}
-	return CrossCompiled.GetPidName(int32(u.pid))
+	return crosscompiled.GetPidName(int32(u.pid))
 }
 
 // SetBody 修改消息
@@ -88,7 +88,7 @@ func (u *udpConn) Body() []byte {
 
 // SendToServer 主动向服务器发送消息
 func (u *udpConn) SendToServer(data []byte) bool {
-	obj := SunnyNetUDP.GetUDPItem(u.theology)
+	obj := sunnynetudp.GetUDPItem(u.theology)
 	if obj != nil {
 		return obj.ToServer(data)
 	}
@@ -97,7 +97,7 @@ func (u *udpConn) SendToServer(data []byte) bool {
 
 // SendToClient 主动向客户端发送消息
 func (u *udpConn) SendToClient(data []byte) bool {
-	obj := SunnyNetUDP.GetUDPItem(u.theology)
+	obj := sunnynetudp.GetUDPItem(u.theology)
 	if obj != nil {
 		return obj.ToClient(data)
 	}

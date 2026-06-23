@@ -1,4 +1,4 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"strings"

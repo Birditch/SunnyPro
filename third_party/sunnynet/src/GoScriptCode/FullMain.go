@@ -1,18 +1,18 @@
 //go:build !mini
 // +build !mini
 
-package GoScriptCode
+package goscriptcode
 
 import (
 	"fmt"
-	"github.com/qtgolang/SunnyNet/src/Call"
-	"github.com/qtgolang/SunnyNet/src/Compress"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/base"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/check"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/interp"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/stdlib"
-	"github.com/qtgolang/SunnyNet/src/Interface"
-	"github.com/qtgolang/SunnyNet/src/RSA"
+	"github.com/qtgolang/SunnyNet/src/call"
+	"github.com/qtgolang/SunnyNet/src/compress"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/base"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/check"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/interp"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/stdlib"
+	"github.com/qtgolang/SunnyNet/src/iface"
+	"github.com/qtgolang/SunnyNet/src/rsa"
 	"github.com/qtgolang/SunnyNet/src/http"
 	_ "github.com/qtgolang/SunnyNet/src/http/pprof"
 	"github.com/qtgolang/SunnyNet/src/protobuf"
@@ -30,10 +30,10 @@ func init() {
 	}()
 }
 
-type GoScriptTypeHTTP func(Interface.ConnHTTPScriptCall)
-type GoScriptTypeWS func(Interface.ConnWebSocketScriptCall)
-type GoScriptTypeTCP func(Interface.ConnTCPScriptCall)
-type GoScriptTypeUDP func(Interface.ConnUDPScriptCall)
+type GoScriptTypeHTTP func(iface.ConnHTTPScriptCall)
+type GoScriptTypeWS func(iface.ConnWebSocketScriptCall)
+type GoScriptTypeTCP func(iface.ConnTCPScriptCall)
+type GoScriptTypeUDP func(iface.ConnUDPScriptCall)
 
 func extractImport(s string) map[string]bool {
 	arrayMap := make(map[string]bool)
@@ -144,23 +144,23 @@ func init() {
 		Symbols[k] = v
 	}
 	Symbols["SunnyNet/src/Call/Call"] = map[string]reflect.Value{
-		"Call":          reflect.ValueOf(Call.Call),
-		"ConnHTTP":      reflect.ValueOf((*Interface.ConnHTTPScriptCall)(nil)),
-		"ConnWebSocket": reflect.ValueOf((*Interface.ConnWebSocketScriptCall)(nil)),
-		"ConnTCP":       reflect.ValueOf((*Interface.ConnTCPScriptCall)(nil)),
-		"ConnUDP":       reflect.ValueOf((*Interface.ConnUDPScriptCall)(nil)),
+		"Call":          reflect.ValueOf(call.Call),
+		"ConnHTTP":      reflect.ValueOf((*iface.ConnHTTPScriptCall)(nil)),
+		"ConnWebSocket": reflect.ValueOf((*iface.ConnWebSocketScriptCall)(nil)),
+		"ConnTCP":       reflect.ValueOf((*iface.ConnTCPScriptCall)(nil)),
+		"ConnUDP":       reflect.ValueOf((*iface.ConnUDPScriptCall)(nil)),
 	}
 	Symbols["SunnyNet/src/mmCompress/mmCompress"] = map[string]reflect.Value{
-		"DeflateCompress":   reflect.ValueOf(Compress.DeflateCompress),
-		"DeflateUnCompress": reflect.ValueOf(Compress.DeflateUnCompress),
-		"ZlibUnCompress":    reflect.ValueOf(Compress.ZlibUnCompress),
-		"ZlibCompress":      reflect.ValueOf(Compress.ZlibCompress),
-		"GzipCompress":      reflect.ValueOf(Compress.GzipCompress),
-		"BrUnCompress":      reflect.ValueOf(Compress.BrUnCompress),
-		"BrCompress":        reflect.ValueOf(Compress.BrCompress),
-		"GzipUnCompress":    reflect.ValueOf(Compress.GzipUnCompress),
-		"ZSTDCompress":      reflect.ValueOf(Compress.ZSTDCompress),
-		"ZSTDDecompress":    reflect.ValueOf(Compress.ZSTDDecompress),
+		"DeflateCompress":   reflect.ValueOf(compress.DeflateCompress),
+		"DeflateUnCompress": reflect.ValueOf(compress.DeflateUnCompress),
+		"ZlibUnCompress":    reflect.ValueOf(compress.ZlibUnCompress),
+		"ZlibCompress":      reflect.ValueOf(compress.ZlibCompress),
+		"GzipCompress":      reflect.ValueOf(compress.GzipCompress),
+		"BrUnCompress":      reflect.ValueOf(compress.BrUnCompress),
+		"BrCompress":        reflect.ValueOf(compress.BrCompress),
+		"GzipUnCompress":    reflect.ValueOf(compress.GzipUnCompress),
+		"ZSTDCompress":      reflect.ValueOf(compress.ZSTDCompress),
+		"ZSTDDecompress":    reflect.ValueOf(compress.ZSTDDecompress),
 	}
 	Symbols["SunnyNet/src/SunnyProtobuf/SunnyProtobuf"] = map[string]reflect.Value{
 		"PbToJson":  reflect.ValueOf(protobuf.ToJson),
@@ -170,8 +170,12 @@ func init() {
 	Symbols["github.com/qtgolang/SunnyNet/src/public/public"] = map[string]reflect.Value{
 		"Free": reflect.ValueOf(public.Free),
 	}
+	// NOTE: the registry KEY is the script-facing import path and MUST stay the
+	// original "src/RSA/RSA" so the anti-tamper self-test (check.dat) and existing
+	// user scripts resolve `import ".../src/RSA"`. Only the Go package was renamed
+	// to lowercase `rsa` (the value side); the scripting API path is unchanged.
 	Symbols["github.com/qtgolang/SunnyNet/src/RSA/RSA"] = map[string]reflect.Value{
-		"PubKeyIO": reflect.ValueOf(RSA.PubKeyIO),
+		"PubKeyIO": reflect.ValueOf(rsa.PubKeyIO),
 	}
 	Symbols["github.com/tidwall/sjson/sjson"] = map[string]reflect.Value{
 		"Set":                reflect.ValueOf(sjson.Set),
@@ -363,7 +367,7 @@ func RunCode(SunnyNetContext int, UserScriptCode []byte, log LogFuncInterface) (
 	if err != nil {
 		return err.Error(), nil, nil, nil, nil
 	}
-	_httpFunc := v.Interface().(func(Interface.ConnHTTPScriptCall))
+	_httpFunc := v.Interface().(func(iface.ConnHTTPScriptCall))
 	if _httpFunc == nil {
 		return "找不到NewHttpSunny", nil, nil, nil, nil
 	}
@@ -377,7 +381,7 @@ func RunCode(SunnyNetContext int, UserScriptCode []byte, log LogFuncInterface) (
 	if err != nil {
 		return err.Error(), nil, nil, nil, nil
 	}
-	_wsFunc := v.Interface().(func(Interface.ConnWebSocketScriptCall))
+	_wsFunc := v.Interface().(func(iface.ConnWebSocketScriptCall))
 	if _wsFunc == nil {
 		return "找不到NewWebsocketSunny", nil, nil, nil, nil
 	}
@@ -391,7 +395,7 @@ func RunCode(SunnyNetContext int, UserScriptCode []byte, log LogFuncInterface) (
 	if err != nil {
 		return err.Error(), nil, nil, nil, nil
 	}
-	_tcpFunc := v.Interface().(func(Interface.ConnTCPScriptCall))
+	_tcpFunc := v.Interface().(func(iface.ConnTCPScriptCall))
 	if _tcpFunc == nil {
 		return "找不到NewTCPSunnyy", nil, nil, nil, nil
 	}
@@ -406,7 +410,7 @@ func RunCode(SunnyNetContext int, UserScriptCode []byte, log LogFuncInterface) (
 	if err != nil {
 		return err.Error(), nil, nil, nil, nil
 	}
-	_udpFunc := v.Interface().(func(Interface.ConnUDPScriptCall))
+	_udpFunc := v.Interface().(func(iface.ConnUDPScriptCall))
 	if _udpFunc == nil {
 		return "找不到NewUDPSunnyy", nil, nil, nil, nil
 	}

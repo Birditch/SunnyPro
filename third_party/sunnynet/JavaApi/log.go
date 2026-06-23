@@ -1,7 +1,7 @@
 //go:build android
 // +build android
 
-package JavaJni
+package javajni
 
 /*
 #include <android/log.h>

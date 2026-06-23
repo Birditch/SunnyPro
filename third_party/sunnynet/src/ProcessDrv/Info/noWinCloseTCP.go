@@ -1,7 +1,7 @@
 //go:build !windows
 // +build !windows
 
-package Info
+package info
 
 const (
 	AF_INET  = 2

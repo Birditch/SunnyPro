@@ -1,4 +1,4 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"context"
@@ -13,17 +13,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/ReadWriteObject"
+	"github.com/qtgolang/SunnyNet/src/readwriteobject"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
 type objHook struct {
-	*ReadWriteObject.ReadWriteObject
+	*readwriteobject.ReadWriteObject
 	aheadData []byte
 }
 
-func newObjHook(obj *ReadWriteObject.ReadWriteObject, aheadData []byte) *objHook {
+func newObjHook(obj *readwriteobject.ReadWriteObject, aheadData []byte) *objHook {
 	var hookObj objHook
 	hookObj.ReadWriteObject = obj
 	hookObj.aheadData = aheadData

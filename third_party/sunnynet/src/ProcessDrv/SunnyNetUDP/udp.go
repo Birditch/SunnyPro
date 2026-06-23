@@ -1,4 +1,4 @@
-package SunnyNetUDP
+package sunnynetudp
 
 import (
 	"sync"

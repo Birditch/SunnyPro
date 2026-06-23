@@ -1,4 +1,4 @@
-package SunnyProxy
+package sunnyproxy
 
 import (
 	"context"

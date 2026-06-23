@@ -1,4 +1,4 @@
-package Info
+package info
 
 import (
 	"math/rand"

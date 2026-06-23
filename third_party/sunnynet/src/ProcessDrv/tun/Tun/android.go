@@ -1,16 +1,16 @@
 //go:build android
 // +build android
 
-package Tun
+package tun
 
 import (
 	"os"
 
-	"github.com/qtgolang/SunnyNet/JavaApi"
+	"github.com/qtgolang/SunnyNet/javaapi"
 )
 
 func LogError(msg string) {
-	JavaJni.LogError(msg)
+	javajni.LogError(msg)
 }
 
 var defaultGatewayIP, defaultGatewayIf = "", ""

@@ -25,8 +25,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/qtgolang/SunnyNet/src/ReadWriteObject"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/readwriteobject"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"golang.org/x/text/transform"
@@ -174,13 +174,13 @@ func IsIPv4(str string) bool {
 }
 
 // ReadWriterPeek 在读写对象中读取n个字节,而不推进读取器
-func ReadWriterPeek(f *ReadWriteObject.ReadWriteObject, n int) string {
+func ReadWriterPeek(f *readwriteobject.ReadWriteObject, n int) string {
 	r, _ := f.Peek(n)
 	return strings.ToUpper(string(r))
 }
 
 // IsHTTPRequest 在读写对象中判断是否为HTTP请求
-func IsHTTPRequest(i byte, f *ReadWriteObject.ReadWriteObject) bool {
+func IsHTTPRequest(i byte, f *readwriteobject.ReadWriteObject) bool {
 	switch i {
 	case 'C':
 		r := ReadWriterPeek(f, 8)
@@ -587,7 +587,7 @@ func SumHashCode(s string) uint32 {
 	return uint32(hash)
 }
 
-var RouterIPInspect = SunnyProxy.RouterIPInspect
+var RouterIPInspect = sunnyproxy.RouterIPInspect
 
 func FNV32(s string) uint32 {
 	h := fnv.New32a()

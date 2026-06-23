@@ -1,4 +1,4 @@
-package ReadWriteObject
+package readwriteobject
 
 import (
 	"bufio"

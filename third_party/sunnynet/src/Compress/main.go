@@ -1,4 +1,4 @@
-package Compress
+package compress
 
 import (
 	"bytes"

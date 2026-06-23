@@ -1,7 +1,7 @@
 //go:build !windows
 // +build !windows
 
-package NFapi
+package nfapi
 
 import (
 	"encoding/binary"
@@ -10,8 +10,8 @@ import (
 	"reflect"
 	"unsafe"
 
-	. "github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/nfapi/basetype"
+	. "github.com/qtgolang/SunnyNet/src/processdrv/info"
+	"github.com/qtgolang/SunnyNet/src/processdrv/nfapi/basetype"
 )
 
 const (

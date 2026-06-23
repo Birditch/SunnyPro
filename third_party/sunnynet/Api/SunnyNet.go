@@ -1,4 +1,4 @@
-package Api
+package api
 
 import "C"
 import (
@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/SunnyNet"
-	"github.com/qtgolang/SunnyNet/src/Call"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/sunnynet"
+	"github.com/qtgolang/SunnyNet/src/call"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
@@ -26,7 +26,7 @@ func GetSunnyVersion() uintptr {
 
 // SetRequestHeader 设置HTTP/S请求体中的协议头
 func SetRequestHeader(MessageId int, name, val string) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -53,7 +53,7 @@ func SetRequestHeader(MessageId int, name, val string) {
 
 // SetRequestALLHeader 设置HTTP/S请求体中的全部协议头
 func SetRequestALLHeader(MessageId int, value string) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -93,7 +93,7 @@ func SetRequestALLHeader(MessageId int, value string) {
 
 // SetRequestProxy 设置HTTP/S请求代理，仅支持Socket5和http 例如 socket5://admin:123456@127.0.0.1:8888 或 http://admin:123456@127.0.0.1:8888
 func SetRequestProxy(MessageId int, ProxyUrl string, outTime int) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -103,7 +103,7 @@ func SetRequestProxy(MessageId int, ProxyUrl string, outTime int) bool {
 	k.Lock.Lock()
 	defer k.Lock.Unlock()
 	if k.Proxy == nil {
-		k.Proxy, _ = SunnyProxy.ParseProxy(ProxyUrl, outTime)
+		k.Proxy, _ = sunnyproxy.ParseProxy(ProxyUrl, outTime)
 	}
 	if k.Proxy == nil {
 		return false
@@ -113,7 +113,7 @@ func SetRequestProxy(MessageId int, ProxyUrl string, outTime int) bool {
 
 // SetRequestHTTP2Config 设置HTTP 2.0 请求指纹配置 (若服务器支持则使用,若服务器不支持,设置了也不会使用),如果强制请求发送时使用HTTP/1.1 请填入参数 http/1.1
 func SetRequestHTTP2Config(MessageId int, h2Config string) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -147,7 +147,7 @@ func SetRequestHTTP2Config(MessageId int, h2Config string) bool {
 
 // GetResponseStatusCode 获取HTTP/S返回的状态码
 func GetResponseStatusCode(MessageId int) int {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return -1
 	}
@@ -164,7 +164,7 @@ func GetResponseStatusCode(MessageId int) int {
 
 // GetRequestClientIp 获取当前HTTP/S请求由哪个IP发起
 func GetRequestClientIp(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -184,7 +184,7 @@ func GetRequestClientIp(MessageId int) string {
 
 // GetResponseStatus 获取HTTP/S返回的状态文本 例如 [200 OK]
 func GetResponseStatus(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -202,7 +202,7 @@ func GetResponseStatus(MessageId int) string {
 
 // SetResponseStatus 修改HTTP/S返回的状态码
 func SetResponseStatus(MessageId, code int) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -223,7 +223,7 @@ func SetResponseStatus(MessageId, code int) {
 
 // DelResponseHeader 删除HTTP/S返回数据中指定的协议头
 func DelResponseHeader(MessageId int, name string) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -243,7 +243,7 @@ func DelResponseHeader(MessageId int, name string) {
 
 // DelRequestHeader 删除HTTP/S请求数据中指定的协议头
 func DelRequestHeader(MessageId int, name string) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -263,7 +263,7 @@ func DelRequestHeader(MessageId int, name string) {
 
 // SetRequestCipherSuites 设置CipherSuites
 func SetRequestCipherSuites(MessageId int) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -282,7 +282,7 @@ func SetRequestCipherSuites(MessageId int) bool {
 // SetRequestOutTime 请求设置超时-毫秒
 func SetRequestOutTime(MessageId int, times int) {
 
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -299,7 +299,7 @@ func SetRequestOutTime(MessageId int, times int) {
 func SetRequestUrl(MessageId int, URI string) bool {
 	f := URI
 	arr := strings.Split(f, "/")
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -341,7 +341,7 @@ func SetRequestCookie(MessageId int, name, val string) {
 	Cookie := public.NULL
 	books := false
 	sn := name
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -374,7 +374,7 @@ func SetRequestCookie(MessageId int, name, val string) {
 
 // SetRequestAllCookie 修改、设置 HTTP/S当前请求数据中的全部Cookie
 func SetRequestAllCookie(MessageId int, val string) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -394,7 +394,7 @@ func SetRequestAllCookie(MessageId int, val string) {
 
 // GetRequestHeader 获取 HTTP/S当前请求数据中的指定协议头
 func GetRequestHeader(MessageId int, name string) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -433,7 +433,7 @@ func GetRequestHeader(MessageId int, name string) string {
 // SetResponseHeader 修改、设置 HTTP/S当前返回数据中的指定协议头
 func SetResponseHeader(MessageId int, name string, val string) {
 
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -463,7 +463,7 @@ func SetResponseHeader(MessageId int, name string, val string) {
 
 // SetResponseAllHeader 修改、设置 HTTP/S当前返回数据中的全部协议头，例如设置返回两条Cookie 使用本命令设置 使用设置、修改 单条命令无效
 func SetResponseAllHeader(MessageId int, value string) {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return
 	}
@@ -504,7 +504,7 @@ func SetResponseAllHeader(MessageId int, value string) {
 
 // GetRequestCookie 获取 HTTP/S当前请求数据中指定的Cookie
 func GetRequestCookie(MessageId int, name string) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -526,7 +526,7 @@ func GetRequestCookie(MessageId int, name string) string {
 // SetResponseData 设置、修改 HTTP/S 当前请求返回数据 如果再发起请求时调用本命令，请求将不会被发送，将会直接返回 data=数据指针  dataLen=数据长度
 func SetResponseData(MessageId int, data []byte) bool {
 	n := data
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -553,7 +553,7 @@ func SetResponseData(MessageId int, data []byte) bool {
 
 // GetRequestBody 获取 HTTP/S 当前POST提交数据 返回 数据指针
 func GetRequestBody(MessageId int) []byte {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return nil
 	}
@@ -574,7 +574,7 @@ func GetRequestBody(MessageId int) []byte {
 
 // GetRequestBodyLen 获取 HTTP/S 当前请求POST提交数据长度
 func GetRequestBodyLen(MessageId int) int {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return 0
 	}
@@ -592,7 +592,7 @@ func GetRequestBodyLen(MessageId int) int {
 
 // GetResponseBodyLen 获取 HTTP/S 当前返回  数据长度
 func GetResponseBodyLen(MessageId int) int {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return 0
 	}
@@ -618,7 +618,7 @@ func GetResponseBodyLen(MessageId int) int {
 // SetRequestData 设置、修改 HTTP/S 当前请求POST提交数据  data=数据指针  dataLen=数据长度
 func SetRequestData(MessageId int, data []byte) bool {
 	n := data
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -636,7 +636,7 @@ func SetRequestData(MessageId int, data []byte) bool {
 
 // IsRequestRawBody 此请求是否为原始body 如果是 将无法修改提交的Body，请使用 RawRequestDataToFile 命令来储存到文件
 func IsRequestRawBody(MessageId int) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -648,7 +648,7 @@ func IsRequestRawBody(MessageId int) bool {
 
 // RawRequestDataToFile 获取 HTTP/S 当前POST提交数据原始Data,传入保存文件名路径,例如"c:\1.txt"
 func RawRequestDataToFile(MessageId int, saveFileName string) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -660,7 +660,7 @@ func RawRequestDataToFile(MessageId int, saveFileName string) bool {
 
 // GetResponseBody 获取 HTTP/S 当前返回数据  返回 数据指针
 func GetResponseBody(MessageId int) []byte {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return nil
 	}
@@ -682,7 +682,7 @@ func GetResponseBody(MessageId int) []byte {
 
 // GetRequestALLCookie 获取 HTTP/S 当前请求全部Cookie
 func GetRequestALLCookie(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -704,7 +704,7 @@ func GetRequestALLCookie(MessageId int) string {
 
 // GetRequestProto 获取 HTTPS 请求的协议版本
 func GetRequestProto(MessageId int) uintptr {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return public.NULLPtr
 	}
@@ -721,7 +721,7 @@ func GetRequestProto(MessageId int) uintptr {
 
 // GetResponseProto 获取 HTTPS 响应的协议版本
 func GetResponseProto(MessageId int) uintptr {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return public.NULLPtr
 	}
@@ -738,7 +738,7 @@ func GetResponseProto(MessageId int) uintptr {
 
 // GetResponseAllHeader 获取 HTTP/S 当前返回全部协议头
 func GetResponseAllHeader(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -769,7 +769,7 @@ func GetResponseAllHeader(MessageId int) string {
 
 // GetResponseHeader 获取 HTTP/S 当前返回数据中指定的协议头
 func GetResponseHeader(MessageId int, name string) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -804,7 +804,7 @@ func GetResponseHeader(MessageId int, name string) string {
 
 // GetResponseServerAddress 获取 HTTP/S 相应的服务器地址
 func GetResponseServerAddress(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -821,7 +821,7 @@ func GetResponseServerAddress(MessageId int) string {
 
 // GetRequestAllHeader 获取 HTTP/S 当前请求数据全部协议头
 func GetRequestAllHeader(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -857,7 +857,7 @@ func GetRequestAllHeader(MessageId int) string {
 // SetTcpBody 修改 TCP消息数据 MsgType=1 发送的消息 MsgType=2 接收的消息 如果 MsgType和MessageId不匹配，将不会执行操作  data=数据指针  dataLen=数据长度
 func SetTcpBody(MessageId, MsgType int, data []byte) bool {
 	n := data
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -885,7 +885,7 @@ func SetTcpBody(MessageId, MsgType int, data []byte) bool {
 
 // SetTcpAgent 给当前TCP连接设置S5代理 仅先TCP回调 即将连接时使用
 func SetTcpAgent(MessageId int, ProxyUrl string, outTime int) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -897,7 +897,7 @@ func SetTcpAgent(MessageId int, ProxyUrl string, outTime int) bool {
 	if k.TCP.Send == nil {
 		return false
 	}
-	proxy, err := SunnyProxy.ParseProxy(ProxyUrl, outTime)
+	proxy, err := sunnyproxy.ParseProxy(ProxyUrl, outTime)
 	if err != nil || proxy == nil {
 		return false
 	}
@@ -907,9 +907,9 @@ func SetTcpAgent(MessageId int, ProxyUrl string, outTime int) bool {
 
 // TcpCloseClient 根据唯一ID关闭指定的TCP连接  唯一ID在回调参数中
 func TcpCloseClient(theology int) bool {
-	SunnyNet.TcpSceneLock.Lock()
-	w := SunnyNet.TcpStorage[theology]
-	SunnyNet.TcpSceneLock.Unlock()
+	sunnynet.TcpSceneLock.Lock()
+	w := sunnynet.TcpStorage[theology]
+	sunnynet.TcpSceneLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -926,7 +926,7 @@ func TcpCloseClient(theology int) bool {
 
 // SetTcpConnectionIP 给指定的TCP连接 修改目标连接地址 目标地址必须带端口号 例如 baidu.com:443
 func SetTcpConnectionIP(MessageId int, data string) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -946,9 +946,9 @@ func SetTcpConnectionIP(MessageId int, data string) bool {
 // TcpSendMsg 指定的TCP连接 模拟客户端向服务器端主动发送数据
 func TcpSendMsg(theology int, data []byte) int {
 	n := data
-	SunnyNet.TcpSceneLock.Lock()
-	w := SunnyNet.TcpStorage[theology]
-	SunnyNet.TcpSceneLock.Unlock()
+	sunnynet.TcpSceneLock.Lock()
+	w := sunnynet.TcpStorage[theology]
+	sunnynet.TcpSceneLock.Unlock()
 	if w == nil {
 		return 0
 	}
@@ -970,9 +970,9 @@ func TcpSendMsg(theology int, data []byte) int {
 // TcpSendMsgClient 指定的TCP连接 模拟服务器端向客户端主动发送数据
 func TcpSendMsgClient(theology int, data []byte) int {
 	n := data
-	SunnyNet.TcpSceneLock.Lock()
-	w := SunnyNet.TcpStorage[theology]
-	SunnyNet.TcpSceneLock.Unlock()
+	sunnynet.TcpSceneLock.Lock()
+	w := sunnynet.TcpStorage[theology]
+	sunnynet.TcpSceneLock.Unlock()
 	if w == nil {
 		return 0
 	}
@@ -993,7 +993,7 @@ func TcpSendMsgClient(theology int, data []byte) int {
 
 // CloseWebsocket 主动关闭Websocket
 func CloseWebsocket(Theology int) bool {
-	k, ok := SunnyNet.GetSceneWebSocketClient(Theology)
+	k, ok := sunnynet.GetSceneWebSocketClient(Theology)
 	if ok == false {
 		return false
 	}
@@ -1015,7 +1015,7 @@ func CloseWebsocket(Theology int) bool {
 GetMessageNote 获取请求中的注释,由脚本代码中设置
 */
 func GetMessageNote(MessageId int) string {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return ""
 	}
@@ -1029,7 +1029,7 @@ func GetMessageNote(MessageId int) string {
 
 // GetWebsocketBodyLen 获取 WebSocket消息长度
 func GetWebsocketBodyLen(MessageId int) int {
-	k, ok := SunnyNet.GetSceneWebSocketMsg(MessageId)
+	k, ok := sunnynet.GetSceneWebSocketMsg(MessageId)
 	if ok == false {
 		return 0
 	}
@@ -1043,7 +1043,7 @@ func GetWebsocketBodyLen(MessageId int) int {
 
 // GetWebsocketBody 获取 WebSocket消息 返回数据指针
 func GetWebsocketBody(MessageId int) []byte {
-	k, ok := SunnyNet.GetSceneWebSocketMsg(MessageId)
+	k, ok := sunnynet.GetSceneWebSocketMsg(MessageId)
 	if ok == false {
 		return nil
 	}
@@ -1058,7 +1058,7 @@ func GetWebsocketBody(MessageId int) []byte {
 // SetWebsocketBody 修改 WebSocket消息 data=数据指针  dataLen=数据长度
 func SetWebsocketBody(MessageId int, data []byte) bool {
 	n := data
-	k, ok := SunnyNet.GetSceneWebSocketMsg(MessageId)
+	k, ok := sunnynet.GetSceneWebSocketMsg(MessageId)
 	if ok == false {
 		return false
 	}
@@ -1074,7 +1074,7 @@ func SetWebsocketBody(MessageId int, data []byte) bool {
 
 // SendWebsocketBody 主动向Websocket服务器发送消息 MessageType=WS消息类型 data=数据指针  dataLen=数据长度
 func SendWebsocketBody(Theology, MessageType int, bs []byte) bool {
-	m, ok := SunnyNet.GetSceneWebSocketClient(Theology)
+	m, ok := sunnynet.GetSceneWebSocketClient(Theology)
 	if ok == false {
 		return false
 	}
@@ -1098,7 +1098,7 @@ func SendWebsocketBody(Theology, MessageType int, bs []byte) bool {
 
 // SendWebsocketClientBody 主动向Websocket客户端发送消息 MessageType=WS消息类型 data=数据指针  dataLen=数据长度
 func SendWebsocketClientBody(Theology, MessageType int, bs []byte) bool {
-	m, ok := SunnyNet.GetSceneWebSocketClient(Theology)
+	m, ok := sunnynet.GetSceneWebSocketClient(Theology)
 	if ok == false {
 		return false
 	}
@@ -1122,31 +1122,31 @@ func SendWebsocketClientBody(Theology, MessageType int, bs []byte) bool {
 
 // CreateSunnyNet 创建Sunny中间件对象,可创建多个
 func CreateSunnyNet() int {
-	Sunny := SunnyNet.NewSunny()
-	SunnyNet.SunnyStorageLock.Lock()
-	SunnyNet.SunnyStorage[Sunny.SunnyContext] = Sunny
-	SunnyNet.SunnyStorageLock.Unlock()
+	Sunny := sunnynet.NewSunny()
+	sunnynet.SunnyStorageLock.Lock()
+	sunnynet.SunnyStorage[Sunny.SunnyContext] = Sunny
+	sunnynet.SunnyStorageLock.Unlock()
 	return Sunny.SunnyContext
 }
 
 // ReleaseSunnyNet 释放SunnyNet
 func ReleaseSunnyNet(SunnyContext int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	defer SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	defer sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
 	w.Close()
-	delete(SunnyNet.SunnyStorage, SunnyContext)
+	delete(sunnynet.SunnyStorage, SunnyContext)
 	return true
 }
 
 // SetHTTPRequestMaxUpdateLength 设置HTTP请求,提交数据,最大的长度
 func SetHTTPRequestMaxUpdateLength(SunnyContext int, i int64) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1156,9 +1156,9 @@ func SetHTTPRequestMaxUpdateLength(SunnyContext int, i int64) bool {
 
 // SunnyNetStart 启动Sunny中间件 成功返回true
 func SunnyNetStart(SunnyContext int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1168,9 +1168,9 @@ func SunnyNetStart(SunnyContext int) bool {
 
 // SunnyNetSetPort 设置指定端口 Sunny中间件启动之前调用
 func SunnyNetSetPort(SunnyContext, Port int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1180,9 +1180,9 @@ func SunnyNetSetPort(SunnyContext, Port int) bool {
 
 // SunnyNetClose 关闭停止指定Sunny中间件
 func SunnyNetClose(SunnyContext int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1192,9 +1192,9 @@ func SunnyNetClose(SunnyContext int) bool {
 
 // SunnyNetSetCert 设置自定义证书
 func SunnyNetSetCert(SunnyContext, CertificateManagerId int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1204,9 +1204,9 @@ func SunnyNetSetCert(SunnyContext, CertificateManagerId int) bool {
 
 // SunnyNetInstallCert 安装证书 将证书安装到Windows系统内
 func SunnyNetInstallCert(SunnyContext int) uintptr {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return public.PointerPtr("SunnyNet no exist")
 	}
@@ -1215,9 +1215,9 @@ func SunnyNetInstallCert(SunnyContext int) uintptr {
 
 // SunnyNetSetCallback 是否中间件回调地址 httpCallback =HTTP、Websocket 回调地址  tcpCallback=TCP回调地址
 func SunnyNetSetCallback(SunnyContext, httpCallback, tcpCallback, wsCallback, udpCallback int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1227,9 +1227,9 @@ func SunnyNetSetCallback(SunnyContext, httpCallback, tcpCallback, wsCallback, ud
 
 // SunnyNetVerifyUser 开启或关闭身份验证模式
 func SunnyNetVerifyUser(SunnyContext int, open bool) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1239,9 +1239,9 @@ func SunnyNetVerifyUser(SunnyContext int, open bool) bool {
 
 // SunnyNetSocket5AddUser 添加 S5代理需要验证的用户名
 func SunnyNetSocket5AddUser(SunnyContext int, User, Pass string) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1251,9 +1251,9 @@ func SunnyNetSocket5AddUser(SunnyContext int, User, Pass string) bool {
 
 // SunnyNetSocket5DelUser 删除 S5需要验证的用户名
 func SunnyNetSocket5DelUser(SunnyContext int, User string) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1263,14 +1263,14 @@ func SunnyNetSocket5DelUser(SunnyContext int, User string) bool {
 
 // SunnyNetGetSocket5User 开启身份验证模式后 获取授权的S5账号,注意UDP请求无法获取到授权的s5账号
 func SunnyNetGetSocket5User(Theology int) uintptr {
-	return public.PointerPtr(SunnyNet.GetSocket5User(Theology))
+	return public.PointerPtr(sunnynet.GetSocket5User(Theology))
 }
 
 // SunnyNetError 获取中间件启动时的错误信息
 func SunnyNetError(SunnyContext int) uintptr {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return public.NULLPtr
 	}
@@ -1282,9 +1282,9 @@ func SunnyNetError(SunnyContext int) uintptr {
 
 // SunnyNetMustTcp 设置中间件是否开启强制走TCP
 func SunnyNetMustTcp(SunnyContext int, open bool) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return
 	}
@@ -1293,9 +1293,9 @@ func SunnyNetMustTcp(SunnyContext int, open bool) {
 
 // CompileProxyRegexp 创建上游代理使用规则
 func CompileProxyRegexp(SunnyContext int, Regexp string) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1304,9 +1304,9 @@ func CompileProxyRegexp(SunnyContext int, Regexp string) bool {
 
 // SetOutRouterIP 设置数据出口IP 请传入网卡对应的IP地址,用于指定网卡,例如 192.168.31.11（全局）
 func SetOutRouterIP(SunnyContext int, ip string) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1315,7 +1315,7 @@ func SetOutRouterIP(SunnyContext int, ip string) bool {
 
 // RequestSetOutRouterIP 设置数据出口IP 请传入网卡对应的IP地址,用于指定网卡,例如 192.168.31.11（TCP/HTTP请求共用这个函数）
 func RequestSetOutRouterIP(MessageId int, ip string) bool {
-	k, ok := SunnyNet.GetSceneProxyRequest(MessageId)
+	k, ok := sunnynet.GetSceneProxyRequest(MessageId)
 	if ok == false {
 		return false
 	}
@@ -1329,9 +1329,9 @@ func RequestSetOutRouterIP(MessageId int, ip string) bool {
 
 // SetMustTcpRegexp 设置强制走TCP规则,如果 打开了全部强制走TCP状态,本功能则无效
 func SetMustTcpRegexp(SunnyContext int, Regexp string, RulesAllow bool) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1340,9 +1340,9 @@ func SetMustTcpRegexp(SunnyContext int, Regexp string, RulesAllow bool) bool {
 
 // SetGlobalProxy 设置全局上游代理 仅支持Socket5和http 例如 socket5://admin:123456@127.0.0.1:8888 或 http://admin:123456@127.0.0.1:8888
 func SetGlobalProxy(SunnyContext int, ProxyAddress string, outTime int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		return w.SetGlobalProxy(ProxyAddress, outTime)
 	}
@@ -1351,9 +1351,9 @@ func SetGlobalProxy(SunnyContext int, ProxyAddress string, outTime int) bool {
 
 // ExportCert 导出已设置的证书
 func ExportCert(SunnyContext int) uintptr {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		return public.PointerPtr(w.ExportCert())
 	}
@@ -1362,9 +1362,9 @@ func ExportCert(SunnyContext int) uintptr {
 
 // SetIeProxy 设置IE代理
 func SetIeProxy(SunnyContext int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1373,9 +1373,9 @@ func SetIeProxy(SunnyContext int) bool {
 
 // CancelIEProxy 取消设置的IE代理
 func CancelIEProxy(SunnyContext int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1385,9 +1385,9 @@ func CancelIEProxy(SunnyContext int) bool {
 // OpenDrive 开始进程代理/打开驱动 只允许一个 SunnyNet 使用 [会自动安装所需驱动文件]
 // DevMode 0=Proxifier,1=NFAPI 2=Tun
 func OpenDrive(SunnyContext int, DevMode int) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		return w.OpenDrive(DevMode)
 	}
@@ -1396,9 +1396,9 @@ func OpenDrive(SunnyContext int, DevMode int) bool {
 
 // UnDrive 卸载驱动，仅Windows 有效【需要管理权限】执行成功后会立即重启系统,若函数执行后没有重启系统表示没有管理员权限
 func UnDrive(SunnyContext int) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.UnDrive()
 	}
@@ -1407,9 +1407,9 @@ func UnDrive(SunnyContext int) {
 
 // ProcessALLName 设置是否全部进程通过
 func ProcessALLName(SunnyContext int, open, StopNetwork bool) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.ProcessALLName(open, StopNetwork)
 	}
@@ -1417,9 +1417,9 @@ func ProcessALLName(SunnyContext int, open, StopNetwork bool) {
 
 // ProcessDelName 进程代理 删除进程名
 func ProcessDelName(SunnyContext int, s string) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.ProcessDelName(s)
 	}
@@ -1427,9 +1427,9 @@ func ProcessDelName(SunnyContext int, s string) {
 
 // ProcessAddName 进程代理 添加进程名
 func ProcessAddName(SunnyContext int, s string) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.ProcessAddName(s)
 	}
@@ -1437,9 +1437,9 @@ func ProcessAddName(SunnyContext int, s string) {
 
 // ProcessDelPid 进程代理 删除PID
 func ProcessDelPid(SunnyContext, pid int) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.ProcessDelPid(pid)
 	}
@@ -1447,9 +1447,9 @@ func ProcessDelPid(SunnyContext, pid int) {
 
 // ProcessAddPid 进程代理 添加PID
 func ProcessAddPid(SunnyContext, pid int) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.ProcessAddPid(pid)
 	}
@@ -1457,9 +1457,9 @@ func ProcessAddPid(SunnyContext, pid int) {
 
 // ProcessCancelAll 进程代理 取消全部已设置的进程名
 func ProcessCancelAll(SunnyContext int) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		w.ProcessCancelAll()
 	}
@@ -1467,9 +1467,9 @@ func ProcessCancelAll(SunnyContext int) {
 
 // SetScriptCode 加载用户的脚本代码
 func SetScriptCode(SunnyContext int, code string) string {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		return w.SetScriptCode(code)
 	}
@@ -1478,15 +1478,15 @@ func SetScriptCode(SunnyContext int, code string) string {
 
 // SetScriptCall 设置脚本代码的回调函数
 func SetScriptCall(SunnyContext int, log, save uintptr) {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w != nil {
 		l := func(Context int, info ...any) {
-			Call.Call(int(log), Context, fmt.Sprintf("%v", info))
+			call.Call(int(log), Context, fmt.Sprintf("%v", info))
 		}
 		s := func(Context int, code []byte) {
-			Call.Call(int(save), Context, code, int32(len(code)))
+			call.Call(int(save), Context, code, int32(len(code)))
 		}
 		w.SetScriptCall(l, s)
 	}
@@ -1494,9 +1494,9 @@ func SetScriptCall(SunnyContext int, log, save uintptr) {
 
 // SetScriptPage  设置脚本编辑器页面 需不少于8个字符
 func SetScriptPage(SunnyContext int, Page string) uintptr {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return 0
 	}
@@ -1505,9 +1505,9 @@ func SetScriptPage(SunnyContext int, Page string) uintptr {
 
 // DisableTCP  禁用TCP 仅对当前SunnyContext有效
 func DisableTCP(SunnyContext int, Disable bool) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1517,9 +1517,9 @@ func DisableTCP(SunnyContext int, Disable bool) bool {
 
 // DisableUDP  禁用TCP 仅对当前SunnyContext有效
 func DisableUDP(SunnyContext int, Disable bool) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}
@@ -1529,9 +1529,9 @@ func DisableUDP(SunnyContext int, Disable bool) bool {
 
 // SetRandomTLS  是否使用随机TLS指纹 仅对当前SunnyContext有效
 func SetRandomTLS(SunnyContext int, open bool) bool {
-	SunnyNet.SunnyStorageLock.Lock()
-	w := SunnyNet.SunnyStorage[SunnyContext]
-	SunnyNet.SunnyStorageLock.Unlock()
+	sunnynet.SunnyStorageLock.Lock()
+	w := sunnynet.SunnyStorage[SunnyContext]
+	sunnynet.SunnyStorageLock.Unlock()
 	if w == nil {
 		return false
 	}

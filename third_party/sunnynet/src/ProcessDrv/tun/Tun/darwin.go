@@ -1,7 +1,7 @@
 //go:build darwin
 // +build darwin
 
-package Tun
+package tun
 
 import (
 	"bytes"
@@ -17,7 +17,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/tunPublic"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tunpublic"
 	CrossCompiled "github.com/qtgolang/SunnyNet/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
 	"github.com/songgao/water" // TUN 设备
@@ -72,7 +72,7 @@ func OpenTunDevice(name, addr, gw, mask string) (io.ReadWriteCloser, error) {
 }
 
 var (
-	defaultGatewayIP, defaultGatewayIf, ifaceName = tunPublic.GetGatewayByDefault() // 获取默认网关IP与网卡
+	defaultGatewayIP, defaultGatewayIf, ifaceName = tunpublic.GetGatewayByDefault() // 获取默认网关IP与网卡
 	watchdogStarted                               bool                              // Watchdog 是否已经启动
 	watchdogPid                                   int                               // Watchdog 脚本进程 PID
 )

@@ -1,10 +1,10 @@
 //go:build windows
 // +build windows
 
-package Info
+package info
 
 import (
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
 	"github.com/qtgolang/SunnyNet/src/iphlpapi"
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"os/exec"
@@ -24,8 +24,8 @@ func ClosePidTCP(PID int) {
 	iphlpapi.CloseCurrentSocket(PID, AF_INET6)
 }
 func init() {
-	ProcessCheck.ClosePidTCP = ClosePidTCP
-	ProcessCheck.CloseNameTCP = CloseNameTCP
+	processcheck.ClosePidTCP = ClosePidTCP
+	processcheck.CloseNameTCP = CloseNameTCP
 }
 
 // CloseNameTCP 关闭指定进程的所有TCP连接

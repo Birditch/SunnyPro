@@ -1,4 +1,4 @@
-package httpClient
+package httpclient
 
 import (
 	"context"
@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/dns"
 	"github.com/qtgolang/SunnyNet/src/http"
@@ -70,7 +70,7 @@ func newHConn(event Event, conn net.Conn) net.Conn {
 
 // Options 收敛DoOptions的参数
 type Options struct {
-	RequestProxy  *SunnyProxy.Proxy //代理配置
+	RequestProxy  *sunnyproxy.Proxy //代理配置
 	CheckRedirect bool              //是否允许重定向
 	TLSConfig     *tls.Config       //TLS配置
 	OutTime       time.Duration     //超时(注意: do里会强制覆盖成30s)
@@ -90,7 +90,7 @@ type Result struct {
 // doArgs 收敛do的参数
 type doArgs struct {
 	req           *http.Request     //请求
-	RequestProxy  *SunnyProxy.Proxy //代理配置
+	RequestProxy  *sunnyproxy.Proxy //代理配置
 	CheckRedirect bool              //是否允许重定向
 	config        *tls.Config       //TLS配置
 	outTime       time.Duration     //超时(会在do里覆盖)
@@ -159,7 +159,7 @@ func setServerIPTag(req *http.Request, dialAddr string) {
 		if ip == nil {
 			req.SetContext(public.SunnyNetServerIpTags, dialAddr)
 		} else {
-			req.SetContext(public.SunnyNetServerIpTags, SunnyProxy.FormatIP(ip, proxy))
+			req.SetContext(public.SunnyNetServerIpTags, sunnyproxy.FormatIP(ip, proxy))
 		}
 	}
 }
@@ -321,7 +321,7 @@ func getOutRouterIP(req *http.Request) *net.TCPAddr { //读取出口路由IP
 	return outRouterIP
 }
 
-func buildHTTPClientKey(req *http.Request, Proxy *SunnyProxy.Proxy, cfg *tls.Config, outRouterIP *net.TCPAddr) string { //构建缓存key
+func buildHTTPClientKey(req *http.Request, Proxy *sunnyproxy.Proxy, cfg *tls.Config, outRouterIP *net.TCPAddr) string { //构建缓存key
 	s := dns.GetDnsServer()
 	if outRouterIP != nil {
 		s += outRouterIP.String() + "|"
@@ -341,7 +341,7 @@ func buildHTTPClientKey(req *http.Request, Proxy *SunnyProxy.Proxy, cfg *tls.Con
 	return s
 }
 
-func tryPopCachedClient(hash uint32, Proxy *SunnyProxy.Proxy, timeout time.Duration) *clientPart { //从缓存取client
+func tryPopCachedClient(hash uint32, Proxy *sunnyproxy.Proxy, timeout time.Duration) *clientPart { //从缓存取client
 	if clients, ok := httpClientMap[hash]; ok {
 		if len(clients) > 0 {
 			for key, client := range clients {
@@ -355,12 +355,12 @@ func tryPopCachedClient(hash uint32, Proxy *SunnyProxy.Proxy, timeout time.Durat
 	return nil
 }
 
-func refreshClientProxy(client *clientPart, Proxy *SunnyProxy.Proxy) { //刷新RequestProxy
-	var nproxy *SunnyProxy.Proxy
+func refreshClientProxy(client *clientPart, Proxy *sunnyproxy.Proxy) { //刷新RequestProxy
+	var nproxy *sunnyproxy.Proxy
 	if Proxy != nil {
 		nproxy = Proxy.Clone()
 	} else {
-		nproxy = new(SunnyProxy.Proxy)
+		nproxy = new(sunnyproxy.Proxy)
 	}
 	if client.RequestProxy != nil {
 		nproxy.DialAddr = client.RequestProxy.DialAddr
@@ -446,20 +446,20 @@ func configureH2IfNeeded(Tr *http.Transport, cfg *tls.Config) bool { //按NextPr
 	return h2
 }
 
-func buildProxySet(Proxy *SunnyProxy.Proxy) (nproxy *SunnyProxy.Proxy, lookupProxy *SunnyProxy.Proxy, lookupDial func(network string, addr string, OutRouterIP *net.TCPAddr) (net.Conn, error), proxyHost string) { //构建代理与LookupIP拨号
+func buildProxySet(Proxy *sunnyproxy.Proxy) (nproxy *sunnyproxy.Proxy, lookupProxy *sunnyproxy.Proxy, lookupDial func(network string, addr string, OutRouterIP *net.TCPAddr) (net.Conn, error), proxyHost string) { //构建代理与LookupIP拨号
 	if Proxy != nil {
 		nproxy = Proxy.Clone()
 		lookupProxy = Proxy.Clone()
 		lookupDial = lookupProxy.Dial
 		proxyHost = Proxy.Host
 	} else {
-		nproxy = new(SunnyProxy.Proxy)
+		nproxy = new(sunnyproxy.Proxy)
 		lookupDial = lookupProxy.Dial
 	}
 	return
 }
 
-func newClientPart(cc http.Client, Tr *http.Transport, hash uint32, nproxy *SunnyProxy.Proxy, h2 bool, outRouterIP *net.TCPAddr) *clientPart { //创建clientPart
+func newClientPart(cc http.Client, Tr *http.Transport, hash uint32, nproxy *sunnyproxy.Proxy, h2 bool, outRouterIP *net.TCPAddr) *clientPart { //创建clientPart
 	res := &clientPart{Client: cc, key: hash, RequestProxy: nproxy, Transport: Tr, h2: h2}
 	if outRouterIP != nil {
 		res.outRouterIP = &net.TCPAddr{IP: outRouterIP.IP}

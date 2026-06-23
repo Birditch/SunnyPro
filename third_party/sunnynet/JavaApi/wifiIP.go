@@ -1,7 +1,7 @@
 //go:build android
 // +build android
 
-package JavaJni
+package javajni
 
 import (
 	"net"     // 解析 IP 字符串为 net.IP

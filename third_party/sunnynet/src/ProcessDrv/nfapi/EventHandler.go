@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package NFapi
+package nfapi
 
 import "C"
 import (
@@ -13,10 +13,10 @@ import (
 	"sync/atomic"
 	"syscall"
 
-	. "github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/SunnyNetUDP"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/Tun"
+	. "github.com/qtgolang/SunnyNet/src/processdrv/info"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/sunnynetudp"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tun"
 	net2 "github.com/qtgolang/SunnyNet/src/iphlpapi/net"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"github.com/shirou/gopsutil/process"
@@ -114,7 +114,7 @@ func tcpConnectRequest(id uint64, pConnInfo *NF_TCP_CONN_INFO) {
 			}
 		}
 	}
-	if ProcessCheck.CheckPidByName(int32(pConnInfo.ProcessId.Get()), ProcessName) {
+	if processcheck.CheckPidByName(int32(pConnInfo.ProcessId.Get()), ProcessName) {
 		_, _ = Api.NfTcpDisableFiltering(id)
 		return
 	}
@@ -132,7 +132,7 @@ func tcpConnectRequest(id uint64, pConnInfo *NF_TCP_CONN_INFO) {
 
 			//这里是IPV6
 			Process := &ProcessInfo{Pid: strconv.Itoa(int(pConnInfo.ProcessId.Get())), RemoteAddress: IP.String(), RemotePort: pConnInfo.RemoteAddress.GetPort(), Id: id, V6: true}
-			ProcessCheck.AddDevObj(pConnInfo.LocalAddress.GetPort(), Process)
+			processcheck.AddDevObj(pConnInfo.LocalAddress.GetPort(), Process)
 			pConnInfo.RemoteAddress.SetIP(false, net.ParseIP(getIPV6Lan()))
 			pConnInfo.RemoteAddress.SetPort(ProcessPortInt)
 			return
@@ -147,13 +147,13 @@ func tcpConnectRequest(id uint64, pConnInfo *NF_TCP_CONN_INFO) {
 		var Port UINT16
 		Port.BigEndianSet(ProcessPortInt)
 		pConnInfo.RemoteAddress.Port = Port
-		ProcessCheck.AddDevObj(pConnInfo.LocalAddress.GetPort(), Process)
+		processcheck.AddDevObj(pConnInfo.LocalAddress.GetPort(), Process)
 		return
 	}
 	// 如果连接是 IPv4 的，则将连接的远程地址改为本地 IPv4 地址，并保存到代理列表中
 	_, i := pConnInfo.RemoteAddress.GetIP()
 	Process := &ProcessInfo{Pid: strconv.Itoa(int(pConnInfo.ProcessId.Get())), RemoteAddress: i.String(), RemotePort: pConnInfo.RemoteAddress.GetPort(), Id: id}
-	ProcessCheck.AddDevObj(pConnInfo.LocalAddress.GetPort(), Process)
+	processcheck.AddDevObj(pConnInfo.LocalAddress.GetPort(), Process)
 	pConnInfo.RemoteAddress.SetIP(true, net.ParseIP("127.0.0.1"))
 	pConnInfo.RemoteAddress.SetPort(ProcessPortInt)
 	return
@@ -167,7 +167,7 @@ func tcpClosed(id uint64, pConnInfo *NF_TCP_CONN_INFO) {
 	if pConnInfo == nil {
 		return
 	}
-	ProcessCheck.DelDevObj(pConnInfo.LocalAddress.GetPort())
+	processcheck.DelDevObj(pConnInfo.LocalAddress.GetPort())
 	return
 }
 
@@ -209,7 +209,7 @@ func isEmpower(id uint64) (bool, SockaddrInx, uint32, NF_UDP_CONN_INFO) {
 	// 获取进程名，并检查是否在代理名单中
 	_, _, ProcessName := Api.NfgetProcessNameA(pConnInfo.ProcessId.Get())
 
-	if ProcessCheck.CheckPidByName(int32(pConnInfo.ProcessId.Get()), ProcessName) {
+	if processcheck.CheckPidByName(int32(pConnInfo.ProcessId.Get()), ProcessName) {
 		Api.NfTcpDisableFiltering(id)
 		return false, pConnInfo.LocalAddress, pConnInfo.ProcessId.Get(), pConnInfo
 	}
@@ -238,7 +238,7 @@ func udpClosed(id uint64, pConnInfo *NF_UDP_CONN_INFO) {
 	mu.Lock()
 	delete(list, id)
 	mu.Unlock()
-	SunnyNetUDP.DelUDPItem(obj.Theoni)
+	sunnynetudp.DelUDPItem(obj.Theoni)
 	return
 }
 
@@ -309,7 +309,7 @@ func udpSend(id uint64, RemoteAddress *SockaddrInx, buf []byte, options *NF_UDP_
 	if obj == nil {
 		obj = &udpItem{Theoni: atomic.AddInt64(&public.Theology, 1)}
 		obj.Send = &NfOPT{Id: id, RemoteAddress: RemoteAddress.Clone(), options: options.Clone()}
-		SunnyNetUDP.AddUDPItem(obj.Theoni, obj)
+		sunnynetudp.AddUDPItem(obj.Theoni, obj)
 		mu.Lock()
 		list[id] = obj
 		mu.Unlock()
@@ -334,4 +334,4 @@ func udpCanSend(id uint64) {
 	return
 }
 
-var UdpSendReceiveFunc Tun.UdpFunc
+var UdpSendReceiveFunc tun.UdpFunc

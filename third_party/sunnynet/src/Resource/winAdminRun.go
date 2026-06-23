@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package Resource
+package resource
 
 import (
 	_ "embed"

@@ -1,7 +1,7 @@
 //go:build !android && !darwin && !linux
 // +build !android,!darwin,!linux
 
-package Tun
+package tun
 
 import (
 	"io"

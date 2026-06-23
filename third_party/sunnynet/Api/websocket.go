@@ -1,10 +1,10 @@
-package Api
+package api
 
 import (
 	"errors"
-	"github.com/qtgolang/SunnyNet/src/Call"
-	"github.com/qtgolang/SunnyNet/src/Certificate"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/call"
+	"github.com/qtgolang/SunnyNet/src/certificate"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
@@ -138,9 +138,9 @@ func WebsocketDial(Context int, URL, Heads string, call int, goCall func(int, in
 	mUrl := strings.ToLower(URL)
 	if strings.HasPrefix(mUrl, "https") || strings.HasPrefix(mUrl, "wss") {
 		var t *tls.Config
-		Certificate.Lock.Lock()
-		fig := Certificate.LoadCertificateContext(CertificateConText)
-		Certificate.Lock.Unlock()
+		certificate.Lock.Lock()
+		fig := certificate.LoadCertificateContext(CertificateConText)
+		certificate.Lock.Unlock()
 		if fig != nil {
 			if fig.Tls != nil {
 				t = fig.Tls
@@ -155,7 +155,7 @@ func WebsocketDial(Context int, URL, Heads string, call int, goCall func(int, in
 		dialer = websocket.Dialer{}
 	}
 	w.synchronous = synchronous
-	Proxy_, _ := SunnyProxy.ParseProxy(ProxyUrl, outTime)
+	Proxy_, _ := sunnyproxy.ParseProxy(ProxyUrl, outTime)
 	//w.wb, _, w.err = dialer.Dial(Request.URL.String(), Request.Header, Proxy_)
 	//w.wb, _, w.err = dialer.ConnDialContext(Request, Proxy_)
 	var resq *http.Response
@@ -224,7 +224,7 @@ func heartbeat(Context int) {
 		if w.goHeartbeatCall != nil {
 			w.goHeartbeatCall(Context)
 		} else {
-			Call.Call(w.heartbeatCall, Context)
+			call.Call(w.heartbeatCall, Context)
 		}
 	}
 }
@@ -355,7 +355,7 @@ func WebsocketSendCall(b []byte, call int, goCall func(int, int, []byte, int), t
 		return
 	}
 	if call > 10 {
-		Call.Call(call, Context, types, b, len(b), messageType)
+		call.Call(call, Context, types, b, len(b), messageType)
 	}
 
 }

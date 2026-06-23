@@ -1,7 +1,7 @@
 //go:build mini
 // +build mini
 
-package SunnyNet
+package sunnynet
 
 import (
 	"io"

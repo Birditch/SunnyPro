@@ -4,10 +4,10 @@
 package tun
 
 import (
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/Tun"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tun"
 )
 
-var dev = Tun.NewTun{}
+var dev = tun.NewTun{}
 
 func IsRun() bool {
 	return dev.IsRunning
@@ -17,7 +17,7 @@ func Install() bool {
 	return true
 }
 
-func SetHandle(Handle Tun.TcpFunc, udpSendReceiveFunc Tun.UdpFunc, sunny Tun.Interface) bool {
+func SetHandle(Handle tun.TcpFunc, udpSendReceiveFunc tun.UdpFunc, sunny tun.Interface) bool {
 	dev.ProxyPort = uint16(sunny.Port())
 	dev.Sunny = sunny
 	dev.SetHandle(Handle, udpSendReceiveFunc)

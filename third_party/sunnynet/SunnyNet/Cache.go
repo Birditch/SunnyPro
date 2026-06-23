@@ -1,4 +1,4 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"crypto/rand"
@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/HttpCertificate"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/httpcertificate"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/dns"
 	"github.com/qtgolang/SunnyNet/src/public"
@@ -357,13 +357,13 @@ func (c *Cache) dialTarget(targetAddr string) net.Conn {
 
 	// 目标本身就是IP，直接拨
 	if ip := net.ParseIP(proxyHost); ip != nil {
-		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", SunnyProxy.FormatIP(ip, proxyPort), 3*time.Second, c.sunny.outRouterIP)
+		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", sunnyproxy.FormatIP(ip, proxyPort), 3*time.Second, c.sunny.outRouterIP)
 		return conn
 	}
 
 	// 先用缓存的首选IP试一次
 	if first := dns.GetFirstIP(proxyHost, ""); first != nil {
-		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", SunnyProxy.FormatIP(first, proxyPort), 3*time.Second, c.sunny.outRouterIP)
+		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", sunnyproxy.FormatIP(first, proxyPort), 3*time.Second, c.sunny.outRouterIP)
 		if conn != nil {
 			return conn
 		}
@@ -386,7 +386,7 @@ func (c *Cache) dialTarget(targetAddr string) net.Conn {
 		if ip.To4() == nil {
 			continue
 		}
-		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", SunnyProxy.FormatIP(ip, proxyPort), 2*time.Second, c.sunny.outRouterIP)
+		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", sunnyproxy.FormatIP(ip, proxyPort), 2*time.Second, c.sunny.outRouterIP)
 		if conn != nil {
 			dns.SetFirstIP(proxyHost, "", ip)
 			return conn
@@ -398,7 +398,7 @@ func (c *Cache) dialTarget(targetAddr string) net.Conn {
 		if ip.To16() == nil || ip.To4() != nil {
 			continue
 		}
-		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", SunnyProxy.FormatIP(ip, proxyPort), 2*time.Second, c.sunny.outRouterIP)
+		conn, _ := c.sunny.proxy.DialWithTimeout("tcp", sunnyproxy.FormatIP(ip, proxyPort), 2*time.Second, c.sunny.outRouterIP)
 		if conn != nil {
 			dns.SetFirstIP(proxyHost, "", ip)
 			return conn
@@ -522,7 +522,7 @@ func (c *Cache) createNetCert(Entry *entry, host string, parent *x509.Certificat
 	return nil, nil, time.Time{}, _ParseIPError
 }
 func (c *Cache) getTlsConfig(host string) *tls.Certificate {
-	in := HttpCertificate.GetTlsConfig(host, public.CertificateRequestManagerRulesReceive)
+	in := httpcertificate.GetTlsConfig(host, public.CertificateRequestManagerRulesReceive)
 	if in != nil {
 		if len(in.Certificates) > 0 {
 			return &in.Certificates[0]

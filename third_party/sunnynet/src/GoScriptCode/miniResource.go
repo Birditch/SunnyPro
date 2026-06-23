@@ -1,7 +1,7 @@
 //go:build mini
 // +build mini
 
-package GoScriptCode
+package goscriptcode
 
 var GoBuiltFuncCode []byte
 

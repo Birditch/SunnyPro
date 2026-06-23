@@ -1,4 +1,4 @@
-package HttpCertificate
+package httpcertificate
 
 import (
 	"crypto/x509"

@@ -1,32 +1,32 @@
 //go:build windows
 // +build windows
 
-package NFapi
+package nfapi
 
 import "C"
 import (
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/nfapi/Driver"
+	"github.com/qtgolang/SunnyNet/src/processdrv/nfapi/driver"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"unsafe"
 )
 
 func init() {
-	Driver.Event.Go_threadStart = go_threadStart
-	Driver.Event.Go_threadEnd = go_threadEnd
-	Driver.Event.Go_tcpConnectRequest = go_tcpConnectRequest
-	Driver.Event.Go_tcpConnected = go_tcpConnected
-	Driver.Event.Go_tcpClosed = go_tcpClosed
-	Driver.Event.Go_tcpReceive = go_tcpReceive
-	Driver.Event.Go_tcpSend = go_tcpSend
-	Driver.Event.Go_tcpCanReceive = go_tcpCanReceive
-	Driver.Event.Go_tcpCanSend = go_tcpCanSend
-	Driver.Event.Go_udpCreated = go_udpCreated
-	Driver.Event.Go_udpConnectRequest = go_udpConnectRequest
-	Driver.Event.Go_udpClosed = go_udpClosed
-	Driver.Event.Go_udpReceive = go_udpReceive
-	Driver.Event.Go_udpSend = go_udpSend
-	Driver.Event.Go_udpCanReceive = go_udpCanReceive
-	Driver.Event.Go_udpCanSend = go_udpCanSend
+	driver.Event.Go_threadStart = go_threadStart
+	driver.Event.Go_threadEnd = go_threadEnd
+	driver.Event.Go_tcpConnectRequest = go_tcpConnectRequest
+	driver.Event.Go_tcpConnected = go_tcpConnected
+	driver.Event.Go_tcpClosed = go_tcpClosed
+	driver.Event.Go_tcpReceive = go_tcpReceive
+	driver.Event.Go_tcpSend = go_tcpSend
+	driver.Event.Go_tcpCanReceive = go_tcpCanReceive
+	driver.Event.Go_tcpCanSend = go_tcpCanSend
+	driver.Event.Go_udpCreated = go_udpCreated
+	driver.Event.Go_udpConnectRequest = go_udpConnectRequest
+	driver.Event.Go_udpClosed = go_udpClosed
+	driver.Event.Go_udpReceive = go_udpReceive
+	driver.Event.Go_udpSend = go_udpSend
+	driver.Event.Go_udpCanReceive = go_udpCanReceive
+	driver.Event.Go_udpCanSend = go_udpCanSend
 }
 
 func go_threadStart() {
@@ -132,5 +132,5 @@ func go_udpCanSend(id uint64) {
 //******************************************************
 
 func CgoDriverInit(driverName string, InitAddr uintptr) int32 {
-	return Driver.CgoDriverInit(driverName, InitAddr)
+	return driver.CgoDriverInit(driverName, InitAddr)
 }

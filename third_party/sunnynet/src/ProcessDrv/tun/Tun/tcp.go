@@ -1,7 +1,7 @@
 //go:build android || darwin || linux
 // +build android darwin linux
 
-package Tun
+package tun
 
 import (
 	"io"
@@ -10,7 +10,7 @@ import (
 	"sync"
 
 	"github.com/google/gopacket/layers"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
 )
 
 // ------------------------------------------------
@@ -70,7 +70,7 @@ func (n *NewTun) handleTCPCommand(tcp *layers.TCP, srcIP, dstIP net.IP, clientPo
 			return
 		}
 		if call != nil {
-			ProcessCheck.AddDevObj(clientPort, s)
+			processcheck.AddDevObj(clientPort, s)
 			go call(s)
 		}
 		return

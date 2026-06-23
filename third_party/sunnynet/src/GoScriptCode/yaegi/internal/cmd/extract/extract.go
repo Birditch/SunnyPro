@@ -28,7 +28,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/extract"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/extract"
 )
 
 var (

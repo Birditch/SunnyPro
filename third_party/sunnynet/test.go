@@ -7,24 +7,24 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/SunnyNet"
+	"github.com/qtgolang/SunnyNet/sunnynet"
 	"github.com/qtgolang/SunnyNet/src/encoding/hex"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
 func Test() {
 	//wss()
-	var Sunny = SunnyNet.NewSunny()
+	var Sunny = sunnynet.NewSunny()
 
 	/*
 		//载入自定义证书
-		cert := SunnyNet.NewCertManager()
+		cert := sunnynet.NewCertManager()
 		ok := cert.LoadP12Certificate("C:\\Users\\Qin\\Desktop\\Cert\\ca6afc5aa40fcbd3.p12", "GXjc75IRAO0T")
 		fmt.Println("载入P12:", ok)
 		fmt.Println("证书名称：", cert.GetCommonName())
 
 		//给指定域名使用这个证书
-		Sunny.AddHttpCertificate("api.vlightv.com", cert, SunnyNet.HTTPCertRules_Request)
+		Sunny.AddHttpCertificate("api.vlightv.com", cert, sunnynet.HTTPCertRules_Request)
 
 	*/
 	/*
@@ -126,7 +126,7 @@ func Test() {
 	//阻止程序退出
 	select {}
 }
-func HttpCallback(Conn SunnyNet.ConnHTTP) {
+func HttpCallback(Conn sunnynet.ConnHTTP) {
 
 	switch Conn.Type() {
 	case public.HttpSendRequest: //发起请求
@@ -149,7 +149,7 @@ func HttpCallback(Conn SunnyNet.ConnHTTP) {
 		return
 	}
 }
-func WSCallback(Conn SunnyNet.ConnWebSocket) {
+func WSCallback(Conn sunnynet.ConnWebSocket) {
 	if Conn.Type() == public.WebsocketDisconnect {
 		log.Println("PID", Conn.PID(), "Websocket 连接关闭", Conn.URL())
 	}
@@ -178,7 +178,7 @@ func WSCallback(Conn SunnyNet.ConnWebSocket) {
 		return
 	}
 }
-func TcpCallback(Conn SunnyNet.ConnTCP) {
+func TcpCallback(Conn sunnynet.ConnTCP) {
 	return
 	switch Conn.Type() {
 	case public.SunnyNetMsgTypeTCPAboutToConnect: //即将连接
@@ -204,7 +204,7 @@ func TcpCallback(Conn SunnyNet.ConnTCP) {
 		return
 	}
 }
-func UdpCallback(Conn SunnyNet.ConnUDP) {
+func UdpCallback(Conn sunnynet.ConnUDP) {
 	return
 	switch Conn.Type() {
 	case public.SunnyNetUDPTypeSend: //客户端向服务器端发送数据

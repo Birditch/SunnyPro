@@ -1,5 +1,5 @@
 // Package engine adapts the SunnyNet capture engine to SunnyPro's data plane.
-// It owns the *SunnyNet.Sunny instance, registers the four strongly-typed Go
+// It owns the *sunnynet.Sunny instance, registers the four strongly-typed Go
 // callbacks, and translates each event into the unified model.Session, pushing
 // authoritative data into the store and lightweight notifications into the hub.
 //
@@ -12,7 +12,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/qtgolang/SunnyNet/SunnyNet"
+	"github.com/qtgolang/SunnyNet/sunnynet"
 	"sunnypro/internal/eventbus"
 	"sunnypro/internal/store"
 )
@@ -20,7 +20,7 @@ import (
 // Engine wraps a single SunnyNet capture instance and its lifecycle.
 type Engine struct {
 	mu           sync.Mutex
-	sunny        *SunnyNet.Sunny
+	sunny        *sunnynet.Sunny
 	store        store.Store
 	hub          *eventbus.Hub
 	running      bool
@@ -57,7 +57,7 @@ func (e *Engine) Start(port int) error {
 	if port <= 0 || port > 65535 {
 		return errors.New("端口号无效")
 	}
-	s := SunnyNet.NewSunny()
+	s := sunnynet.NewSunny()
 	s.SetPort(port)
 	s.SetGoCallback(e.httpCallback, e.tcpCallback, e.wsCallback, e.udpCallback)
 	s.Start()

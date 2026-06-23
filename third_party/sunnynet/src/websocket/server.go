@@ -10,7 +10,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"github.com/qtgolang/SunnyNet/src/ReadWriteObject"
+	"github.com/qtgolang/SunnyNet/src/readwriteobject"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/internal/textproto"
 	"io"
@@ -271,7 +271,7 @@ func (u *Upgrader) Upgrade(w http.ResponseWriter, r *http.Request, responseHeade
 	return c, nil
 }
 
-func (u *Upgrader) UpgradeSunnyNetWebsocket(w *ReadWriteObject.ReadWriteObject, r *http.Request, responseHeader http.Header, c_ net.Conn, b_ *bufio.ReadWriter) (*Conn, error) {
+func (u *Upgrader) UpgradeSunnyNetWebsocket(w *readwriteobject.ReadWriteObject, r *http.Request, responseHeader http.Header, c_ net.Conn, b_ *bufio.ReadWriter) (*Conn, error) {
 	const badHandshake = "websocket: the client is not using the websocket protocol: "
 	for name, values := range r.Header {
 		Mikey := textproto.CanonicalMIMEHeaderKey(name)

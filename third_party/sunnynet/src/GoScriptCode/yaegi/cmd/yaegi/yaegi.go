@@ -102,7 +102,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/interp"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/interp"
 )
 
 const (

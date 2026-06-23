@@ -1,7 +1,7 @@
 //go:build darwin
 // +build darwin
 
-package Tun
+package tun
 
 // sh1 是恢复默认网关的方式，较快，稳定性未知
 const sh1 = `#!/bin/bash

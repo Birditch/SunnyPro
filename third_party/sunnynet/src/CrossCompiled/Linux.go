@@ -1,7 +1,7 @@
 //go:build !windows && !darwin
 // +build !windows,!darwin
 
-package CrossCompiled
+package crosscompiled
 
 func SetIeProxy(Off bool, Port int) bool {
 	return false

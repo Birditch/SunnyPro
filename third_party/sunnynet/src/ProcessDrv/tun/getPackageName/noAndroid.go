@@ -1,7 +1,7 @@
 //go:build !android
 // +build !android
 
-package getPackageName
+package getpackagename
 
 const (
 	ProtocolTCP = 6

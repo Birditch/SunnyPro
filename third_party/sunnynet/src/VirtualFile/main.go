@@ -1,4 +1,4 @@
-package VirtualFile
+package virtualfile
 
 import (
 	"bytes"

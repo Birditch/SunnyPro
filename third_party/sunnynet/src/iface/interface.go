@@ -1,4 +1,4 @@
-package Interface
+package iface
 
 import (
 	"io"

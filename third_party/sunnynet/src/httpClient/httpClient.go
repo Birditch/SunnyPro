@@ -1,4 +1,4 @@
-package httpClient
+package httpclient
 
 import (
 	"context"
@@ -8,7 +8,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	tls "github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/loop"
@@ -34,7 +34,7 @@ func init() {
 	}()
 }
 
-func Do(req *http.Request, RequestProxy *SunnyProxy.Proxy, CheckRedirect bool, config *tls.Config, outTime time.Duration, GetTLSValues func() []uint16, MConn net.Conn) Result {
+func Do(req *http.Request, RequestProxy *sunnyproxy.Proxy, CheckRedirect bool, config *tls.Config, outTime time.Duration, GetTLSValues func() []uint16, MConn net.Conn) Result {
 	return DoOptions(req, Options{
 		RequestProxy:  RequestProxy,
 		CheckRedirect: CheckRedirect,
@@ -132,7 +132,7 @@ var httpClientMap map[uint32]clientList
 
 type clientList map[uintptr]*clientPart
 
-func httpClientGet(req *http.Request, Proxy *SunnyProxy.Proxy, cfg *tls.Config, timeout time.Duration, event Event) *clientPart {
+func httpClientGet(req *http.Request, Proxy *sunnyproxy.Proxy, cfg *tls.Config, timeout time.Duration, event Event) *clientPart {
 	httpLock.Lock()
 	defer httpLock.Unlock()
 
@@ -210,7 +210,7 @@ type clientPart struct {
 	key          uint32
 	Conn         net.Conn
 	Transport    *http.Transport
-	RequestProxy *SunnyProxy.Proxy
+	RequestProxy *sunnyproxy.Proxy
 	h2           bool
 	outRouterIP  *net.TCPAddr
 }

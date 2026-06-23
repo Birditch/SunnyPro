@@ -1,11 +1,11 @@
-package SunnyNet
+package sunnynet
 
 import "C"
 import (
 	"strconv"
 	"strings"
 
-	"github.com/qtgolang/SunnyNet/src/Call"
+	"github.com/qtgolang/SunnyNet/src/call"
 	"github.com/qtgolang/SunnyNet/src/dns"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
@@ -130,14 +130,14 @@ func (s *proxyRequest) CallbackTCPRequest(callType int, _msg *public.TcpMsg, Rem
 		return
 	}
 	if callType == public.SunnyNetMsgTypeTCPConnectOK {
-		Call.Call(s.TcpCall, s.Global.SunnyContext, LocalAddr, hostname, callType, MessageId, msg.Data.Bytes(), msg.Data.Len(), s.Theology, pid)
+		call.Call(s.TcpCall, s.Global.SunnyContext, LocalAddr, hostname, callType, MessageId, msg.Data.Bytes(), msg.Data.Len(), s.Theology, pid)
 		return
 	}
 	if callType == public.SunnyNetMsgTypeTCPClose {
-		Call.Call(s.TcpCall, s.Global.SunnyContext, LocalAddr, hostname, callType, MessageId, []byte{}, 0, s.Theology, pid)
+		call.Call(s.TcpCall, s.Global.SunnyContext, LocalAddr, hostname, callType, MessageId, []byte{}, 0, s.Theology, pid)
 		return
 	}
-	Call.Call(s.TcpCall, s.Global.SunnyContext, LocalAddr, hostname, callType, MessageId, msg.Data.Bytes(), msg.Data.Len(), s.Theology, pid)
+	call.Call(s.TcpCall, s.Global.SunnyContext, LocalAddr, hostname, callType, MessageId, msg.Data.Bytes(), msg.Data.Len(), s.Theology, pid)
 }
 func (s *proxyRequest) UpdateRawTarget(i uint32) {
 	s.rawTarget = i
@@ -230,7 +230,7 @@ func (s *proxyRequest) CallbackBeforeRequest() {
 	}
 	Method := s.Request.Method
 	Url := s.Request.URL.String()
-	Call.Call(s.HttpCall, s.Global.SunnyContext, s.Theology, MessageId, int(public.HttpSendRequest), Method, Url, err, pid)
+	call.Call(s.HttpCall, s.Global.SunnyContext, s.Theology, MessageId, int(public.HttpSendRequest), Method, Url, err, pid)
 }
 
 // CallbackBeforeResponse HTTP请求完成处理回调
@@ -291,7 +291,7 @@ func (s *proxyRequest) CallbackBeforeResponse() {
 	}
 	Method := s.Request.Method
 	Url := s.Request.URL.String()
-	Call.Call(s.HttpCall, s.Global.SunnyContext, s.Theology, MessageId, public.HttpResponseOK, Method, Url, err, pid)
+	call.Call(s.HttpCall, s.Global.SunnyContext, s.Theology, MessageId, public.HttpResponseOK, Method, Url, err, pid)
 }
 
 // 不要进入回调的一些请求
@@ -395,7 +395,7 @@ func (s *proxyRequest) CallbackError(err string) {
 	if s.Request.URL != nil {
 		Url = s.Request.URL.String()
 	}
-	Call.Call(s.HttpCall, s.Global.SunnyContext, s.Theology, MessageId, public.HttpRequestFail, Method, Url, err, pid)
+	call.Call(s.HttpCall, s.Global.SunnyContext, s.Theology, MessageId, public.HttpRequestFail, Method, Url, err, pid)
 
 }
 
@@ -434,5 +434,5 @@ func (s *proxyRequest) CallbackWssRequest(State int, Method, Url string, msg *pu
 		}
 		return
 	}
-	Call.Call(s.wsCall, s.Global.SunnyContext, s.Theology, MessageId, State, Method, Url, pid, msg.Mt)
+	call.Call(s.wsCall, s.Global.SunnyContext, s.Theology, MessageId, State, Method, Url, pid, msg.Mt)
 }

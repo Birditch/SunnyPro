@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 // #cgo CFLAGS: -I${SRCDIR}/divert -Wno-incompatible-pointer-types
 // #define WINDIVERTEXPORT static

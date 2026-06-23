@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package ProcessCheck
+package processcheck
 
 var ClosePidTCP = func(PID int) {
 }

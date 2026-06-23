@@ -1,7 +1,7 @@
 //go:build android || darwin || linux
 // +build android darwin linux
 
-package Tun
+package tun
 
 import (
 	"io"
@@ -13,9 +13,9 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/SunnyNetUDP"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/getPackageName"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/tunPublic"
+	"github.com/qtgolang/SunnyNet/src/processdrv/sunnynetudp"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/getpackagename"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tunpublic"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
@@ -122,8 +122,8 @@ func (n *NewTun) handleUDP(srcIP, dstIP net.IP, udp *layers.UDP, v4 bool) {
 	if obj == nil {
 		var mu sync.Mutex
 		obj = &connEntry{ClientIP: clientIP, ClientPort: clientPort, ServerIP: serverIP, ServerPort: serverPort, Theology: atomic.AddInt64(&public.Theology, 1), v4: v4, callback: n.handleUDPCallback, mu: &mu, fd: n.tun}
-		pkgRes := getPackageName.GetRequestPackageName(
-			getPackageName.ProtocolUDP,
+		pkgRes := getpackagename.GetRequestPackageName(
+			getpackagename.ProtocolUDP,
 			clientIP.String(), int(clientPort),
 			serverIP.String(), int(serverPort),
 		)
@@ -151,7 +151,7 @@ func (n *NewTun) handleUDP(srcIP, dstIP net.IP, udp *layers.UDP, v4 bool) {
 		mu.Unlock()
 		connMu.Lock()
 		obj.conn = conn
-		SunnyNetUDP.AddUDPItem(obj.Theology, obj)
+		sunnynetudp.AddUDPItem(obj.Theology, obj)
 		go obj.loop()
 	}
 	obj.mu.Lock()
@@ -165,11 +165,11 @@ func (n *NewTun) handleUDP(srcIP, dstIP net.IP, udp *layers.UDP, v4 bool) {
 				return
 			}
 			LocalAddress := net.JoinHostPort(obj.ClientIP.String(), strconv.Itoa(int(obj.ClientPort)))
-			if tunPublic.IsLocalIp(obj.ClientIP) {
+			if tunpublic.IsLocalIp(obj.ClientIP) {
 				LocalAddress = net.JoinHostPort("127.0.0.1", strconv.Itoa(int(obj.ClientPort)))
 			}
 			RemoteAddress := net.JoinHostPort(obj.ServerIP.String(), strconv.Itoa(int(obj.ServerPort)))
-			if tunPublic.IsLocalIp(obj.ServerIP) {
+			if tunpublic.IsLocalIp(obj.ServerIP) {
 				RemoteAddress = net.JoinHostPort("127.0.0.1", strconv.Itoa(int(obj.ServerPort)))
 			}
 			bs := obj.callback(public.SunnyNetUDPTypeSend, obj.Theology, uint32(obj.pid), LocalAddress, RemoteAddress, Payload, obj.packageName)
@@ -187,10 +187,10 @@ func (c *connEntry) loop() {
 	LocalAddress := net.JoinHostPort(c.ClientIP.String(), strconv.Itoa(int(c.ClientPort)))
 	RemoteAddress := net.JoinHostPort(c.ServerIP.String(), strconv.Itoa(int(c.ServerPort)))
 
-	if tunPublic.IsLocalIp(c.ClientIP) {
+	if tunpublic.IsLocalIp(c.ClientIP) {
 		LocalAddress = net.JoinHostPort("127.0.0.1", strconv.Itoa(int(c.ClientPort)))
 	}
-	if tunPublic.IsLocalIp(c.ServerIP) {
+	if tunpublic.IsLocalIp(c.ServerIP) {
 		RemoteAddress = net.JoinHostPort("127.0.0.1", strconv.Itoa(int(c.ServerPort)))
 	}
 	buff := make([]byte, 0xffff)
@@ -226,7 +226,7 @@ func (c *connEntry) loop() {
 	}
 	connMu.Lock()
 	if connTable[c.ClientPort] != nil {
-		SunnyNetUDP.DelUDPItem(c.Theology)
+		sunnynetudp.DelUDPItem(c.Theology)
 		if c.pidFromCheck {
 			return
 		}

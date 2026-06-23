@@ -1,6 +1,6 @@
 //go:build mini
 // +build mini
 
-package Interface
+package iface
 
 var interfaceFile string

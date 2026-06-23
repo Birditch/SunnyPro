@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package Driver
+package driver
 
 /*
 #include "Driver.h"

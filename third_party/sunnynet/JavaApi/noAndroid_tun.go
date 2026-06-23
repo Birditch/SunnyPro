@@ -1,7 +1,7 @@
 //go:build !android
 // +build !android
 
-package JavaJni
+package javajni
 
 const (
 	AndroidSDKQ = 29

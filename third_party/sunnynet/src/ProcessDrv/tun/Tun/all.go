@@ -1,4 +1,4 @@
-package Tun
+package tun
 
 import (
 	n2 "net"

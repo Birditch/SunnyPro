@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package Info
+package info
 
 /*
 #include <windows.h>

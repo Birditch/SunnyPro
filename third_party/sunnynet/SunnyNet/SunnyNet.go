@@ -1,4 +1,4 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"bufio"
@@ -21,21 +21,21 @@ import (
 	"sync/atomic"
 	"time"
 
-	JavaJni "github.com/qtgolang/SunnyNet/JavaApi"
-	"github.com/qtgolang/SunnyNet/src/Certificate"
-	"github.com/qtgolang/SunnyNet/src/CrossCompiled"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode"
-	"github.com/qtgolang/SunnyNet/src/HttpCertificate"
-	"github.com/qtgolang/SunnyNet/src/Interface"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
-	"github.com/qtgolang/SunnyNet/src/ReadWriteObject"
-	"github.com/qtgolang/SunnyNet/src/Resource"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	JavaJni "github.com/qtgolang/SunnyNet/javaapi"
+	"github.com/qtgolang/SunnyNet/src/certificate"
+	"github.com/qtgolang/SunnyNet/src/crosscompiled"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode"
+	"github.com/qtgolang/SunnyNet/src/httpcertificate"
+	"github.com/qtgolang/SunnyNet/src/iface"
+	"github.com/qtgolang/SunnyNet/src/processdrv"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
+	"github.com/qtgolang/SunnyNet/src/readwriteobject"
+	"github.com/qtgolang/SunnyNet/src/resource"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/dns"
 	"github.com/qtgolang/SunnyNet/src/http"
-	"github.com/qtgolang/SunnyNet/src/httpClient"
+	"github.com/qtgolang/SunnyNet/src/httpclient"
 	"github.com/qtgolang/SunnyNet/src/loop"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
@@ -43,7 +43,7 @@ import (
 func init() {
 	//使用全部-1个CPU性能,例如你电脑CPU是4核心 那么就使用4-1 使用3核心的的CPU性能
 	runtime.GOMAXPROCS(runtime.NumCPU() - 1)
-	CrossCompiled.SetNetworkConnectNumber()
+	crosscompiled.SetNetworkConnectNumber()
 }
 
 // TargetInfo 请求连接信息
@@ -188,7 +188,7 @@ func (s *TargetInfo) String() string {
 // 请求信息
 type proxyRequest struct {
 	Conn                  net.Conn                         //请求的原始TCP连接
-	RwObj                 *ReadWriteObject.ReadWriteObject //读写对象
+	RwObj                 *readwriteobject.ReadWriteObject //读写对象
 	Theology              int                              //中间件回调唯一ID
 	Target                *TargetInfo                      //目标连接信息
 	ProxyHost             string                           //请求之上的代理
@@ -198,7 +198,7 @@ type proxyRequest struct {
 	Request               *http.Request                    //要发送的请求体
 	Response              response                         //HTTP响应体
 	TCP                   public.TCP                       //TCP收发数据
-	Proxy                 *SunnyProxy.Proxy                //设置指定代理
+	Proxy                 *sunnyproxy.Proxy                //设置指定代理
 	HttpCall              int                              //http 请求回调地址
 	TcpCall               int                              //TCP请求回调地址
 	wsCall                int                              //ws回调地址
@@ -535,17 +535,17 @@ func (s *proxyRequest) Socks5ProxyVerification() bool {
 }
 
 // 封装连接逻辑
-func dialTCP(proxyTools *SunnyProxy.Proxy, remoteAddr string, outRouterIP *net.TCPAddr) (net.Conn, error) {
+func dialTCP(proxyTools *sunnyproxy.Proxy, remoteAddr string, outRouterIP *net.TCPAddr) (net.Conn, error) {
 	return proxyTools.DialWithTimeout("tcp", remoteAddr, 2*time.Second, outRouterIP)
 }
-func connectToTarget(s *proxyRequest, proxyTools *SunnyProxy.Proxy, outRouterIP *net.TCPAddr) (net.Conn, string) {
+func connectToTarget(s *proxyRequest, proxyTools *sunnyproxy.Proxy, outRouterIP *net.TCPAddr) (net.Conn, string) {
 	if dns.IsRemoteDnsServer() {
 		conn, _ := proxyTools.Dial("tcp", s.Target.String(), outRouterIP)
 		return conn, s.Target.String()
 	}
 	ip := net.ParseIP(s.Target.Host)
 	if ip != nil {
-		remoteAddr := SunnyProxy.FormatIP(ip, fmt.Sprintf("%d", s.Target.Port))
+		remoteAddr := sunnyproxy.FormatIP(ip, fmt.Sprintf("%d", s.Target.Port))
 		conn, _ := proxyTools.Dial("tcp", remoteAddr, outRouterIP)
 		return conn, remoteAddr
 	}
@@ -558,7 +558,7 @@ func connectToTarget(s *proxyRequest, proxyTools *SunnyProxy.Proxy, outRouterIP 
 	}
 	ip = dns.GetFirstIP(s.Target.Host, ProxyHost)
 	if ip != nil {
-		remoteAddr := SunnyProxy.FormatIP(ip, fmt.Sprintf("%d", s.Target.Port))
+		remoteAddr := sunnyproxy.FormatIP(ip, fmt.Sprintf("%d", s.Target.Port))
 		conn, _ := dialTCP(proxyTools, remoteAddr, outRouterIP)
 		if conn != nil {
 			return conn, remoteAddr
@@ -570,7 +570,7 @@ func connectToTarget(s *proxyRequest, proxyTools *SunnyProxy.Proxy, outRouterIP 
 	//优先尝试IPV4
 	for _, ip2 := range ips {
 		if ip4 := ip2.To4(); ip4 != nil {
-			remoteAddr := SunnyProxy.FormatIP(ip2, fmt.Sprintf("%d", s.Target.Port))
+			remoteAddr := sunnyproxy.FormatIP(ip2, fmt.Sprintf("%d", s.Target.Port))
 			conn, _ := dialTCP(proxyTools, remoteAddr, outRouterIP)
 			if conn != nil {
 				dns.SetFirstIP(s.Target.Host, ProxyHost, ip2)
@@ -582,7 +582,7 @@ func connectToTarget(s *proxyRequest, proxyTools *SunnyProxy.Proxy, outRouterIP 
 	//最后尝试IPV6
 	for _, ip2 := range ips {
 		if ip6 := ip2.To16(); ip6 != nil {
-			remoteAddr := SunnyProxy.FormatIP(ip2, fmt.Sprintf("%d", s.Target.Port))
+			remoteAddr := sunnyproxy.FormatIP(ip2, fmt.Sprintf("%d", s.Target.Port))
 			conn, _ := dialTCP(proxyTools, remoteAddr, outRouterIP)
 			if conn != nil {
 				dns.SetFirstIP(s.Target.Host, ProxyHost, ip2)
@@ -610,7 +610,7 @@ func (s *proxyRequest) MustTcpProcessing(Tag string) {
 	if Tag != as.Data.String() {
 		s.Target.Parse(as.Data.String(), 0)
 	}
-	var proxyTools *SunnyProxy.Proxy
+	var proxyTools *sunnyproxy.Proxy
 	if as.Proxy != nil {
 		proxyTools = as.Proxy
 	} else if s.Global.proxy != nil {
@@ -653,7 +653,7 @@ func (s *proxyRequest) MustTcpProcessing(Tag string) {
 		RemoteTCP = tlsConn
 	}
 	if err == nil && RemoteTCP != nil {
-		tw := ReadWriteObject.NewReadWriteObject(RemoteTCP)
+		tw := readwriteobject.NewReadWriteObject(RemoteTCP)
 		{
 			//构造结构体数据,主动发送，关闭等操作时需要用
 			if s.TCP.Send == nil {
@@ -707,7 +707,7 @@ func (s *proxyRequest) releaseTcp() {
 }
 
 // TcpCallback TCP消息处理 返回 是否已经调用 通知 回调函数 TCP已经关闭
-func (s *proxyRequest) TcpCallback(RemoteTCP net.Conn, Tag string, tw *ReadWriteObject.ReadWriteObject, RemoteAddr string) bool {
+func (s *proxyRequest) TcpCallback(RemoteTCP net.Conn, Tag string, tw *readwriteobject.ReadWriteObject, RemoteAddr string) bool {
 	if RemoteTCP == nil {
 		return false
 	}
@@ -764,14 +764,14 @@ func (s *proxyRequest) transparentProcessing() {
 			return
 		}
 		//将证书和域名信息设置到TLS客户端中
-		cfg := &tls.Config{Certificates: []tls.Certificate{*res.Cert}, ServerName: HttpCertificate.ParsingHost(s.Target.String()), InsecureSkipVerify: true}
+		cfg := &tls.Config{Certificates: []tls.Certificate{*res.Cert}, ServerName: httpcertificate.ParsingHost(s.Target.String()), InsecureSkipVerify: true}
 		T.SetServer(cfg)
 		//进行与客户端握手
 		e = T.ServerHandshake(msg)
 		if e == nil {
 			//如果握手过程中没有发生意外， 则重写客户端会话
 			s.Conn = T                                      //将TLS会话替换原始会话
-			s.RwObj = ReadWriteObject.NewReadWriteObject(T) //重新包装读写对象
+			s.RwObj = readwriteobject.NewReadWriteObject(T) //重新包装读写对象
 			//开始按照HTTP请求流程处理
 			s.TlsConfig = cfg
 			s.httpProcessing(nil, public.TagTcpSSLAgreement)
@@ -904,7 +904,7 @@ func (s *proxyRequest) httpProcessing(aheadData []byte, Tag string) {
 			}
 			if !(s.targetIsInterfaceAdders()) {
 				s.NoRepairHttp = true
-				s.RwObj = ReadWriteObject.NewReadWriteObject(newObjHook(s.RwObj, buff.Bytes()))
+				s.RwObj = readwriteobject.NewReadWriteObject(newObjHook(s.RwObj, buff.Bytes()))
 				s.MustTcpProcessing(Tag)
 				return
 			}
@@ -919,7 +919,7 @@ func (s *proxyRequest) httpProcessing(aheadData []byte, Tag string) {
 	}
 	//s.NoRepairHttp = true
 	if len(aheadData) > 0 {
-		s.RwObj = ReadWriteObject.NewReadWriteObject(newObjHook(s.RwObj, aheadData))
+		s.RwObj = readwriteobject.NewReadWriteObject(newObjHook(s.RwObj, aheadData))
 	}
 	s.MustTcpProcessing(Tag)
 	s.NoRepairHttp = false
@@ -939,12 +939,12 @@ func (s *proxyRequest) isCerDownloadPage(request *http.Request) bool {
 			if request.URL != nil {
 				defer func() { _ = s.Conn.Close() }()
 				if request.URL.Path == "/favicon.ico" {
-					_, _ = s.RwObj.Write(public.LocalBuildBody("image/x-icon", Resource.Icon))
+					_, _ = s.RwObj.Write(public.LocalBuildBody("image/x-icon", resource.Icon))
 					return true
 				}
 
 				if request.URL.Path == "/" || request.URL.Path == "/ssl" || request.URL.Path == public.NULL {
-					_, _ = s.RwObj.Write(public.LocalBuildBody("text/html", Resource.Cert))
+					_, _ = s.RwObj.Write(public.LocalBuildBody("text/html", resource.Cert))
 					return true
 				}
 				if request.URL.Path == "/SunnyRoot.cer" || request.URL.Path == "SunnyRoot.cer" {
@@ -952,12 +952,12 @@ func (s *proxyRequest) isCerDownloadPage(request *http.Request) bool {
 					return true
 				}
 				if request.URL.Path == "/install.html" || request.URL.Path == "install.html" {
-					bs := bytes.ReplaceAll(Resource.FrontendIndex, []byte(`/assets/index`), []byte(`install/assets/index`))
+					bs := bytes.ReplaceAll(resource.FrontendIndex, []byte(`/assets/index`), []byte(`install/assets/index`))
 					_, _ = s.RwObj.Write(public.LocalBuildBody("text/html", bs))
 					return true
 				}
 				if strings.HasPrefix(request.URL.Path, "/install/assets/") || strings.HasPrefix(request.URL.Path, "install/assets/") {
-					data, err := Resource.ReadVueFile(strings.ReplaceAll(request.URL.Path, "/install/", ""))
+					data, err := resource.ReadVueFile(strings.ReplaceAll(request.URL.Path, "/install/", ""))
 					if err == nil {
 						_FileType := strings.ToLower(request.URL.Path)
 						allowOrigin("HTTP/1.1 200 OK", s.RwObj)
@@ -1042,7 +1042,7 @@ func (s *proxyRequest) doRequest() error {
 	if s.Request.URL == nil {
 		return errors.New("request.url is nil")
 	}
-	r := httpClient.Do(s.Request, s.Proxy, false, s.TlsConfig, s.SendTimeout, s.getTLSValues, s.Conn)
+	r := httpclient.Do(s.Request, s.Proxy, false, s.TlsConfig, s.SendTimeout, s.getTLSValues, s.Conn)
 	if r.Err == nil && r.Response != nil {
 		if s.rawTarget != 0 {
 			if s.Request.URL.Scheme != "https" {
@@ -1158,7 +1158,7 @@ func (s *proxyRequest) https() {
 					return
 				}
 				s.NoRepairHttp = true
-				s.RwObj = ReadWriteObject.NewReadWriteObject(newObjHook(s.RwObj, hook.Bytes()))
+				s.RwObj = readwriteobject.NewReadWriteObject(newObjHook(s.RwObj, hook.Bytes()))
 				s.MustTcpProcessing(public.TagMustTCP)
 				return
 			}
@@ -1213,7 +1213,7 @@ func (s *proxyRequest) https() {
 				return
 			}
 			s.NoRepairHttp = true
-			s.RwObj = ReadWriteObject.NewReadWriteObject(newObjHook(s.RwObj, hook.Bytes()))
+			s.RwObj = readwriteobject.NewReadWriteObject(newObjHook(s.RwObj, hook.Bytes()))
 			s.MustTcpProcessing(public.TagMustTCP)
 			return
 		}
@@ -1264,7 +1264,7 @@ func (s *proxyRequest) https() {
 	}
 	// 以上握手过程中 没有错误产生 说明是https 或TLS-TCP
 	s.Conn = tlsConn                                      //重新保存TLS会话
-	s.RwObj = ReadWriteObject.NewReadWriteObject(tlsConn) //重新包装读写对象
+	s.RwObj = readwriteobject.NewReadWriteObject(tlsConn) //重新包装读写对象
 	//s.MustTcpProcessing(nil, public.TagTcpSSLAgreement)
 	s.TlsConfig = tlsConfig
 	s.httpProcessing(nil, public.TagTcpSSLAgreement)
@@ -1429,7 +1429,7 @@ func (s *proxyRequest) CompleteRequest(req *http.Request) {
 	}
 	if s.Request != nil && s.Request.URL != nil {
 		if s.Request.URL.Scheme == "https" {
-			s.TlsConfig = HttpCertificate.GetTlsConfig(s.Request.URL.Host, public.CertificateRequestManagerRulesSend).Clone()
+			s.TlsConfig = httpcertificate.GetTlsConfig(s.Request.URL.Host, public.CertificateRequestManagerRulesSend).Clone()
 			if s.TlsConfig == nil {
 				s.TlsConfig = &tls.Config{InsecureSkipVerify: true}
 			}
@@ -1697,7 +1697,7 @@ func (s *proxyRequest) sendHttp(req *http.Request) {
 			var buff bytes.Buffer
 			_ = req.Write(&buff)
 			s.NoRepairHttp = true
-			s.RwObj = ReadWriteObject.NewReadWriteObject(newObjHook(s.RwObj, buff.Bytes()))
+			s.RwObj = readwriteobject.NewReadWriteObject(newObjHook(s.RwObj, buff.Bytes()))
 			s.MustTcpProcessing(public.TagMustTCP)
 			return
 		}
@@ -1731,7 +1731,7 @@ SocketForward
 MsgType ==1 dst=服务器端 src=客户端
 MsgType ==2 dst=客户端 src=服务器端
 */
-func (s *proxyRequest) SocketForward(dst bufio.Writer, src *ReadWriteObject.ReadWriteObject, MsgType int, t1, t2 net.Conn, TCP *public.TCP, isHttpReq *bool, RemoteAddr string) {
+func (s *proxyRequest) SocketForward(dst bufio.Writer, src *readwriteobject.ReadWriteObject, MsgType int, t1, t2 net.Conn, TCP *public.TCP, isHttpReq *bool, RemoteAddr string) {
 	as := &public.TcpMsg{}
 	length := 4096
 	MaxLength := 40960
@@ -1853,7 +1853,7 @@ func resize(slice []byte, newLength int) []byte {
 	return newSlice
 }
 
-var divert ProcessDrv.Dev //使用的驱动
+var divert processdrv.Dev //使用的驱动
 // Sunny  请使用 NewSunny 方法 请不要直接构造
 type Sunny struct {
 	disableTCP            bool              //禁止TCP连接
@@ -1881,7 +1881,7 @@ type Sunny struct {
 	goTcpCallback         func(ConnTCP)       //TCP请求GO回调地址
 	goWebsocketCallback   func(ConnWebSocket) //ws请求GO回调地址
 	goUdpCallback         func(ConnUDP)       //UDP请求GO回调地址
-	proxy                 *SunnyProxy.Proxy   //全局上游代理
+	proxy                 *sunnyproxy.Proxy   //全局上游代理
 	proxyRegexp           *regexp.Regexp      //上游代理使用规则
 	mustTcpRegexp         *regexp.Regexp      //强制走TCP规则,如果 isMustTcp 打开状态,本功能则无效
 	mustTcpRulesAllow     bool                // true 表示 mustTcpRegexp 规则内的强制走TCP，反之不在规则内的强制都TCP
@@ -1893,17 +1893,17 @@ type Sunny struct {
 	httpMaxBodyLen        int64  //最大的用户提交数据长度
 	connHijack            func(Hijack) bool
 	script                struct {
-		http         GoScriptCode.GoScriptTypeHTTP  //脚本代码	HTTP		事件入口函数
-		tcp          GoScriptCode.GoScriptTypeTCP   //脚本代码	TCP			事件入口函数
-		udp          GoScriptCode.GoScriptTypeUDP   //脚本代码	UDP			事件入口函数
-		websocket    GoScriptCode.GoScriptTypeWS    //脚本代码	Websocket	事件入口函数
-		SaveCallback GoScriptCode.SaveFuncInterface //保存代码执行的回调函数
-		LogCallback  GoScriptCode.LogFuncInterface  //日志输出执行的回调函数
+		http         goscriptcode.GoScriptTypeHTTP  //脚本代码	HTTP		事件入口函数
+		tcp          goscriptcode.GoScriptTypeTCP   //脚本代码	TCP			事件入口函数
+		udp          goscriptcode.GoScriptTypeUDP   //脚本代码	UDP			事件入口函数
+		websocket    goscriptcode.GoScriptTypeWS    //脚本代码	Websocket	事件入口函数
+		SaveCallback goscriptcode.SaveFuncInterface //保存代码执行的回调函数
+		LogCallback  goscriptcode.LogFuncInterface  //日志输出执行的回调函数
 		AdminPage    string                         //管理页面
 	}
 }
 
-func (s *Sunny) scriptHTTPCall(arg Interface.ConnHTTPScriptCall) {
+func (s *Sunny) scriptHTTPCall(arg iface.ConnHTTPScriptCall) {
 	s.lock.Lock()
 	_call := s.script.http
 	s.lock.Unlock()
@@ -1916,7 +1916,7 @@ func (s *Sunny) scriptHTTPCall(arg Interface.ConnHTTPScriptCall) {
 		_call(arg)
 	}
 }
-func (s *Sunny) scriptTCPCall(arg Interface.ConnTCPScriptCall) {
+func (s *Sunny) scriptTCPCall(arg iface.ConnTCPScriptCall) {
 	s.lock.Lock()
 	_call := s.script.tcp
 	s.lock.Unlock()
@@ -1930,7 +1930,7 @@ func (s *Sunny) scriptTCPCall(arg Interface.ConnTCPScriptCall) {
 	}
 }
 
-func (s *Sunny) scriptUDPCall(arg Interface.ConnUDPScriptCall) {
+func (s *Sunny) scriptUDPCall(arg iface.ConnUDPScriptCall) {
 	s.lock.Lock()
 	_call := s.script.udp
 	s.lock.Unlock()
@@ -1945,7 +1945,7 @@ func (s *Sunny) scriptUDPCall(arg Interface.ConnUDPScriptCall) {
 
 }
 
-func (s *Sunny) scriptWebsocketCall(arg Interface.ConnWebSocketScriptCall) {
+func (s *Sunny) scriptWebsocketCall(arg iface.ConnWebSocketScriptCall) {
 	s.lock.Lock()
 	_call := s.script.websocket
 	s.lock.Unlock()
@@ -1970,8 +1970,8 @@ func (s *Sunny) SetRandomTLS(open bool) {
 }
 
 var defaultManager = func() int {
-	i := Certificate.CreateCertificate()
-	c := Certificate.LoadCertificateContext(i)
+	i := certificate.CreateCertificate()
+	c := certificate.LoadCertificateContext(i)
 	if c == nil {
 		panic(errors.New("创建证书管理器错误！！"))
 	}
@@ -1984,9 +1984,9 @@ func NewSunny() *Sunny {
 	SunnyContext := NewMessageId()
 	a, _ := regexp.Compile("ALL")
 	s := &Sunny{SunnyContext: SunnyContext, connList: make(map[int64]net.Conn), socket5VerifyUserList: make(map[string]string), proxyRegexp: a, httpMaxBodyLen: public.MaxUploadLength, mustTcpRegexp: a, mustTcpRulesAllow: true}
-	s.userScriptCode = GoScriptCode.DefaultCode
+	s.userScriptCode = goscriptcode.DefaultCode
 	s.script.AdminPage = "SunnyNetScriptEdit"
-	_, s.script.http, s.script.websocket, s.script.tcp, s.script.udp = GoScriptCode.RunCode(SunnyContext, s.userScriptCode, nil)
+	_, s.script.http, s.script.websocket, s.script.tcp, s.script.udp = goscriptcode.RunCode(SunnyContext, s.userScriptCode, nil)
 	s.SetCert(defaultManager)
 	SunnyStorageLock.Lock()
 	SunnyStorage[s.SunnyContext] = s
@@ -2113,28 +2113,28 @@ func (s *Sunny) ExportCert() []byte {
 
 // SetIEProxy 设置IE代理 设置后请使用 CancelIEProxy 取消设置的IE代理
 func (s *Sunny) SetIEProxy() bool {
-	return CrossCompiled.SetIeProxy(false, s.Port())
+	return crosscompiled.SetIeProxy(false, s.Port())
 }
 
 // CancelIEProxy 取消设置的IE代理
 func (s *Sunny) CancelIEProxy() bool {
-	return CrossCompiled.SetIeProxy(true, s.Port())
+	return crosscompiled.SetIeProxy(true, s.Port())
 }
 
 // SetGlobalProxy 设置全局上游代理 仅支持Socket5和http 例如 socket5://admin:123456@127.0.0.1:8888 或 http://admin:123456@127.0.0.1:8888
 func (s *Sunny) SetGlobalProxy(ProxyUrl string, outTime int) bool {
-	s.proxy, _ = SunnyProxy.ParseProxy(ProxyUrl, outTime)
+	s.proxy, _ = sunnyproxy.ParseProxy(ProxyUrl, outTime)
 	return s.proxy != nil
 }
 
 // InstallCert 安装证书 将证书安装到Windows系统内
 func (s *Sunny) InstallCert() string {
-	return CrossCompiled.InstallCert(s.certificates)
+	return crosscompiled.InstallCert(s.certificates)
 }
 
 // SetCert 设置证书
 func (s *Sunny) SetCert(ManagerContext int) *Sunny {
-	Manager := Certificate.LoadCertificateContext(ManagerContext)
+	Manager := certificate.LoadCertificateContext(ManagerContext)
 	if Manager == nil {
 		s.Error = errors.New("CertificateManager invalid ")
 		return s
@@ -2238,10 +2238,10 @@ func (s *Sunny) SetGoCallback(httpCall func(ConnHTTP), tcpCall func(ConnTCP), ws
 
 // UnDrive 卸载驱动，仅Windows 有效【需要管理权限】执行成功后会立即重启系统,若函数执行后没有重启系统表示没有管理员权限
 func (s *Sunny) UnDrive() {
-	CrossCompiled.NFAPI{}.UnInstall()
-	CrossCompiled.Tun{}.UnInstall()
+	crosscompiled.NFAPI{}.UnInstall()
+	crosscompiled.Tun{}.UnInstall()
 	//一定要将Pr放到最后,因为写了自动重启
-	CrossCompiled.Pr{}.UnInstall()
+	crosscompiled.Pr{}.UnInstall()
 }
 
 // OpenDrive 开始进程代理 会自动安装所需驱动文件
@@ -2255,13 +2255,13 @@ func (s *Sunny) OpenDrive(DevMode int) bool {
 		s.cache = newCache(s)
 	}
 	s.cache.StartJanitor()
-	if DevMode == CrossCompiled.DrvNF {
-		divert = &CrossCompiled.NFAPI{TCP: s.handleClientConn, UDP: s.udpSendReceive, Sunny: s}
-	} else if DevMode == CrossCompiled.DrvTun {
-		divert = &CrossCompiled.Tun{TCP: s.handleClientConn, UDP: s.udpSendReceive, Sunny: s}
-	} else if DevMode == CrossCompiled.DrvPr {
+	if DevMode == crosscompiled.DrvNF {
+		divert = &crosscompiled.NFAPI{TCP: s.handleClientConn, UDP: s.udpSendReceive, Sunny: s}
+	} else if DevMode == crosscompiled.DrvTun {
+		divert = &crosscompiled.Tun{TCP: s.handleClientConn, UDP: s.udpSendReceive, Sunny: s}
+	} else if DevMode == crosscompiled.DrvPr {
 		//不支持UDP
-		divert = &CrossCompiled.Pr{TCP: s.handleClientConn, UDP: s.udpSendReceive, Sunny: s}
+		divert = &crosscompiled.Pr{TCP: s.handleClientConn, UDP: s.udpSendReceive, Sunny: s}
 	} else {
 		return false
 	}
@@ -2277,7 +2277,7 @@ func (s *Sunny) OpenDrive(DevMode int) bool {
 }
 
 // Drive 加载的驱动、全局共享
-func (s *Sunny) Drive() ProcessDrv.Dev {
+func (s *Sunny) Drive() processdrv.Dev {
 	return divert
 }
 
@@ -2287,47 +2287,47 @@ func (s *Sunny) Drive() ProcessDrv.Dev {
 // 因为如果不断开的一次的话,已经建立的TCP链接无法抓包。
 // Go程序调试，是通过TCP连接的，若使用此命令将无法调试。
 func (s *Sunny) ProcessALLName(open, StopNetwork bool) *Sunny {
-	ProcessCheck.HookAllProcess(open, StopNetwork)
+	processcheck.HookAllProcess(open, StopNetwork)
 	return s
 }
 
 // ProcessDelName 删除进程名  所有 SunnyNet 通用
 func (s *Sunny) ProcessDelName(name string) *Sunny {
-	ProcessCheck.DelName(name)
-	//CrossCompiled.NFapi_CloseNameTCP(name)
+	processcheck.DelName(name)
+	//crosscompiled.NFapi_CloseNameTCP(name)
 	return s
 }
 
 // ProcessAddName 进程代理 添加进程名 所有 SunnyNet 通用
 func (s *Sunny) ProcessAddName(Name string) *Sunny {
-	ProcessCheck.AddName(Name)
-	//CrossCompiled.NFapi_CloseNameTCP(Name)
+	processcheck.AddName(Name)
+	//crosscompiled.NFapi_CloseNameTCP(Name)
 	return s
 }
 
 // ProcessDelPid 删除PID  所有 SunnyNet 通用
 func (s *Sunny) ProcessDelPid(Pid int) *Sunny {
-	ProcessCheck.DelPid(uint32(Pid))
-	//CrossCompiled.NFapi_ClosePidTCP(Pid)
+	processcheck.DelPid(uint32(Pid))
+	//crosscompiled.NFapi_ClosePidTCP(Pid)
 	return s
 }
 
 // ProcessAddPid 进程代理 添加PID 所有 SunnyNet 通用
 func (s *Sunny) ProcessAddPid(Pid int) *Sunny {
-	ProcessCheck.AddPid(uint32(Pid))
-	//CrossCompiled.NFapi_ClosePidTCP(Pid)
+	processcheck.AddPid(uint32(Pid))
+	//crosscompiled.NFapi_ClosePidTCP(Pid)
 	return s
 }
 
 // ProcessCancelAll 进程代理 取消全部已设置的进程名
 func (s *Sunny) ProcessCancelAll() *Sunny {
-	ProcessCheck.CancelAll()
-	//CrossCompiled.NFapi_ClosePidTCP(-1)
+	processcheck.CancelAll()
+	//crosscompiled.NFapi_ClosePidTCP(-1)
 	return s
 }
 
 // SetScriptCall 设置脚本代码的回调函数
-func (s *Sunny) SetScriptCall(log GoScriptCode.LogFuncInterface, save GoScriptCode.SaveFuncInterface) {
+func (s *Sunny) SetScriptCall(log goscriptcode.LogFuncInterface, save goscriptcode.SaveFuncInterface) {
 	s.lock.Lock()
 	s.script.SaveCallback = save
 	s.script.LogCallback = log
@@ -2352,7 +2352,7 @@ func (s *Sunny) Start() *Sunny {
 		s.cache = newCache(s)
 	}
 	s.cache.StartJanitor()
-	CrossCompiled.AddFirewallRule()
+	crosscompiled.AddFirewallRule()
 	tcpListen, err := net.Listen("tcp", "0.0.0.0:"+strconv.Itoa(int(s.port)))
 	if err != nil {
 		s.Error = err
@@ -2496,7 +2496,7 @@ func (s *proxyRequest) free() {
 	s.Request = nil
 	s.Target = nil
 }
-func (s *proxyRequest) isDriveConn() (ProcessCheck.DrvInfo, uint16) {
+func (s *proxyRequest) isDriveConn() (processcheck.DrvInfo, uint16) {
 	if s == nil {
 		return nil, 0
 	}
@@ -2506,12 +2506,12 @@ func (s *proxyRequest) isDriveConn() (ProcessCheck.DrvInfo, uint16) {
 	addr, ok := s.Conn.RemoteAddr().(*net.TCPAddr)
 	if ok {
 		u := uint16(addr.Port)
-		info := ProcessCheck.GetTcpConnectInfo(u)
+		info := processcheck.GetTcpConnectInfo(u)
 		if info == nil {
 			addr, ok = s.Conn.LocalAddr().(*net.TCPAddr)
 			if ok {
 				u = uint16(addr.Port)
-				info = ProcessCheck.GetTcpConnectInfo(u)
+				info = processcheck.GetTcpConnectInfo(u)
 				return info, u
 			}
 			return nil, 0
@@ -2560,7 +2560,7 @@ func (s *Sunny) handleClientConn(conn net.Conn) {
 	//请求中间件一些必要参数赋值
 	req.Conn = conn                                      //请求会话
 	req.Target = &TargetInfo{}                           //构建一个请求连接信息，后续解析到值后会进行赋值
-	req.RwObj = ReadWriteObject.NewReadWriteObject(conn) //构造客户端读写对象
+	req.RwObj = readwriteobject.NewReadWriteObject(conn) //构造客户端读写对象
 	req.Theology = int(Theoni)                           //当前请求唯一ID
 	req.Response = response{}
 	info, DrivePort := req.isDriveConn()
@@ -2578,10 +2578,10 @@ func (s *Sunny) handleClientConn(conn net.Conn) {
 		//然后进行数据处理,按照HTTPS数据进行处理
 		req.https()
 		_ = info.Close()
-		ProcessCheck.DelTcpConnectInfo(DrivePort)
+		processcheck.DelTcpConnectInfo(DrivePort)
 		return
 	}
-	req.Pid = CrossCompiled.GetTcpInfoPID(conn.RemoteAddr().String(), int(s.port))
+	req.Pid = crosscompiled.GetTcpInfoPID(conn.RemoteAddr().String(), int(s.port))
 	//若不是 通过 NFapi 驱动进来的数据 那么就是通过代理传递过来的数据
 	//进行预读1个字节的数据
 	peek, err := req.RwObj.Peek(1)

@@ -1,4 +1,4 @@
-package Interface
+package iface
 
 type EventFuncArgs struct {
 	Name string `json:"name"`

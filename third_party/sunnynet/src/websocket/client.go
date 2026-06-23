@@ -8,7 +8,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/http/httptrace"
@@ -99,10 +99,10 @@ type Dialer struct {
 	// If Jar is nil, cookies are not sent in requests and ignored
 	// in responses.
 	Jar      http.CookieJar
-	ProxyUrl *SunnyProxy.Proxy
+	ProxyUrl *sunnyproxy.Proxy
 }
 
-func (d *Dialer) Dial(urlStr string, requestHeader http.Header, ProxyUrl *SunnyProxy.Proxy, OutRouterIP *net.TCPAddr, outTime ...int) (*Conn, *http.Response, string, error) {
+func (d *Dialer) Dial(urlStr string, requestHeader http.Header, ProxyUrl *sunnyproxy.Proxy, OutRouterIP *net.TCPAddr, outTime ...int) (*Conn, *http.Response, string, error) {
 	d.ProxyUrl = ProxyUrl
 	t := 30 * 1000
 	if len(outTime) > 0 {
@@ -233,9 +233,9 @@ func (d *Dialer) DialContext(ctx context.Context, urlStr string, requestHeader h
 	if trace != nil && trace.GetConn != nil {
 		trace.GetConn(hostPort)
 	}
-	var proxy *SunnyProxy.Proxy
+	var proxy *sunnyproxy.Proxy
 	if d.ProxyUrl == nil {
-		proxy = new(SunnyProxy.Proxy)
+		proxy = new(sunnyproxy.Proxy)
 	} else {
 		proxy = d.ProxyUrl.Clone()
 	}
@@ -347,7 +347,7 @@ func (d *Dialer) DialContext(ctx context.Context, urlStr string, requestHeader h
 const SunnyNetServerIpTags = "ServerAddr"
 
 // ConnDialContext 自己改写的 返回Websocket.Conn 和httpResponse
-func (d *Dialer) ConnDialContext(request *http.Request, ProxyUrl *SunnyProxy.Proxy, OutRouterIP *net.TCPAddr) (*Conn, *http.Response, error) {
+func (d *Dialer) ConnDialContext(request *http.Request, ProxyUrl *sunnyproxy.Proxy, OutRouterIP *net.TCPAddr) (*Conn, *http.Response, error) {
 	if d == nil {
 		d = &nilDialer
 	}
@@ -401,9 +401,9 @@ func (d *Dialer) ConnDialContext(request *http.Request, ProxyUrl *SunnyProxy.Pro
 		trace.GetConn(hostPort)
 	}
 
-	var proxy *SunnyProxy.Proxy
+	var proxy *sunnyproxy.Proxy
 	if d.ProxyUrl == nil {
-		proxy = new(SunnyProxy.Proxy)
+		proxy = new(sunnyproxy.Proxy)
 	} else {
 		proxy = d.ProxyUrl.Clone()
 	}
@@ -414,7 +414,7 @@ func (d *Dialer) ConnDialContext(request *http.Request, ProxyUrl *SunnyProxy.Pro
 		if ip == nil {
 			request.SetContext(SunnyNetServerIpTags, proxy.DialAddr)
 		} else {
-			request.SetContext(SunnyNetServerIpTags, SunnyProxy.FormatIP(ip, p))
+			request.SetContext(SunnyNetServerIpTags, sunnyproxy.FormatIP(ip, p))
 		}
 	}()
 

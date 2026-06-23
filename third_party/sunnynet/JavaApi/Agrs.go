@@ -1,8 +1,8 @@
-package JavaJni
+package javajni
 
 import (
 	"fmt"
-	"github.com/qtgolang/SunnyNet/JavaApi/sig"
+	"github.com/qtgolang/SunnyNet/javaapi/sig"
 	"strconv"
 )
 

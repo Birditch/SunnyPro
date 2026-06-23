@@ -1,7 +1,7 @@
 //go:build android || darwin || linux
 // +build android darwin linux
 
-package Tun
+package tun
 
 import (
 	"bytes"
@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/getPackageName"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/tunPublic"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/getpackagename"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tunpublic"
 )
 
 type DevConn struct {
@@ -52,7 +52,7 @@ type DevConn struct {
 }
 
 func (d *DevConn) GetRemoteAddress() string {
-	if tunPublic.IsLocalIp(d.serverIP) {
+	if tunpublic.IsLocalIp(d.serverIP) {
 		return net.JoinHostPort("127.0.0.1", strconv.Itoa(int(d.serverPort)))
 	}
 	return net.JoinHostPort(d.serverIP.String(), strconv.Itoa(int(d.serverPort)))
@@ -91,7 +91,7 @@ func NewDevConn(h io.ReadWriteCloser, clientIP net.IP, clientPort uint16, server
 		tun:        h,                      // TUN 句柄
 	}
 	// 包名查询走 getPackageName 五元组缓存，减少 JNI 调用
-	pkgRes := getPackageName.GetRequestPackageName(
+	pkgRes := getpackagename.GetRequestPackageName(
 		protocol,
 		clientIP.String(), int(clientPort),
 		serverIP.String(), int(serverPort),
@@ -185,7 +185,7 @@ func (d *DevConn) Close() error {
 	sessionsMu.Lock()
 	delete(sessions, d.clientPort)
 	sessionsMu.Unlock()
-	ProcessCheck.DelDevObj(d.clientPort)
+	processcheck.DelDevObj(d.clientPort)
 	if !already {
 		_, _ = d.tun.Write(SendRstToClient(d))
 	}
@@ -194,7 +194,7 @@ func (d *DevConn) Close() error {
 
 // RemoteAddr 返回真实的 server 地址
 func (d *DevConn) RemoteAddr() net.Addr {
-	if tunPublic.IsLocalIp(d.serverIP) {
+	if tunpublic.IsLocalIp(d.serverIP) {
 		return &net.TCPAddr{
 			IP:   loopIp,
 			Port: int(d.serverPort),
@@ -210,7 +210,7 @@ var loopIp = net.ParseIP("127.0.0.1")
 
 // LocalAddr 返回伪造的 client 地址
 func (d *DevConn) LocalAddr() net.Addr {
-	if tunPublic.IsLocalIp(d.clientIP) {
+	if tunpublic.IsLocalIp(d.clientIP) {
 		return &net.TCPAddr{
 			IP:   loopIp,
 			Port: int(d.clientPort),

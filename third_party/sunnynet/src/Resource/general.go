@@ -1,4 +1,4 @@
-package Resource
+package resource
 
 import (
 	_ "embed"

@@ -7,7 +7,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/qtgolang/SunnyNet/SunnyNet"
+	"github.com/qtgolang/SunnyNet/sunnynet"
 	snhttp "github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"sunnypro/internal/model"
@@ -80,7 +80,7 @@ func preview(b []byte) string {
 }
 
 // httpCallback handles HTTP/HTTPS request/response/fail events.
-func (e *Engine) httpCallback(conn SunnyNet.ConnHTTP) {
+func (e *Engine) httpCallback(conn sunnynet.ConnHTTP) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
 	case public.HttpSendRequest:
@@ -146,7 +146,7 @@ func (e *Engine) httpCallback(conn SunnyNet.ConnHTTP) {
 }
 
 // wsCallback handles WebSocket lifecycle and per-frame events.
-func (e *Engine) wsCallback(conn SunnyNet.ConnWebSocket) {
+func (e *Engine) wsCallback(conn sunnynet.ConnWebSocket) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
 	case public.WebsocketConnectionOK:
@@ -186,7 +186,7 @@ func (e *Engine) wsCallback(conn SunnyNet.ConnWebSocket) {
 }
 
 // tcpCallback handles raw TCP / TLS-TCP connections and their data frames.
-func (e *Engine) tcpCallback(conn SunnyNet.ConnTCP) {
+func (e *Engine) tcpCallback(conn sunnynet.ConnTCP) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
 	case public.SunnyNetMsgTypeTCPAboutToConnect:
@@ -231,7 +231,7 @@ func (e *Engine) tcpCallback(conn SunnyNet.ConnTCP) {
 }
 
 // udpCallback handles UDP datagrams (including DNS-over-UDP).
-func (e *Engine) udpCallback(conn SunnyNet.ConnUDP) {
+func (e *Engine) udpCallback(conn sunnynet.ConnUDP) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
 	case public.SunnyNetUDPTypeSend, public.SunnyNetUDPTypeReceive:

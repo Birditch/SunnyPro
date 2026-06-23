@@ -1,8 +1,8 @@
-package Api
+package api
 
 import "C"
 import (
-	"github.com/qtgolang/SunnyNet/src/Compress"
+	"github.com/qtgolang/SunnyNet/src/compress"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
@@ -11,7 +11,7 @@ func DeflateCompress(bin []byte) []byte {
 	if len(bin) < 1 {
 		return nil
 	}
-	bx := Compress.DeflateCompress(bin)
+	bx := compress.DeflateCompress(bin)
 	if len(bx) < 1 {
 		return nil
 	}
@@ -24,7 +24,7 @@ func DeflateUnCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	bx := Compress.DeflateUnCompress(bin)
+	bx := compress.DeflateUnCompress(bin)
 	if len(bx) < 1 {
 		return 0
 	}
@@ -38,7 +38,7 @@ func ZlibUnCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	bx := Compress.ZlibUnCompress(bin)
+	bx := compress.ZlibUnCompress(bin)
 	if len(bx) < 1 {
 		return 0
 	}
@@ -52,7 +52,7 @@ func ZlibCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	out := Compress.ZlibCompress(bin)
+	out := compress.ZlibCompress(bin)
 	if len(out) < 1 {
 		return 0
 	}
@@ -66,7 +66,7 @@ func GzipCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	out := Compress.GzipCompress(bin)
+	out := compress.GzipCompress(bin)
 	if len(out) < 1 {
 		return 0
 	}
@@ -80,7 +80,7 @@ func BrUnCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	b := Compress.BrUnCompress(bin)
+	b := compress.BrUnCompress(bin)
 	if len(b) < 1 {
 		return 0
 	}
@@ -94,7 +94,7 @@ func BrCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	compressedData := Compress.BrCompress(bin)
+	compressedData := compress.BrCompress(bin)
 	if len(compressedData) < 1 {
 		return 0
 	}
@@ -109,7 +109,7 @@ func GzipUnCompress(data uintptr, dataLen int) uintptr {
 		return 0
 	}
 
-	b := Compress.GzipUnCompress(bin)
+	b := compress.GzipUnCompress(bin)
 	if len(b) < 1 {
 		return 0
 	}
@@ -123,7 +123,7 @@ func ZSTDCompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	compressedData := Compress.ZSTDCompress(bin)
+	compressedData := compress.ZSTDCompress(bin)
 	if len(compressedData) < 1 {
 		return 0
 	}
@@ -137,7 +137,7 @@ func ZSTDDecompress(data uintptr, dataLen int) uintptr {
 	if len(bin) < 1 {
 		return 0
 	}
-	b := Compress.ZSTDDecompress(bin)
+	b := compress.ZSTDDecompress(bin)
 	if len(b) < 1 {
 		return 0
 	}

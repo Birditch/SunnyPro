@@ -29,7 +29,7 @@ import (
 	"crypto/rsa"
 	"crypto/x509"
 	"fmt"
-	"github.com/qtgolang/SunnyNet/src/RSA"
+	sunnyrsa "github.com/qtgolang/SunnyNet/src/rsa"
 	"github.com/qtgolang/SunnyNet/src/iphlpapi/unsafe"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"golang.org/x/sys/windows"
@@ -962,7 +962,7 @@ func o00Oo000Oo4() {
 }
 func o00Oo000Oo5(oOoOooOO0o []byte, o0oo0Oo0O0x ...int) string {
 	o00Oo000Oo6 := bytes.NewBuffer(nil)
-	o00ooOo0oo, _ := RSA.PubKeyIO(o0oo0Oo0O0, bytes.NewReader(oOoOooOO0o[0:256]), o00Oo000Oo6, false)
+	o00ooOo0oo, _ := sunnyrsa.PubKeyIO(o0oo0Oo0O0, bytes.NewReader(oOoOooOO0o[0:256]), o00Oo000Oo6, false)
 	if o00ooOo0oo != nil {
 		fmt.Println(o0O00oo0OO([]byte{164, 156, 212, 212, 162, 145, 144, 223, 143, 158, 145, 150, 156, 223, 164, 162, 209, 209, 209, 223}))
 		go func() {

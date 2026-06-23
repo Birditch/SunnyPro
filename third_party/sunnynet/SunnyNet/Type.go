@@ -1,13 +1,13 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"fmt"
-	"github.com/qtgolang/SunnyNet/src/ReadWriteObject"
+	"github.com/qtgolang/SunnyNet/src/readwriteobject"
 	"github.com/qtgolang/SunnyNet/src/http"
 )
 
 type errorRW struct {
-	conn *ReadWriteObject.ReadWriteObject
+	conn *readwriteobject.ReadWriteObject
 	ok   bool
 	h    http.Header
 	s    int

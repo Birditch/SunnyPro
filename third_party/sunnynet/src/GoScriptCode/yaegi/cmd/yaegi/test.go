@@ -12,11 +12,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/interp"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/stdlib"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/stdlib/syscall"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/stdlib/unrestricted"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/stdlib/unsafe"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/interp"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/stdlib"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/stdlib/syscall"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/stdlib/unrestricted"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/stdlib/unsafe"
 )
 
 func test(arg []string) (err error) {

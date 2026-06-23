@@ -1,7 +1,7 @@
 //go:build mini
 // +build mini
 
-package Resource
+package resource
 
 import (
 	_ "embed"

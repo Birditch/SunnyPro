@@ -1,13 +1,13 @@
-package SunnyNet
+package sunnynet
 
 import (
-	"github.com/qtgolang/SunnyNet/src/CrossCompiled"
-	"github.com/qtgolang/SunnyNet/src/Interface"
+	"github.com/qtgolang/SunnyNet/src/crosscompiled"
+	"github.com/qtgolang/SunnyNet/src/iface"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
-type ConnWebSocket Interface.ConnWebSocketCall
+type ConnWebSocket iface.ConnWebSocketCall
 type wsConn struct {
 	c             *public.WebsocketMsg
 	SunnyContext  int
@@ -59,7 +59,7 @@ func (w *wsConn) GetProcessName() string {
 	if w.Pid == 0 {
 		return "代理连接"
 	}
-	return CrossCompiled.GetPidName(int32(w.Pid))
+	return crosscompiled.GetPidName(int32(w.Pid))
 }
 func (w *wsConn) Context() int {
 	return w.SunnyContext

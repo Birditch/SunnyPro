@@ -1,4 +1,4 @@
-package NFapi
+package nfapi
 
 import (
 	"sync"

@@ -1,7 +1,7 @@
 //go:build !mini
 // +build !mini
 
-package Interface
+package iface
 
 import (
 	_ "embed"

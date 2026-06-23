@@ -1,7 +1,7 @@
 //go:build linux && !android
 // +build linux,!android
 
-package Tun
+package tun
 
 import (
 	"bufio"

@@ -1,4 +1,4 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"github.com/qtgolang/SunnyNet/src/public"

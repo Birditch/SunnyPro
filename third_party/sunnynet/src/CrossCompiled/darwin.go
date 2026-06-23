@@ -1,7 +1,7 @@
 //go:build darwin
 // +build darwin
 
-package CrossCompiled
+package crosscompiled
 
 import (
 	"fmt"

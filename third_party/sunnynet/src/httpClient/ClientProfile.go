@@ -1,4 +1,4 @@
-package httpClient
+package httpclient
 
 import (
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"

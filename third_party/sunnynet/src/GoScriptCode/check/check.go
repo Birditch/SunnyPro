@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/interp"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/interp"
 	"golang.org/x/sys/windows"
 )
 

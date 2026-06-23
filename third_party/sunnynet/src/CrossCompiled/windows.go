@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package CrossCompiled
+package crosscompiled
 
 import "C"
 import (
@@ -11,9 +11,9 @@ import (
 	"encoding/pem"
 	"fmt"
 	"github.com/Trisia/gosysproxy"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/Proxifier"
-	NFapi2 "github.com/qtgolang/SunnyNet/src/ProcessDrv/nfapi"
+	"github.com/qtgolang/SunnyNet/src/processdrv/info"
+	"github.com/qtgolang/SunnyNet/src/processdrv/proxifier"
+	NFapi2 "github.com/qtgolang/SunnyNet/src/processdrv/nfapi"
 	"github.com/qtgolang/SunnyNet/src/iphlpapi"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"golang.org/x/sys/windows"
@@ -61,15 +61,15 @@ func (N NFAPI) Name() string {
 }
 
 func (p Pr) Install() bool {
-	return Proxifier.Install()
+	return proxifier.Install()
 }
 
 func (p Pr) IsRun() bool {
-	return Proxifier.IsInit()
+	return proxifier.IsInit()
 }
 
 func (p Pr) SetHandle() bool {
-	return Proxifier.SetHandle(p.TCP)
+	return proxifier.SetHandle(p.TCP)
 }
 func (p Pr) Run() bool {
 	//安装后自动就启动了
@@ -77,7 +77,7 @@ func (p Pr) Run() bool {
 }
 
 func (p Pr) Close() bool {
-	return Proxifier.SetHandle(nil)
+	return proxifier.SetHandle(nil)
 }
 
 func (p Pr) Name() string {
@@ -85,7 +85,7 @@ func (p Pr) Name() string {
 }
 
 func (p Pr) UnInstall() bool {
-	Proxifier.UnInstall()
+	proxifier.UnInstall()
 	return true
 }
 
@@ -230,7 +230,7 @@ func SetNetworkConnectNumber() {
 	args = append(args, "tcp")
 	args = append(args, "start=10000")
 	args = append(args, "num=55000")
-	Info.ExecCommand("netsh", args)
+	info.ExecCommand("netsh", args)
 	var args1 []string
 	args1 = append(args1, "int")
 	args1 = append(args1, "ipv6")
@@ -239,7 +239,7 @@ func SetNetworkConnectNumber() {
 	args1 = append(args1, "tcp")
 	args1 = append(args1, "start=10000")
 	args1 = append(args1, "num=55000")
-	Info.ExecCommand("netsh", args1)
+	info.ExecCommand("netsh", args1)
 }
 
 // CloseCurrentSocket  关闭指定进程的所有TCP连接

@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 import (
 	"bytes"
@@ -13,7 +13,7 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/SunnyNetUDP"
+	"github.com/qtgolang/SunnyNet/src/processdrv/sunnynetudp"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
@@ -144,7 +144,7 @@ func (d *Divert) handleCommandUDP(h *Handle, data []byte, addr *Address, udp *la
 			_, _ = h.Send(data, addr)
 			return
 		}
-		SunnyNetUDP.AddUDPItem(obj.Theology, obj)
+		sunnynetudp.AddUDPItem(obj.Theology, obj)
 	}
 	sessionsMu.Lock()
 	call := d.handleUDP
@@ -268,7 +268,7 @@ func (d *Divert) runFlow() bool {
 					if call != nil {
 						call(public.SunnyNetUDPTypeClosed, obj.Theology, uint32(obj.pid), LocalAddress, RemoteAddress, nil, "")
 					}
-					SunnyNetUDP.DelUDPItem(obj.Theology)
+					sunnynetudp.DelUDPItem(obj.Theology)
 				}
 			}
 		}

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode/yaegi/internal/unsafe2"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode/yaegi/internal/unsafe2"
 )
 
 // tcat defines interpreter type categories.

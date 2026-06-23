@@ -1,12 +1,12 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"bytes"
 	"fmt"
 	"sync"
 
-	"github.com/qtgolang/SunnyNet/src/Call"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/SunnyNetUDP"
+	"github.com/qtgolang/SunnyNet/src/call"
+	"github.com/qtgolang/SunnyNet/src/processdrv/sunnynetudp"
 	"github.com/qtgolang/SunnyNet/src/public"
 
 	"net"
@@ -167,7 +167,7 @@ func (s *Sunny) listenUdpGo() {
 				_, e := Item.remote.Write(bs)
 				return e == nil
 			}
-			SunnyNetUDP.AddUDPItem(Item.Tid, Item)
+			sunnynetudp.AddUDPItem(Item.Tid, Item)
 			go s.goUdp(_info, Item.Tid, addr.String(), _info.RemoteAddress, conn, keyHash)
 		}
 		if Item.remote != nil {
@@ -204,7 +204,7 @@ func (s *Sunny) goUdp(info *udpInfo, tid int64, Local, Remote string, conn *net.
 	}
 
 	s.udpSendReceive(public.SunnyNetUDPTypeClosed, tid, 0, Local, Remote, nil, "")
-	SunnyNetUDP.DelUDPItem(tid)
+	sunnynetudp.DelUDPItem(tid)
 	mu.Lock()
 	delete(list, keyHash)
 	mu.Unlock()
@@ -215,7 +215,7 @@ func (s *Sunny) udpSendReceive(Type int, Theoni int64, pid uint32, LocalAddress,
 		return nil
 	}
 	pkg := packageName
-	if item := SunnyNetUDP.GetUDPItem(Theoni); item != nil {
+	if item := sunnynetudp.GetUDPItem(Theoni); item != nil {
 		if p, ok := item.(interface{ GetPackageName() string }); ok && pkg == "" {
 			pkg = p.GetPackageName()
 		}
@@ -238,12 +238,12 @@ func (s *Sunny) udpSendReceive(Type int, Theoni int64, pid uint32, LocalAddress,
 	MessageId := NewMessageId()
 	var buff bytes.Buffer
 	buff.Write(n.Body())
-	SunnyNetUDP.ResetMessage(MessageId, buff.Bytes())
+	sunnynetudp.ResetMessage(MessageId, buff.Bytes())
 	// 调用回调函数，并传入相关参数
-	Call.Call(s.udpCallback, s.SunnyContext, LocalAddress, RemoteAddress, int(Type), MessageId, int(Theoni), int(pid))
+	call.Call(s.udpCallback, s.SunnyContext, LocalAddress, RemoteAddress, int(Type), MessageId, int(Theoni), int(pid))
 	buff.Reset()
-	buff.Write(SunnyNetUDP.GetMessage(MessageId))
-	SunnyNetUDP.DelMessage(MessageId)
+	buff.Write(sunnynetudp.GetMessage(MessageId))
+	sunnynetudp.DelMessage(MessageId)
 	// 否则返回返回值的字节切片
 	return buff.Bytes()
 }

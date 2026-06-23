@@ -1,16 +1,16 @@
 //go:build mini
 // +build mini
 
-package GoScriptCode
+package goscriptcode
 
 import (
-	"github.com/qtgolang/SunnyNet/src/Interface"
+	"github.com/qtgolang/SunnyNet/src/iface"
 )
 
-type GoScriptTypeHTTP func(Interface.ConnHTTPScriptCall)
-type GoScriptTypeWS func(Interface.ConnWebSocketScriptCall)
-type GoScriptTypeTCP func(Interface.ConnTCPScriptCall)
-type GoScriptTypeUDP func(Interface.ConnUDPScriptCall)
+type GoScriptTypeHTTP func(iface.ConnHTTPScriptCall)
+type GoScriptTypeWS func(iface.ConnWebSocketScriptCall)
+type GoScriptTypeTCP func(iface.ConnTCPScriptCall)
+type GoScriptTypeUDP func(iface.ConnUDPScriptCall)
 
 type LogFuncInterface func(SunnyNetContext int, info ...any)
 type SaveFuncInterface func(SunnyNetContext int, code []byte)

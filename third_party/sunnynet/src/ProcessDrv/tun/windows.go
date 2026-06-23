@@ -11,11 +11,11 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/Tun"
-	divert "github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/WinDivert"
-	"github.com/qtgolang/SunnyNet/src/Resource"
+	"github.com/qtgolang/SunnyNet/src/processdrv/info"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tun"
+	divert "github.com/qtgolang/SunnyNet/src/processdrv/tun/windivert"
+	"github.com/qtgolang/SunnyNet/src/resource"
 )
 
 var Divert = divert.NewWinDivert()
@@ -29,30 +29,30 @@ func Install() bool {
 		return true
 	}
 	var oldValue uintptr
-	if Info.Is64Windows {
+	if info.Is64Windows {
 		//如果是32位进程 禁止文件重定向 驱动只能写到 system32 目录
-		if !Info.WindowsX64 {
-			oldValue = Info.Wow64DisableWow64FsRedirection()
+		if !info.WindowsX64 {
+			oldValue = info.Wow64DisableWow64FsRedirection()
 		}
 	}
-	if Info.Is64Windows {
-		Info.WriteFile(driver64File, Resource.WinDivert64)
+	if info.Is64Windows {
+		info.WriteFile(driver64File, resource.WinDivert64)
 		registerWinDivert(driver64File)
 	} else {
-		Info.WriteFile(driver32File, Resource.WinDivert32)
+		info.WriteFile(driver32File, resource.WinDivert32)
 		registerWinDivert(driver32File)
 	}
-	if Info.Is64Windows {
+	if info.Is64Windows {
 		//如果是32位进程 恢复文件重定向
-		if !Info.WindowsX64 {
-			Info.Wow64RevertWow64FsRedirection(oldValue)
+		if !info.WindowsX64 {
+			info.Wow64RevertWow64FsRedirection(oldValue)
 		}
 	}
 	return checkWinDivert()
 }
 
-func SetHandle(Handle Tun.TcpFunc, udpSendReceiveFunc Tun.UdpFunc, sunny Tun.Interface) bool {
-	Divert.SetHandle(Handle, ProcessCheck.CheckPidByName, udpSendReceiveFunc)
+func SetHandle(Handle tun.TcpFunc, udpSendReceiveFunc tun.UdpFunc, sunny tun.Interface) bool {
+	Divert.SetHandle(Handle, processcheck.CheckPidByName, udpSendReceiveFunc)
 	return true
 }
 func Run() bool {
@@ -69,17 +69,17 @@ func Name() string {
 func UnInstall() bool {
 	runCmd("sc", "stop", "WinDivert")
 	runCmd("sc", "delete", "WinDivert")
-	s := "Sunny_" + Info.RandomLetters(32) + extensionsTemp
-	_ = Info.MoveFileToTempDir(driver32File, s)
-	s = "Sunny_" + Info.RandomLetters(32) + extensionsTemp
-	_ = Info.MoveFileToTempDir(driver64File, s)
+	s := "Sunny_" + info.RandomLetters(32) + extensionsTemp
+	_ = info.MoveFileToTempDir(driver32File, s)
+	s = "Sunny_" + info.RandomLetters(32) + extensionsTemp
+	_ = info.MoveFileToTempDir(driver64File, s)
 	return true
 }
 
 // 安卓接口
 func AndroidTunCreated(fd int) {}
 
-var base = Info.GetSystemDirectory() + "\\drivers\\"
+var base = info.GetSystemDirectory() + "\\drivers\\"
 var driver64File = base + "WinDivert64.sys"
 var driver32File = base + "WinDivert32.sys"
 var extensionsTemp = ".tmpSys"

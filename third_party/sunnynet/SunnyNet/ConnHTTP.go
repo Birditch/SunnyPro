@@ -1,4 +1,4 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"bytes"
@@ -7,15 +7,15 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/qtgolang/SunnyNet/src/CrossCompiled"
-	"github.com/qtgolang/SunnyNet/src/Interface"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/crosscompiled"
+	"github.com/qtgolang/SunnyNet/src/iface"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
-type ConnHTTP Interface.ConnHTTPCall
+type ConnHTTP iface.ConnHTTPCall
 
 type httpConn struct {
 	_Context              int
@@ -27,7 +27,7 @@ type httpConn struct {
 	_request              *http.Request     //请求体
 	_response             *http.Response    //响应体
 	_err                  string            //错误信息
-	_proxy                *SunnyProxy.Proxy //代理信息
+	_proxy                *sunnyproxy.Proxy //代理信息
 	_getRawBody           func(path string) bool
 	_Display              bool
 	_Break                bool
@@ -147,7 +147,7 @@ func (h *httpConn) GetProcessName() string {
 	if h._PID == 0 {
 		return "代理连接"
 	}
-	return CrossCompiled.GetPidName(int32(h._PID))
+	return crosscompiled.GetPidName(int32(h._PID))
 }
 func (h *httpConn) GetResponseProto() string {
 	if h == nil {
@@ -369,7 +369,7 @@ func (h *httpConn) SetAgent(ProxyUrl string, timeout ...int) bool {
 	if h._Type != public.HttpSendRequest {
 		return false
 	}
-	h._proxy, _ = SunnyProxy.ParseProxy(ProxyUrl, timeout...)
+	h._proxy, _ = sunnyproxy.ParseProxy(ProxyUrl, timeout...)
 	ok := h._proxy != nil
 	return ok
 }

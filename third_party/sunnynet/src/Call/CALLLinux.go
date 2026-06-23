@@ -1,7 +1,7 @@
 //go:build !windows
 // +build !windows
 
-package Call
+package call
 
 /*
 #include <stdlib.h>

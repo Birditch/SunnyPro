@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 type Layer int
 

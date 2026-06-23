@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 func (d *Divert) pidFromCheck(pid int32, name string) (ok bool) {
 	if _myPid == pid {

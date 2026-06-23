@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package Proxifier
+package proxifier
 
 /*
 #cgo CXXFLAGS: -std=c++11
@@ -22,8 +22,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/Info"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/info"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
 )
 
 var HandleClientConn func(net.Conn)
@@ -58,7 +58,7 @@ func Call(hPipe C.HANDLE, raw uintptr) {
 	}
 	mu.Unlock()
 	fileName := filepath.Base(path)
-	if ProcessCheck.CheckPidByName(int32(__pid), fileName) {
+	if processcheck.CheckPidByName(int32(__pid), fileName) {
 		return
 	}
 	family := int16(binary.LittleEndian.Uint16(CStringToBytes(raw+0x419, 2)))
@@ -94,7 +94,7 @@ func Call(hPipe C.HANDLE, raw uintptr) {
 	if port < 1 || port > 65535 {
 		return
 	}
-	if Info.IsFilterRequests(fileName, domain) {
+	if info.IsFilterRequests(fileName, domain) {
 		return
 	}
 	var listener net.Listener
@@ -143,11 +143,11 @@ func Call(hPipe C.HANDLE, raw uintptr) {
 				var obj = &proxyProcessInfo{listener: listener, RemoteAddress: domain, RemotePort: uint16(port), V6: _ISV6, Pid: fmt.Sprintf("%d", __pid)}
 				connLocalAddr := conn.RemoteAddr().(*net.TCPAddr)
 				connPort := uint16(connLocalAddr.Port)
-				ProcessCheck.AddDevObj(connPort, obj)
+				processcheck.AddDevObj(connPort, obj)
 				_ = conn.SetDeadline(time.Time{})
 				Handle(conn)
 				_ = conn.Close()
-				ProcessCheck.DelDevObj(connPort)
+				processcheck.DelDevObj(connPort)
 			}
 			_ = listener.Close()
 			return

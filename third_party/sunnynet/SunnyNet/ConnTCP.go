@@ -1,13 +1,13 @@
-package SunnyNet
+package sunnynet
 
 import (
-	"github.com/qtgolang/SunnyNet/src/CrossCompiled"
-	"github.com/qtgolang/SunnyNet/src/Interface"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/crosscompiled"
+	"github.com/qtgolang/SunnyNet/src/iface"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
 
-type ConnTCP Interface.ConnTCPCall
+type ConnTCP iface.ConnTCPCall
 
 type tcpConn struct {
 	sunnyContext     int
@@ -60,7 +60,7 @@ func (t *tcpConn) GetProcessName() string {
 	if t.pid == 0 {
 		return "代理连接"
 	}
-	return CrossCompiled.GetPidName(int32(t.pid))
+	return crosscompiled.GetPidName(int32(t.pid))
 }
 func (t *tcpConn) Context() int {
 	return t.sunnyContext
@@ -99,7 +99,7 @@ func (t *tcpConn) SetAgent(ProxyUrl string, outTime ...int) bool {
 		return false
 	}
 	var er error
-	t.c.Proxy, er = SunnyProxy.ParseProxy(ProxyUrl, outTime...)
+	t.c.Proxy, er = sunnyproxy.ParseProxy(ProxyUrl, outTime...)
 	if er != nil {
 		return false
 	}

@@ -1,4 +1,4 @@
-package getPackageName
+package getpackagename
 
 // Result 为 TUN 五元组包名查询结果（与 JavaApi.TunPackageResult 对应）。
 type Result struct {

@@ -1,10 +1,10 @@
-package CrossCompiled
+package crosscompiled
 
 import (
 	"strconv"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun"
-	Tun2 "github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/Tun"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun"
+	Tun2 "github.com/qtgolang/SunnyNet/src/processdrv/tun/tun"
 	"github.com/qtgolang/SunnyNet/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
 )

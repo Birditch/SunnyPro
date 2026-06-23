@@ -1,7 +1,7 @@
 //go:build linux && !android
 // +build linux,!android
 
-package Tun
+package tun
 
 import (
 	"fmt"
@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/tunPublic"
+	"github.com/qtgolang/SunnyNet/src/processdrv/tun/tunpublic"
 	CrossCompiled "github.com/qtgolang/SunnyNet/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
 	"github.com/songgao/water" // TUN 设备
@@ -18,7 +18,7 @@ import (
 
 func LogError(string) {}
 
-var defaultGatewayIP, defaultGatewayIf, ifaceName = tunPublic.GetGatewayByDefault()
+var defaultGatewayIP, defaultGatewayIf, ifaceName = tunpublic.GetGatewayByDefault()
 
 // OpenTunDevice 创建并配置 TUN 设备
 func OpenTunDevice(addr string) (io.ReadWriteCloser, string, error) {

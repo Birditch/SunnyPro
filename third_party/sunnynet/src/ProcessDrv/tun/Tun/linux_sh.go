@@ -1,7 +1,7 @@
 //go:build linux && !android
 // +build linux,!android
 
-package Tun // 定义包名为 Tun
+package tun // 定义包名为 Tun
 
 import ( // 导入所需包
 	"bytes"         // 用于接收子进程输出

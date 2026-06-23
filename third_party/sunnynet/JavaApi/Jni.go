@@ -1,4 +1,4 @@
-package JavaJni
+package javajni
 
 import "C"
 
@@ -621,7 +621,7 @@ import (
 	"unicode/utf16"
 	"unsafe"
 
-	"github.com/qtgolang/SunnyNet/JavaApi/sig"
+	"github.com/qtgolang/SunnyNet/javaapi/sig"
 )
 
 const (

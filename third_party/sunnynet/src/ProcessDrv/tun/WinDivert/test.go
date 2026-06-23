@@ -4,6 +4,6 @@
 // 只有在你显式指定 -tags=toolsxxxxxxxxx 时，这个 import 才生效，divert 包才会被认为是依赖。
 // 用 toolsxxxxxxxxx 构建标签“骗”一下 go mod vendor 才会拉取到divert目录
 
-package WinDivert
+package windivert
 
-import _"github.com/qtgolang/SunnyNet/src/ProcessDrv/tun/WinDivert/divert"
+import _"github.com/qtgolang/SunnyNet/src/processdrv/tun/windivert/divert"

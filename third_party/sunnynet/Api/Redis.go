@@ -1,12 +1,12 @@
-package Api
+package api
 
 import "C"
 import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"github.com/qtgolang/SunnyNet/src/Call"
-	redis "github.com/qtgolang/SunnyNet/src/Redis"
+	"github.com/qtgolang/SunnyNet/src/call"
+	redis "github.com/qtgolang/SunnyNet/src/redis"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"strings"
 	"sync"
@@ -35,9 +35,9 @@ func LoadRedisContext(Context int) *redis.Redis {
 func SubCall(msg string, call int, nc bool) {
 	if call > 0 {
 		if nc {
-			go Call.Call(call, msg)
+			go call.Call(call, msg)
 		} else {
-			Call.Call(call, msg)
+			call.Call(call, msg)
 		}
 	}
 }

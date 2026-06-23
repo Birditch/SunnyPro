@@ -1,4 +1,4 @@
-package ProcessCheck
+package processcheck
 
 import (
 	"strings"

@@ -1,4 +1,4 @@
-package Api
+package api
 
 import (
 	"bytes"
@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/Certificate"
-	"github.com/qtgolang/SunnyNet/src/SunnyProxy"
+	"github.com/qtgolang/SunnyNet/src/certificate"
+	"github.com/qtgolang/SunnyNet/src/sunnyproxy"
 	"github.com/qtgolang/SunnyNet/src/crypto/tls"
 	"github.com/qtgolang/SunnyNet/src/http"
-	"github.com/qtgolang/SunnyNet/src/httpClient"
+	"github.com/qtgolang/SunnyNet/src/httpclient"
 	"github.com/qtgolang/SunnyNet/src/loop"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
@@ -24,7 +24,7 @@ type request struct {
 	resp      *http.Response
 	req       *http.Request
 	lock      sync.Mutex
-	proxy     *SunnyProxy.Proxy
+	proxy     *sunnyproxy.Proxy
 	outTime   int
 	redirect  bool
 	tlsConfig *tls.Config
@@ -157,7 +157,7 @@ func HTTPSetProxyIP(Context int, ProxyUrl string) bool {
 	}
 	k.lock.Lock()
 	defer k.lock.Unlock()
-	k.proxy, _ = SunnyProxy.ParseProxy(ProxyUrl)
+	k.proxy, _ = sunnyproxy.ParseProxy(ProxyUrl)
 	if k.outTime != 0 {
 		k.proxy.SetTimeout(time.Duration(k.outTime) * time.Millisecond)
 	}
@@ -236,19 +236,19 @@ func HTTPSendBin(Context int, data []byte) {
 		l, _ := extractPorts(conn)
 		loop.UnLoopFilter(l)
 	}
-	op := httpClient.Options{
+	op := httpclient.Options{
 		RequestProxy:  k.proxy,
 		CheckRedirect: k.redirect,
 		TLSConfig:     k.tlsConfig,
 		OutTime:       time.Duration(k.outTime) * time.Millisecond,
 		GetTLSValues:  random,
 		MConn:         nil,
-		Event: httpClient.Event{
+		Event: httpclient.Event{
 			Connection: _connection,
 			Close:      _close,
 		},
 	}
-	r := httpClient.DoOptions(k.req, op)
+	r := httpclient.DoOptions(k.req, op)
 	defer func() {
 		if r.Close != nil && r.Response != nil {
 			r.Close()
@@ -438,9 +438,9 @@ func HTTPSetCertManager(Context, CertManagerContext int) bool {
 	}
 	k.lock.Lock()
 	defer k.lock.Unlock()
-	Certificate.Lock.Lock()
-	defer Certificate.Lock.Unlock()
-	c := Certificate.LoadCertificateContext(CertManagerContext)
+	certificate.Lock.Lock()
+	defer certificate.Lock.Unlock()
+	c := certificate.LoadCertificateContext(CertManagerContext)
 	if c == nil {
 		return false
 	}

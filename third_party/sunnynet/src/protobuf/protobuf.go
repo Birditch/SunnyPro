@@ -8,7 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/qtgolang/SunnyNet/src/protobuf/JSON"
+	syjson "github.com/qtgolang/SunnyNet/src/protobuf/json"
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"io"
@@ -696,7 +696,7 @@ func WriteFile(w []byte) {
 var im = 0
 
 func ParseJson(k, rootpath string) ([]interface{}, error) {
-	SyJson := JSON.NewSyJson()
+	SyJson := syjson.NewSyJson()
 	var Ret []interface{}
 	SyJson.Parse(k)
 	ElementLength := SyJson.GetNum("")

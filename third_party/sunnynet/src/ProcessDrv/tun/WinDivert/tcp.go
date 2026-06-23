@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 import (
 	"net"
@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
 	"github.com/qtgolang/SunnyNet/src/iphlpapi"
 	CrossCompiled "github.com/qtgolang/SunnyNet/src/iphlpapi/net"
 	"github.com/shirou/gopsutil/process"
@@ -104,7 +104,7 @@ func (d *Divert) handleCommand(h *Handle, data []byte, addr *Address, tcp *layer
 		call := d.handleTCP
 		sessionsMu.Unlock()
 		if call != nil {
-			ProcessCheck.AddDevObj(clientPort, s)
+			processcheck.AddDevObj(clientPort, s)
 			go call(s)
 		}
 		return

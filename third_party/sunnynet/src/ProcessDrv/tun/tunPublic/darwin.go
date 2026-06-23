@@ -1,7 +1,7 @@
 //go:build darwin
 // +build darwin
 
-package tunPublic
+package tunpublic
 
 import (
 	"bufio"   // 用于按行读取命令输出

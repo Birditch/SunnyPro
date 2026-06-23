@@ -1,9 +1,9 @@
 //go:build android
 // +build android
 
-package getPackageName
+package getpackagename
 
-import JavaJni "github.com/qtgolang/SunnyNet/JavaApi"
+import JavaJni "github.com/qtgolang/SunnyNet/javaapi"
 
 const (
 	ProtocolTCP = 6  // IPPROTO_TCP

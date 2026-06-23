@@ -1,7 +1,7 @@
 //go:build !mini
 // +build !mini
 
-package SunnyNet
+package sunnynet
 
 import (
 	"bytes"
@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode"
-	"github.com/qtgolang/SunnyNet/src/Interface"
-	"github.com/qtgolang/SunnyNet/src/Resource"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode"
+	"github.com/qtgolang/SunnyNet/src/iface"
+	"github.com/qtgolang/SunnyNet/src/resource"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 )
@@ -74,9 +74,9 @@ func (s *Sunny) SetScriptPage(Page string) string {
 func (s *Sunny) SetScriptCode(code string) string {
 	Code := []byte(code)
 	if len(strings.TrimSpace(code)) < 1 {
-		Code = GoScriptCode.DefaultCode
+		Code = goscriptcode.DefaultCode
 	}
-	err, _ScriptFuncHTTP, _ScriptFuncWS, _ScriptFuncTCP, _ScriptFuncUDP := GoScriptCode.RunCode(s.SunnyContext, Code, s.script.LogCallback)
+	err, _ScriptFuncHTTP, _ScriptFuncWS, _ScriptFuncTCP, _ScriptFuncUDP := goscriptcode.RunCode(s.SunnyContext, Code, s.script.LogCallback)
 	if err == "" {
 		s.lock.Lock()
 		s.userScriptCode = Code
@@ -107,7 +107,7 @@ func (s *proxyRequest) isUserScriptCodeEditRequest(request *http.Request) bool {
 		return false
 	}
 	if request.URL.Path == ScriptPage {
-		_, _ = s.RwObj.Write(public.LocalBuildBody("text/html", bytes.ReplaceAll(Resource.FrontendIndex, []byte(`/assets/index`), []byte(ScriptPage+`/assets/index`))))
+		_, _ = s.RwObj.Write(public.LocalBuildBody("text/html", bytes.ReplaceAll(resource.FrontendIndex, []byte(`/assets/index`), []byte(ScriptPage+`/assets/index`))))
 		return true
 	}
 	if request.URL.Path == strings.ReplaceAll(ScriptPage+"/WebSocketServer", "//", "/") {
@@ -115,7 +115,7 @@ func (s *proxyRequest) isUserScriptCodeEditRequest(request *http.Request) bool {
 		return true
 	}
 	if request.URL.Path == strings.ReplaceAll(ScriptPage+"/getEventFunc", "//", "/") {
-		data, _ := json.Marshal(Interface.ExportEvent)
+		data, _ := json.Marshal(iface.ExportEvent)
 		allowOrigin("HTTP/1.1 200 OK", s.RwObj)
 		_, _ = s.RwObj.WriteString("Cache-Control: no-cache, must-revalidate\r\nPragma: no-cache\r\nExpires: 0\r\nContent-Length: ")
 		_, _ = s.RwObj.WriteString(fmt.Sprintf("%d\r\nContent-Type:  application/json\r\n\r\n", len(data)))
@@ -128,7 +128,7 @@ func (s *proxyRequest) isUserScriptCodeEditRequest(request *http.Request) bool {
 		//fmt.Println(request.URL.Path, "is not support")
 		return false
 	}
-	data, err := Resource.ReadVueFile(strings.ReplaceAll(request.URL.Path, ScriptPage, ""))
+	data, err := resource.ReadVueFile(strings.ReplaceAll(request.URL.Path, ScriptPage, ""))
 	if err != nil {
 		//fmt.Println(strings.ReplaceAll(request.URL.Path, ScriptPage, ""), err)
 		return false

@@ -1,7 +1,7 @@
 //go:build windows
 // +build windows
 
-package WinDivert
+package windivert
 
 import (
 	"bytes"
@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qtgolang/SunnyNet/src/ProcessDrv/ProcessCheck"
+	"github.com/qtgolang/SunnyNet/src/processdrv/processcheck"
 )
 
 type DevConn struct {
@@ -179,7 +179,7 @@ func (d *DevConn) Close() error {
 	sessionsMu.Lock()
 	delete(sessions, d.clientPort)
 	sessionsMu.Unlock()
-	ProcessCheck.DelDevObj(d.clientPort)
+	processcheck.DelDevObj(d.clientPort)
 	return nil
 }
 

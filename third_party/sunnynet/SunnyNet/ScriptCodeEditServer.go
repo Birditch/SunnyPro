@@ -1,8 +1,8 @@
-package SunnyNet
+package sunnynet
 
 import (
 	"encoding/json"
-	"github.com/qtgolang/SunnyNet/src/GoScriptCode"
+	"github.com/qtgolang/SunnyNet/src/goscriptcode"
 	"github.com/qtgolang/SunnyNet/src/http"
 	"github.com/qtgolang/SunnyNet/src/public"
 	"github.com/qtgolang/SunnyNet/src/websocket"
@@ -80,19 +80,19 @@ func (s *proxyRequest) scriptCodeEditServerHandleWebSocket(w http.ResponseWriter
 			if ServerMsg.Cmd == "LoadDefaultCode" {
 				switch ServerMsg.Data {
 				case "DefaultCode":
-					ServerMsg.LoadDefaultCode(conn, GoScriptCode.DefaultCode, s.Global, "恢复到默认代码 成功")
+					ServerMsg.LoadDefaultCode(conn, goscriptcode.DefaultCode, s.Global, "恢复到默认代码 成功")
 					break
 				case "httpDefaultCode":
-					ServerMsg.LoadDefaultCode(conn, GoScriptCode.DefaultHTTPCode, s.Global, "恢复到默认HTTP示例代码 成功")
+					ServerMsg.LoadDefaultCode(conn, goscriptcode.DefaultHTTPCode, s.Global, "恢复到默认HTTP示例代码 成功")
 					break
 				case "tcpDefaultCode":
-					ServerMsg.LoadDefaultCode(conn, GoScriptCode.DefaultTCPCode, s.Global, "恢复到默认 TCP 示例代码 成功")
+					ServerMsg.LoadDefaultCode(conn, goscriptcode.DefaultTCPCode, s.Global, "恢复到默认 TCP 示例代码 成功")
 					break
 				case "udpDefaultCode":
-					ServerMsg.LoadDefaultCode(conn, GoScriptCode.DefaultUDPCode, s.Global, "恢复到默认 UDP 示例代码 成功")
+					ServerMsg.LoadDefaultCode(conn, goscriptcode.DefaultUDPCode, s.Global, "恢复到默认 UDP 示例代码 成功")
 					break
 				case "WebsocketDefaultCode":
-					ServerMsg.LoadDefaultCode(conn, GoScriptCode.DefaultWSCode, s.Global, "恢复到默认Websocket示例代码 成功")
+					ServerMsg.LoadDefaultCode(conn, goscriptcode.DefaultWSCode, s.Global, "恢复到默认Websocket示例代码 成功")
 					break
 				}
 				continue
