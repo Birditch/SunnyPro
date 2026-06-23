@@ -20,6 +20,7 @@ import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import LanIcon from "@mui/icons-material/Lan";
+import SettingsIcon from "@mui/icons-material/Settings";
 import { Logo } from "./Logo";
 import type { StatusInfo } from "../types";
 import {
@@ -35,6 +36,9 @@ interface AppToolbarProps {
   filter: string;
   onFilterChange: (value: string) => void;
   onClear: () => void;
+  port: number;
+  onPortChange: (p: number) => void;
+  onOpenSettings: () => void;
 }
 
 export function AppToolbar({
@@ -42,8 +46,10 @@ export function AppToolbar({
   filter,
   onFilterChange,
   onClear,
+  port,
+  onPortChange,
+  onOpenSettings,
 }: AppToolbarProps) {
-  const [port, setPort] = useState(2080);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState("");
   const running = status?.running ?? false;
@@ -98,7 +104,7 @@ export function AppToolbar({
           label="端口"
           type="number"
           value={port}
-          onChange={(e) => setPort(parseInt(e.target.value, 10) || 0)}
+          onChange={(e) => onPortChange(parseInt(e.target.value, 10) || 0)}
           disabled={running}
           sx={{ width: 96 }}
         />
@@ -150,6 +156,12 @@ export function AppToolbar({
               <DeleteSweepIcon fontSize="small" />
             </IconButton>
           </span>
+        </Tooltip>
+
+        <Tooltip title="设置">
+          <IconButton size="small" onClick={onOpenSettings}>
+            <SettingsIcon fontSize="small" />
+          </IconButton>
         </Tooltip>
 
         <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />

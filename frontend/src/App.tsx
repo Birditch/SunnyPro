@@ -4,9 +4,11 @@ import { AppToolbar } from "./components/AppToolbar";
 import { SessionTable } from "./components/SessionTable";
 import { DetailPanel } from "./components/DetailPanel";
 import { StatusBarView } from "./components/StatusBarView";
+import { SettingsDialog } from "./components/SettingsDialog";
 import { useSessions } from "./hooks/useSessions";
 import { useStatus } from "./hooks/useStatus";
 import { CaptureAccent, makeTheme, type ThemeMode } from "./theme";
+import { loadColorRules, type ColorRule } from "./colors";
 
 const THEME_KEY = "sunnypro-theme";
 
@@ -26,6 +28,9 @@ export default function App() {
   const status = useStatus();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [filter, setFilter] = useState("");
+  const [port, setPort] = useState(2080);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [colorRules, setColorRules] = useState<ColorRule[]>(() => loadColorRules());
   const running = status?.running ?? false;
 
   return (
@@ -50,6 +55,9 @@ export default function App() {
               clear();
               setSelectedId(null);
             }}
+            port={port}
+            onPortChange={setPort}
+            onOpenSettings={() => setSettingsOpen(true)}
           />
           <Box sx={{ flex: 1, display: "flex", minHeight: 0 }}>
             <Box sx={{ flex: 1, minWidth: 0, borderRight: 1, borderColor: "divider" }}>
@@ -58,6 +66,8 @@ export default function App() {
                 filter={filter}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
+                colorRules={colorRules}
+                mode={mode}
               />
             </Box>
             <Box sx={{ width: 480, flexShrink: 0, minWidth: 0 }}>
@@ -72,6 +82,15 @@ export default function App() {
           />
         </Box>
       </Box>
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        status={status}
+        port={port}
+        onPortChange={setPort}
+        colorRules={colorRules}
+        onColorRulesChange={setColorRules}
+      />
     </ThemeProvider>
   );
 }

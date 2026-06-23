@@ -22,6 +22,16 @@ export function formatTime(ms: number): string {
   return `${hh}:${mm}:${ss}.${mmm}`;
 }
 
+/** Wall-clock time to the second (HH:MM:SS). */
+export function formatClock(ms: number): string {
+  if (!ms) return "";
+  const d = new Date(ms);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  const ss = String(d.getSeconds()).padStart(2, "0");
+  return `${hh}:${mm}:${ss}`;
+}
+
 export function formatDuration(ms: number): string {
   if (!ms) return "";
   if (ms < 1000) return `${ms}ms`;

@@ -1,9 +1,43 @@
+export namespace engine {
+	
+	export class Options {
+	    randomTLS: boolean;
+	    disableTCP: boolean;
+	    disableUDP: boolean;
+	    noBrowserCache: boolean;
+	    authMode: boolean;
+	    authUser: string;
+	    authPass: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Options(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.randomTLS = source["randomTLS"];
+	        this.disableTCP = source["disableTCP"];
+	        this.disableUDP = source["disableUDP"];
+	        this.noBrowserCache = source["noBrowserCache"];
+	        this.authMode = source["authMode"];
+	        this.authUser = source["authUser"];
+	        this.authPass = source["authPass"];
+	    }
+	}
+
+}
+
 export namespace main {
 	
 	export class StatusInfo {
 	    running: boolean;
 	    port: number;
 	    proxyEnabled: boolean;
+	    options: engine.Options;
+	    driverOn: boolean;
+	    driverMode: number;
+	    captureAll: boolean;
+	    processNames: string[];
 	    stats: store.Stats;
 	
 	    static createFrom(source: any = {}) {
@@ -15,6 +49,11 @@ export namespace main {
 	        this.running = source["running"];
 	        this.port = source["port"];
 	        this.proxyEnabled = source["proxyEnabled"];
+	        this.options = this.convertValues(source["options"], engine.Options);
+	        this.driverOn = source["driverOn"];
+	        this.driverMode = source["driverMode"];
+	        this.captureAll = source["captureAll"];
+	        this.processNames = source["processNames"];
 	        this.stats = this.convertValues(source["stats"], store.Stats);
 	    }
 	

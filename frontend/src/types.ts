@@ -89,10 +89,35 @@ export interface Stats {
   blobBytes: number;
 }
 
+export interface EngineOptions {
+  randomTLS: boolean;
+  disableTCP: boolean;
+  disableUDP: boolean;
+  noBrowserCache: boolean;
+  authMode: boolean;
+  authUser: string;
+  authPass: string;
+}
+
+export const defaultEngineOptions: EngineOptions = {
+  randomTLS: false,
+  disableTCP: false,
+  disableUDP: false,
+  noBrowserCache: false,
+  authMode: false,
+  authUser: "",
+  authPass: "",
+};
+
 export interface StatusInfo {
   running: boolean;
   port: number;
   proxyEnabled: boolean;
+  options: EngineOptions;
+  driverOn: boolean;
+  driverMode: number;
+  captureAll: boolean;
+  processNames: string[];
   stats: Stats;
 }
 

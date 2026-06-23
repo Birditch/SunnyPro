@@ -113,6 +113,14 @@ func (e *Engine) httpCallback(conn sunnynet.ConnHTTP) {
 		if p := conn.GetResponseProto(); p != "" {
 			s.Proto = p
 		}
+		if e.noBrowserCacheEnabled() {
+			rh := conn.GetResponseHeader()
+			rh.Set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+			rh.Set("Pragma", "no-cache")
+			rh.Del("Etag")
+			rh.Del("Last-Modified")
+			rh.Del("Expires")
+		}
 		s.RespHeaders = convHeader(conn.GetResponseHeader())
 		if b := conn.GetResponseBody(); len(b) > 0 {
 			s.RespBody = e.store.PutBlob(b, headerFirst(s.RespHeaders, "Content-Encoding"))

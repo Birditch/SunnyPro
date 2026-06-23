@@ -9,6 +9,7 @@ import type {
   StatusInfo,
   Filter,
   SubMessage,
+  EngineOptions,
 } from "../types";
 
 export const startCapture = (port: number): Promise<void> =>
@@ -21,6 +22,21 @@ export const getStatus = (): Promise<StatusInfo> =>
 export const installCert = (): Promise<string> => App.InstallCert();
 export const exportCert = (): Promise<string> => App.ExportCert();
 export const clearSessions = (): Promise<void> => App.ClearSessions();
+
+// ---- Settings ----
+export const applyOptions = (o: EngineOptions): Promise<void> =>
+  App.ApplyOptions(o as never);
+export const exportCertToFile = (): Promise<string> => App.ExportCertToFile();
+export const importRootP12 = (password: string): Promise<string> =>
+  App.ImportRootP12(password);
+export const openDriver = (mode: number): Promise<void> => App.OpenDriver(mode);
+export const closeDriver = (): Promise<void> => App.CloseDriver();
+export const processAddName = (name: string): Promise<void> =>
+  App.ProcessAddName(name);
+export const processDelName = (name: string): Promise<void> =>
+  App.ProcessDelName(name);
+export const setCaptureAllProcess = (on: boolean): Promise<void> =>
+  App.SetCaptureAllProcess(on);
 
 export const listSessions = (
   cursor: number,
