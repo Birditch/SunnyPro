@@ -5,6 +5,8 @@
 *.exe~
 *.test
 *.out
+# ...but keep SunnyNet's embedded resource executables (consumed by //go:embed)
+!src/resource/**/*.exe
 
 # Frontend
 /frontend/node_modules/
