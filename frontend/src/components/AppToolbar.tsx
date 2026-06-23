@@ -20,6 +20,7 @@ import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import LanIcon from "@mui/icons-material/Lan";
+import { Logo } from "./Logo";
 import type { StatusInfo } from "../types";
 import {
   clearSessions,
@@ -63,9 +64,12 @@ export function AppToolbar({
   return (
     <AppBar position="static" color="default" elevation={0}>
       <Toolbar variant="dense" sx={{ gap: 1, minHeight: 48 }}>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, mr: 1 }}>
-          🌩️ SunnyPro
-        </Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mr: 1 }}>
+          <Logo size={20} />
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+            SunnyPro
+          </Typography>
+        </Box>
 
         {!running ? (
           <Button
