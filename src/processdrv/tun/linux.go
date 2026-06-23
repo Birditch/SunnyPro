@@ -1,0 +1,42 @@
+//go:build linux && !android
+// +build linux,!android
+
+package tun
+
+import (
+	"sunnypro/src/processdrv/tun/tun"
+)
+
+var dev = tun.NewTun{}
+
+func IsRun() bool {
+	return dev.IsRunning
+}
+
+func Install() bool {
+	return true
+}
+
+func SetHandle(Handle tun.TcpFunc, udpSendReceiveFunc tun.UdpFunc, sunny tun.Interface) bool {
+	dev.ProxyPort = uint16(sunny.Port())
+	dev.Sunny = sunny
+	dev.SetHandle(Handle, udpSendReceiveFunc)
+	return true
+}
+func Run() bool {
+	return dev.OnTunCreated(0)
+}
+func Close() bool {
+	dev.IsRunning = false
+	return true
+}
+func Name() string {
+	return "tun"
+}
+
+func UnInstall() bool {
+	return true
+}
+func SetFd(fd int) bool {
+	return true
+}

@@ -7,9 +7,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/qtgolang/SunnyNet/sunnynet"
-	snhttp "github.com/qtgolang/SunnyNet/src/http"
-	"github.com/qtgolang/SunnyNet/src/public"
+	"sunnypro/src/sunnynet"
+	snhttp "sunnypro/src/http"
+	"sunnypro/src/public"
 	"sunnypro/internal/model"
 )
 

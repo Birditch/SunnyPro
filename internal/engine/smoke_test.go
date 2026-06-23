@@ -3,7 +3,7 @@ package engine
 import (
 	"testing"
 
-	"github.com/qtgolang/SunnyNet/sunnynet"
+	"sunnypro/src/sunnynet"
 )
 
 // TestSunnyNewInstance is a runtime smoke test: it proves the renamed SunnyNet

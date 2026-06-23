@@ -12,7 +12,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/qtgolang/SunnyNet/sunnynet"
+	"sunnypro/src/sunnynet"
 	"sunnypro/internal/eventbus"
 	"sunnypro/internal/store"
 )
