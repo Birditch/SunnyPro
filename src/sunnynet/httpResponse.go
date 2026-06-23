@@ -1,7 +1,7 @@
 package sunnynet
 
 import (
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"io"
 	"net"
 	"strings"

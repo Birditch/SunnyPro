@@ -3,7 +3,7 @@ package profiles
 import (
 	"math"
 
-	"SunnyPro/src/http/http2"
+	"SunnyPro/src/nethttp/http2"
 	"SunnyPro/src/crypto/tls"
 )
 

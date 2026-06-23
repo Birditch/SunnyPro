@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"SunnyPro/src/tlsClient/tlsClient/profiles"
 )
 

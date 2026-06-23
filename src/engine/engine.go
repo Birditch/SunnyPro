@@ -1,11 +1,11 @@
-// Package engine adapts the SunnyNet capture engine to SunnyPro's data plane.
-// It owns the *sunnynet.Sunny instance, registers the four strongly-typed Go
-// callbacks, and translates each event into the unified model.Session, pushing
-// authoritative data into the store and lightweight notifications into the hub.
+// Package engine 将 SunnyNet 抓包引擎适配到 SunnyPro 的数据层。
+// 它持有 *sunnynet.Sunny 实例，注册四个强类型的 Go 回调，
+// 并将每个事件转换为统一的 model.Session，把权威数据写入 store，
+// 把轻量级通知推送到 hub。
 //
-// SunnyNet is imported directly (go.mod replace => ../) rather than via the
-// C-ABI DLL — see docs/ARCHITECTURE_REVIEW.md §F.1. CGO is therefore required;
-// build with the toolchain documented in the build-toolchain memory.
+// SunnyNet 通过 go.mod replace => ../ 直接导入，而非通过 C-ABI DLL ——
+// 详见 docs/ARCHITECTURE_REVIEW.md §F.1。因此需要 CGO；
+// 请使用 build-toolchain memory 中记录的工具链进行构建。
 package engine
 
 import (
@@ -18,8 +18,8 @@ import (
 	"SunnyPro/src/sunnynet"
 )
 
-// Options mirrors the "General" settings. They are stored on the engine and
-// (re)applied to the live SunnyNet instance on Start and whenever changed.
+// Options 对应"通用"设置项。这些选项保存在引擎上，并在 Start 时以及每次变更时
+// （重新）应用到运行中的 SunnyNet 实例。
 type Options struct {
 	RandomTLS      bool   `json:"randomTLS"`
 	DisableTCP     bool   `json:"disableTCP"`
@@ -30,7 +30,7 @@ type Options struct {
 	AuthPass       string `json:"authPass"`
 }
 
-// Engine wraps a single SunnyNet capture instance and its lifecycle.
+// Engine 封装单个 SunnyNet 抓包实例及其生命周期。
 type Engine struct {
 	mu           sync.Mutex
 	sunny        *sunnynet.Sunny
@@ -44,15 +44,15 @@ type Engine struct {
 	driverMode   int // 0=Proxifier 1=NFAPI 2=Tun
 	captureAll   bool
 	procNames    map[string]bool
-	noCache      atomic.Bool // hot-path flag read by the HTTP callback
+	noCache      atomic.Bool // 热路径标志，由 HTTP 回调读取
 }
 
-// New builds an engine bound to a store and event hub. Default driver = NFAPI.
+// New 构建一个绑定到 store 和事件 hub 的引擎。默认驱动 = NFAPI。
 func New(st store.Store, hub *eventbus.Hub) *Engine {
 	return &Engine{store: st, hub: hub, driverMode: 1, procNames: map[string]bool{}}
 }
 
-// Status is a snapshot for the toolbar/status bar/settings.
+// Status 是工具栏/状态栏/设置的快照。
 type Status struct {
 	Running      bool     `json:"running"`
 	Port         int      `json:"port"`
@@ -64,7 +64,7 @@ type Status struct {
 	ProcessNames []string `json:"processNames"`
 }
 
-// Status returns the current engine state.
+// Status 返回当前引擎状态。
 func (e *Engine) Status() Status {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -79,7 +79,7 @@ func (e *Engine) Status() Status {
 	}
 }
 
-// Start creates the SunnyNet instance, wires callbacks, applies options/driver.
+// Start 创建 SunnyNet 实例，连接回调，并应用选项/驱动配置。
 func (e *Engine) Start(port int) error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -106,7 +106,7 @@ func (e *Engine) Start(port int) error {
 	return nil
 }
 
-// Stop closes capture and restores the system proxy if we set it.
+// Stop 关闭抓包，并在之前由我们设置系统代理的情况下恢复原状。
 func (e *Engine) Stop() error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -128,7 +128,7 @@ func (e *Engine) Stop() error {
 	return nil
 }
 
-// SetSystemProxy toggles the Windows system proxy to point at our listener.
+// SetSystemProxy 切换 Windows 系统代理，使其指向我们的监听端口。
 func (e *Engine) SetSystemProxy(on bool) error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -147,7 +147,7 @@ func (e *Engine) SetSystemProxy(on bool) error {
 	return nil
 }
 
-// ---- General options ----
+// ---- 通用选项 ----
 
 func (e *Engine) applyOptionsLocked() {
 	e.noCache.Store(e.opts.NoBrowserCache)
@@ -167,7 +167,7 @@ func (e *Engine) applyOptionsLocked() {
 	}
 }
 
-// ApplyOptions stores and applies the General settings.
+// ApplyOptions 保存并应用通用设置。
 func (e *Engine) ApplyOptions(o Options) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -175,12 +175,12 @@ func (e *Engine) ApplyOptions(o Options) {
 	e.applyOptionsLocked()
 }
 
-// noBrowserCacheEnabled is read by the HTTP callback (lock-free).
+// noBrowserCacheEnabled 由 HTTP 回调读取（无锁）。
 func (e *Engine) noBrowserCacheEnabled() bool { return e.noCache.Load() }
 
-// ---- Certificates ----
+// ---- 证书 ----
 
-// InstallCert generates/installs the local root CA (explicit, user-triggered).
+// InstallCert 生成并安装本地根 CA（显式，由用户触发）。
 func (e *Engine) InstallCert() (string, error) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -190,7 +190,7 @@ func (e *Engine) InstallCert() (string, error) {
 	return e.sunny.InstallCert(), nil
 }
 
-// ExportCert returns the root CA certificate bytes (PEM) for manual install.
+// ExportCert 返回根 CA 证书字节（PEM 格式），供手动安装使用。
 func (e *Engine) ExportCert() []byte {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -200,7 +200,7 @@ func (e *Engine) ExportCert() []byte {
 	return e.sunny.ExportCert()
 }
 
-// LoadRootP12 loads a custom P12/PFX and uses it as the root CA. Returns the CN.
+// LoadRootP12 加载自定义 P12/PFX 并将其用作根 CA，返回 CN。
 func (e *Engine) LoadRootP12(path, password string) (string, error) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -218,7 +218,7 @@ func (e *Engine) LoadRootP12(path, password string) (string, error) {
 	return cm.GetCommonName(), nil
 }
 
-// ---- Process interception / drivers ----
+// ---- 进程拦截 / 驱动 ----
 
 func (e *Engine) applyDriverLocked() {
 	if e.sunny == nil {
@@ -232,7 +232,7 @@ func (e *Engine) applyDriverLocked() {
 	}
 }
 
-// OpenDriver loads a capture driver (0=Proxifier 1=NFAPI 2=Tun).
+// OpenDriver 加载抓包驱动（0=Proxifier 1=NFAPI 2=Tun）。
 func (e *Engine) OpenDriver(mode int) error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -251,7 +251,7 @@ func (e *Engine) OpenDriver(mode int) error {
 	return nil
 }
 
-// CloseDriver unloads the capture driver.
+// CloseDriver 卸载抓包驱动。
 func (e *Engine) CloseDriver() {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -261,7 +261,7 @@ func (e *Engine) CloseDriver() {
 	e.driverOn = false
 }
 
-// ProcessAddName adds a process name (e.g. chrome.exe) to the capture filter.
+// ProcessAddName 将进程名（如 chrome.exe）添加到抓包过滤器。
 func (e *Engine) ProcessAddName(name string) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -274,7 +274,7 @@ func (e *Engine) ProcessAddName(name string) {
 	}
 }
 
-// ProcessDelName removes a process name from the capture filter.
+// ProcessDelName 从抓包过滤器中移除一个进程名。
 func (e *Engine) ProcessDelName(name string) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -284,7 +284,7 @@ func (e *Engine) ProcessDelName(name string) {
 	}
 }
 
-// SetCaptureAll toggles capturing all processes (overrides per-name filter).
+// SetCaptureAll 切换是否抓取所有进程（会覆盖按进程名的过滤设置）。
 func (e *Engine) SetCaptureAll(on bool) {
 	e.mu.Lock()
 	defer e.mu.Unlock()

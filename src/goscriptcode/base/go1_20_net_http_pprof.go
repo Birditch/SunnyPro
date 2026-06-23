@@ -6,7 +6,7 @@
 package base
 
 import (
-	"SunnyPro/src/http/pprof"
+	"SunnyPro/src/nethttp/pprof"
 	"reflect"
 )
 var Symbols = map[string]map[string]reflect.Value{}

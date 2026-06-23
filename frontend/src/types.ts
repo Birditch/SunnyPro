@@ -139,3 +139,12 @@ export interface Page {
   nextCursor: number;
   hasMore: boolean;
 }
+
+/** A Lua decryptor script (matches luadec.Script). ok=false -> red & disabled. */
+export interface Decryptor {
+  name: string;
+  file: string;
+  desc: string;
+  ok: boolean;
+  err: string;
+}

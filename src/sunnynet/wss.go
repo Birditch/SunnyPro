@@ -210,7 +210,7 @@ func (s *proxyRequest) handleWss() bool {
 		s.CallbackWssRequest(public.WebsocketConnectionOK, Method, Url, as, MessageId)
 		go receive()
 
-		// Client > Server
+		// 客户端 > 服务器端
 		Client.SetCloseHandler(func(code int, text string) error {
 			message := websocket.FormatCloseMessage(code, text)
 			as1 := &public.WebsocketMsg{Mt: websocket.CloseMessage, Server: Server, Client: Client, Sync: &sc}

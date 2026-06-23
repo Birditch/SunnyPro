@@ -6,7 +6,7 @@
 package base
 
 import (
-	"SunnyPro/src/http/cgi"
+	"SunnyPro/src/nethttp/cgi"
 	"reflect"
 )
 

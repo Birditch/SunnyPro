@@ -3,12 +3,17 @@
 import {engine} from '../models';
 import {model} from '../models';
 import {main} from '../models';
+import {luadec} from '../models';
 
 export function ApplyOptions(arg1:engine.Options):Promise<void>;
 
 export function ClearSessions():Promise<void>;
 
 export function CloseDriver():Promise<void>;
+
+export function DecryptBytes(arg1:string,arg2:Array<number>,arg3:string,arg4:string,arg5:string,arg6:string):Promise<Array<number>>;
+
+export function DecryptSessionBody(arg1:string,arg2:number,arg3:string):Promise<Array<number>>;
 
 export function ExportCert():Promise<string>;
 
@@ -25,6 +30,8 @@ export function GetSubMessages(arg1:number,arg2:number,arg3:number):Promise<main
 export function ImportRootP12(arg1:string):Promise<string>;
 
 export function InstallCert():Promise<string>;
+
+export function ListDecryptors():Promise<Array<luadec.Script>>;
 
 export function ListSessions(arg1:number,arg2:number,arg3:model.Filter):Promise<model.Page>;
 

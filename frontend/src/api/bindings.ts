@@ -10,6 +10,7 @@ import type {
   Filter,
   SubMessage,
   EngineOptions,
+  Decryptor,
 } from "../types";
 
 export const startCapture = (port: number): Promise<void> =>
@@ -37,6 +38,15 @@ export const processDelName = (name: string): Promise<void> =>
   App.ProcessDelName(name);
 export const setCaptureAllProcess = (on: boolean): Promise<void> =>
   App.SetCaptureAllProcess(on);
+
+// ---- Decryption ----
+export const listDecryptors = (): Promise<Decryptor[]> =>
+  App.ListDecryptors() as unknown as Promise<Decryptor[]>;
+export const decryptSessionBody = (
+  name: string,
+  id: number,
+  which: "req" | "resp"
+): Promise<number[]> => App.DecryptSessionBody(name, id, which);
 
 export const listSessions = (
   cursor: number,

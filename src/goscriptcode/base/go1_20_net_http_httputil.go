@@ -6,7 +6,7 @@
 package base
 
 import (
-	"SunnyPro/src/http/httputil"
+	"SunnyPro/src/nethttp/httputil"
 	"reflect"
 )
 

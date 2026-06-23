@@ -14,6 +14,14 @@ export function CloseDriver() {
   return window['go']['main']['App']['CloseDriver']();
 }
 
+export function DecryptBytes(arg1, arg2, arg3, arg4, arg5, arg6) {
+  return window['go']['main']['App']['DecryptBytes'](arg1, arg2, arg3, arg4, arg5, arg6);
+}
+
+export function DecryptSessionBody(arg1, arg2, arg3) {
+  return window['go']['main']['App']['DecryptSessionBody'](arg1, arg2, arg3);
+}
+
 export function ExportCert() {
   return window['go']['main']['App']['ExportCert']();
 }
@@ -44,6 +52,10 @@ export function ImportRootP12(arg1) {
 
 export function InstallCert() {
   return window['go']['main']['App']['InstallCert']();
+}
+
+export function ListDecryptors() {
+  return window['go']['main']['App']['ListDecryptors']();
 }
 
 export function ListSessions(arg1, arg2, arg3) {

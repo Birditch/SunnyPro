@@ -11,7 +11,7 @@ import (
 	"go/token"
 	"io/fs"
 	"net"
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"net/url"
 	"reflect"
 )

@@ -13,8 +13,8 @@ import (
 
 	"SunnyPro/src/tlsClient/tlsClient/profiles"
 
-	"SunnyPro/src/http"
-	"SunnyPro/src/http/http2"
+	"SunnyPro/src/nethttp"
+	"SunnyPro/src/nethttp/http2"
 	tls_client "github.com/bogdanfinn/tls-client"
 	"SunnyPro/src/crypto/tls"
 )

@@ -14,10 +14,10 @@ import (
 	"sync"
 	"time"
 
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"golang.org/x/net/proxy"
 
-	"SunnyPro/src/http/http2"
+	"SunnyPro/src/nethttp/http2"
 )
 
 type directDialer struct {

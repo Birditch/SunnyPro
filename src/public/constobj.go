@@ -13,7 +13,7 @@ import (
 	"math/rand"
 	"time"
 
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"SunnyPro/src/websocket"
 )
 

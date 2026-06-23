@@ -2,7 +2,7 @@ package srt
 
 import (
 	"fmt"
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	tlsclient "SunnyPro/src/tlsClient/tlsClient"
 )
 

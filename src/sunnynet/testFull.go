@@ -18,7 +18,7 @@ import (
 	"SunnyPro/src/goscriptcode"
 	"SunnyPro/src/iface"
 	"SunnyPro/src/resource"
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"SunnyPro/src/public"
 )
 

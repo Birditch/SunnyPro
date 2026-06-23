@@ -8,14 +8,14 @@ import (
 	"unicode/utf8"
 
 	"SunnyPro/src/sunnynet"
-	snhttp "SunnyPro/src/http"
+	snhttp "SunnyPro/src/nethttp"
 	"SunnyPro/src/public"
 	"SunnyPro/src/model"
 )
 
 func nowMs() int64 { return time.Now().UnixMilli() }
 
-// convHeader copies SunnyNet's (vendored) http.Header into a plain map.
+// convHeader 将 SunnyNet（vendored）的 http.Header 复制为普通 map。
 func convHeader(h snhttp.Header) map[string][]string {
 	if len(h) == 0 {
 		return nil
@@ -63,7 +63,7 @@ func fillURLParts(s *model.Session) {
 	s.Path = p
 }
 
-// preview returns a short, display-safe snippet of a frame for the stream view.
+// preview 返回帧数据的简短可显示片段，用于流视图展示。
 func preview(b []byte) string {
 	const max = 256
 	if len(b) == 0 {
@@ -79,7 +79,7 @@ func preview(b []byte) string {
 	return hex.EncodeToString(d)
 }
 
-// httpCallback handles HTTP/HTTPS request/response/fail events.
+// httpCallback 处理 HTTP/HTTPS 的请求/响应/失败事件。
 func (e *Engine) httpCallback(conn sunnynet.ConnHTTP) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
@@ -96,8 +96,8 @@ func (e *Engine) httpCallback(conn sunnynet.ConnHTTP) {
 			s.ReqSize = int64(len(b))
 		}
 		if s.Scheme == "https" {
-			// SNI is the connect host; full handshake fields (version/cipher/JA3)
-			// are "needs build" surface (see architecture review §B).
+			// SNI 即连接目标主机；完整握手字段（version/cipher/JA3）
+			// 属于待开发项（参见架构评审 §B）。
 			s.TLS = &model.TLSInfo{SNI: s.Host, Decryptable: true}
 		}
 		e.store.Upsert(s)
@@ -153,7 +153,7 @@ func (e *Engine) httpCallback(conn sunnynet.ConnHTTP) {
 	}
 }
 
-// wsCallback handles WebSocket lifecycle and per-frame events.
+// wsCallback 处理 WebSocket 的生命周期和逐帧事件。
 func (e *Engine) wsCallback(conn sunnynet.ConnWebSocket) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
@@ -193,7 +193,7 @@ func (e *Engine) wsCallback(conn sunnynet.ConnWebSocket) {
 	}
 }
 
-// tcpCallback handles raw TCP / TLS-TCP connections and their data frames.
+// tcpCallback 处理原始 TCP / TLS-TCP 连接及其数据帧。
 func (e *Engine) tcpCallback(conn sunnynet.ConnTCP) {
 	id := int64(conn.Theology())
 	switch conn.Type() {
@@ -203,7 +203,7 @@ func (e *Engine) tcpCallback(conn sunnynet.ConnTCP) {
 			PID: conn.PID(), ProcessName: conn.GetProcessName(),
 			LocalAddr: conn.LocalAddress(), RemoteAddr: conn.RemoteAddress(),
 		}
-		// At the about-to-connect phase, Body() holds the target address.
+		// 在即将连接阶段，Body() 保存的是目标地址。
 		if t := strings.TrimSpace(string(conn.Body())); t != "" {
 			s.RemoteAddr = t
 		}
@@ -238,7 +238,7 @@ func (e *Engine) tcpCallback(conn sunnynet.ConnTCP) {
 	}
 }
 
-// udpCallback handles UDP datagrams (including DNS-over-UDP).
+// udpCallback 处理 UDP 数据报（包括 DNS-over-UDP）。
 func (e *Engine) udpCallback(conn sunnynet.ConnUDP) {
 	id := int64(conn.Theology())
 	switch conn.Type() {

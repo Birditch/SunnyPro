@@ -27,6 +27,31 @@ export namespace engine {
 
 }
 
+export namespace luadec {
+	
+	export class Script {
+	    name: string;
+	    file: string;
+	    desc: string;
+	    ok: boolean;
+	    err: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Script(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.name = source["name"];
+	        this.file = source["file"];
+	        this.desc = source["desc"];
+	        this.ok = source["ok"];
+	        this.err = source["err"];
+	    }
+	}
+
+}
+
 export namespace main {
 	
 	export class StatusInfo {

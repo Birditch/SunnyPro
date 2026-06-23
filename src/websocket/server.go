@@ -11,7 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"SunnyPro/src/readwriteobject"
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"SunnyPro/src/internal/textproto"
 	"io"
 	"net"

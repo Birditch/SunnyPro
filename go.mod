@@ -15,6 +15,7 @@ require (
 	github.com/tidwall/gjson v1.18.0
 	github.com/tidwall/sjson v1.2.5
 	github.com/wailsapp/wails/v2 v2.12.0
+	github.com/yuin/gopher-lua v1.1.2
 	github.com/yusufpapurcu/wmi v1.2.4
 	golang.org/x/crypto v0.47.0
 	golang.org/x/net v0.49.0

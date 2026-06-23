@@ -6,7 +6,7 @@
 package base
 
 import (
-	"SunnyPro/src/http/cookiejar"
+	"SunnyPro/src/nethttp/cookiejar"
 	"reflect"
 )
 

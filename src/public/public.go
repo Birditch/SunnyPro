@@ -27,7 +27,7 @@ import (
 
 	"SunnyPro/src/readwriteobject"
 	"SunnyPro/src/sunnyproxy"
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"golang.org/x/text/transform"
 )

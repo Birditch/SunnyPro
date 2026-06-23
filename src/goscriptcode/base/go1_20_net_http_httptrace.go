@@ -6,7 +6,7 @@
 package base
 
 import (
-	"SunnyPro/src/http/httptrace"
+	"SunnyPro/src/nethttp/httptrace"
 	"reflect"
 )
 

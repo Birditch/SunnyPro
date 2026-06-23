@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"SunnyPro/src/crypto/tls"
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 	"SunnyPro/src/tlsClient/hpkp"
 )
 

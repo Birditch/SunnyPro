@@ -3,7 +3,7 @@ package iface
 import (
 	"io"
 
-	"SunnyPro/src/http"
+	"SunnyPro/src/nethttp"
 )
 
 /* =============================== 脚本 中 使用的接口 ================================================ */

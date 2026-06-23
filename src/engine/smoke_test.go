@@ -6,9 +6,8 @@ import (
 	"SunnyPro/src/sunnynet"
 )
 
-// TestSunnyNewInstance is a runtime smoke test: it proves the renamed SunnyNet
-// package both compiles and links (CGO) and that a capture instance can be
-// constructed on this machine's toolchain.
+// TestSunnyNewInstance 是运行时冒烟测试：验证重命名后的 SunnyNet 包
+// 能够正常编译并链接（CGO），且在当前机器的工具链上可成功创建抓包实例。
 func TestSunnyNewInstance(t *testing.T) {
 	s := sunnynet.NewSunny()
 	if s == nil {

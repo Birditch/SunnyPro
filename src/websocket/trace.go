@@ -4,7 +4,7 @@
 package websocket
 
 import (
-	"SunnyPro/src/http/httptrace"
+	"SunnyPro/src/nethttp/httptrace"
 	"SunnyPro/src/crypto/tls"
 )
 

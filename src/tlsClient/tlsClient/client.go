@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"SunnyPro/src/http"
-	"SunnyPro/src/http/httputil"
+	"SunnyPro/src/nethttp"
+	"SunnyPro/src/nethttp/httputil"
 	"SunnyPro/src/tlsClient/tlsClient/bandwidth"
 	"SunnyPro/src/tlsClient/tlsClient/profiles"
 	"golang.org/x/net/proxy"
