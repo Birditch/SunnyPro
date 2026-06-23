@@ -1726,6 +1726,15 @@ func (s *proxyRequest) ReadAll(r io.Reader) ([]byte, error) {
 	}
 }
 
+// [SunnyPro] TCP 连续合并参数:
+//   coalesceIdle      —— 空闲窗口。距离上次收到数据超过此时长仍无新数据,即认为一条逻辑消息已读完。
+//   coalesceMaxWindow —— 总时长预算。对持续不断的数据流(如大文件下载),最多合并这么久就先交付一批,
+//                        保证转发不被长时间阻塞、内存不会无限增长。两者均无"按字节大小"的硬上限。
+const (
+	coalesceIdle      = 6 * time.Millisecond
+	coalesceMaxWindow = 50 * time.Millisecond
+)
+
 /*
 SocketForward
 MsgType ==1 dst=服务器端 src=客户端
@@ -1820,16 +1829,28 @@ func (s *proxyRequest) SocketForward(dst bufio.Writer, src *readwriteobject.Read
 		if nr > 0 {
 			as.Data.Reset()
 			as.Data.Write(buf[0:nr])
-			// [SunnyPro] 合并所有立即可用(已在缓冲区)的数据到同一条消息,
-			// 这样一次连续的 TCP 数据流不会被拆成多个 ≤缓冲区大小 的包。
-			for src.Buffered() > 0 {
+			// [SunnyPro] 连续合并:把同一条逻辑消息的所有分片读全(不设字节大小上限),
+			// 使 TCP 数据流不再被按缓冲区大小(原 4096)切分。
+			// 判定一条消息读完的依据:空闲窗口内不再有新数据(coalesceIdle);
+			// 同时设总时长预算(coalesceMaxWindow),对持续数据流先交付一批,避免阻塞转发或撑爆内存。
+			coalesceBudget := time.Now().Add(coalesceMaxWindow)
+			for {
+				if src.Buffered() == 0 {
+					_ = src.SetReadDeadline(time.Now().Add(coalesceIdle))
+				}
 				m, e2 := src.Read(buf[0:])
 				if m > 0 {
 					as.Data.Write(buf[0:m])
 				}
 				if e2 != nil {
+					if ne, ok := e2.(net.Error); ok && ne.Timeout() {
+						break // 空闲窗口内无更多数据 -> 本条消息已读完
+					}
 					er = e2
-					break
+					break // 真实错误,交由外层处理(外层循环顶部会把 t1 截止时间重置回 165s)
+				}
+				if time.Now().After(coalesceBudget) {
+					break // 持续数据流:达到时长预算,先交付本批,转发不被阻塞
 				}
 			}
 			s.CallbackTCPRequest(MsgType, as, RemoteAddr)
