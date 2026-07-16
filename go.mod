@@ -1,29 +1,29 @@
 module SunnyPro
 
-go 1.24.1
+go 1.25.0
 
 require (
 	github.com/Trisia/gosysproxy v1.1.0
-	github.com/andybalholm/brotli v1.2.0
+	github.com/andybalholm/brotli v1.2.2
 	github.com/bogdanfinn/tls-client v1.15.1
-	github.com/bwesterb/go-ristretto v1.2.3
+	github.com/bwesterb/go-ristretto v1.2.4
 	github.com/google/gopacket v1.1.19
 	github.com/google/uuid v1.6.0
-	github.com/klauspost/compress v1.18.2
+	github.com/klauspost/compress v1.19.0
 	github.com/shirou/gopsutil v3.21.11+incompatible
 	github.com/tam7t/hpkp v0.0.0-20160821193359-2b70b4024ed5
-	github.com/tidwall/gjson v1.18.0
+	github.com/tidwall/gjson v1.19.0
 	github.com/tidwall/sjson v1.2.5
-	github.com/wailsapp/wails/v2 v2.12.0
+	github.com/wailsapp/wails/v2 v2.13.0
 	github.com/yuin/gopher-lua v1.1.2
 	github.com/yusufpapurcu/wmi v1.2.4
-	golang.org/x/crypto v0.47.0
-	golang.org/x/net v0.49.0
-	golang.org/x/sync v0.19.0
-	golang.org/x/sys v0.40.0
-	golang.org/x/term v0.39.0
-	golang.org/x/text v0.33.0
-	google.golang.org/protobuf v1.36.7
+	golang.org/x/crypto v0.51.0
+	golang.org/x/net v0.54.0
+	golang.org/x/sync v0.20.0
+	golang.org/x/sys v0.44.0
+	golang.org/x/term v0.43.0
+	golang.org/x/text v0.37.0
+	google.golang.org/protobuf v1.36.11
 )
 
 require (
