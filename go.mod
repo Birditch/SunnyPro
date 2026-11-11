@@ -1,29 +1,29 @@
 module SunnyPro
 
-go 1.24.1
+go 1.25.0
 
 require (
 	github.com/Trisia/gosysproxy v1.1.0
-	github.com/andybalholm/brotli v1.2.0
-	github.com/bogdanfinn/tls-client v1.15.1
-	github.com/bwesterb/go-ristretto v1.2.3
+	github.com/andybalholm/brotli v1.2.3
+	github.com/bogdanfinn/tls-client v1.16.0
+	github.com/bwesterb/go-ristretto v1.2.4
 	github.com/google/gopacket v1.1.19
 	github.com/google/uuid v1.6.0
-	github.com/klauspost/compress v1.18.2
+	github.com/klauspost/compress v1.20.0
 	github.com/shirou/gopsutil v3.21.11+incompatible
 	github.com/tam7t/hpkp v0.0.0-20160821193359-2b70b4024ed5
-	github.com/tidwall/gjson v1.18.0
+	github.com/tidwall/gjson v1.19.0
 	github.com/tidwall/sjson v1.2.5
-	github.com/wailsapp/wails/v2 v2.12.0
+	github.com/wailsapp/wails/v2 v2.15.0
 	github.com/yuin/gopher-lua v1.1.2
 	github.com/yusufpapurcu/wmi v1.2.4
-	golang.org/x/crypto v0.47.0
-	golang.org/x/net v0.49.0
-	golang.org/x/sync v0.19.0
-	golang.org/x/sys v0.40.0
-	golang.org/x/term v0.39.0
-	golang.org/x/text v0.33.0
-	google.golang.org/protobuf v1.36.7
+	golang.org/x/crypto v0.53.0
+	golang.org/x/net v0.56.0
+	golang.org/x/sync v0.21.0
+	golang.org/x/sys v0.46.0
+	golang.org/x/term v0.44.0
+	golang.org/x/text v0.39.0
+	google.golang.org/protobuf v1.36.12
 )
 
 require (
@@ -31,10 +31,11 @@ require (
 	github.com/bdandy/go-errors v1.2.2 // indirect
 	github.com/bdandy/go-socks4 v1.2.3 // indirect
 	github.com/bep/debounce v1.2.1 // indirect
-	github.com/bogdanfinn/fhttp v0.6.8 // indirect
-	github.com/bogdanfinn/quic-go-utls v1.0.9-utls // indirect
-	github.com/bogdanfinn/utls v1.7.7-barnius // indirect
-	github.com/bogdanfinn/websocket v1.5.5-barnius // indirect
+	github.com/bogdanfinn/fhttp v0.6.9 // indirect
+	github.com/bogdanfinn/quic-go-utls v1.0.10-utls // indirect
+	github.com/bogdanfinn/utls v1.7.8-barnius // indirect
+	github.com/bogdanfinn/websocket v1.5.6-barnius // indirect
+	github.com/cloudflare/circl v1.6.3 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/godbus/dbus/v5 v5.1.0 // indirect
 	github.com/gorilla/websocket v1.5.3 // indirect
